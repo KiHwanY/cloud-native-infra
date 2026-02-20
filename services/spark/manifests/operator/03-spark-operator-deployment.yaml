@@ -1,0 +1,74 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: spark-operator
+  namespace: spark-operator
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: spark-operator
+  template:
+    metadata:
+      labels:
+        app: spark-operator
+    spec:
+      serviceAccountName: spark-operator
+
+      # 운영: 같은 노드에 같이 붙지 않게 분산(권장)
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                topologyKey: kubernetes.io/hostname
+                labelSelector:
+                  matchLabels:
+                    app: spark-operator
+
+      containers:
+        - name: controller
+          image: ghcr.io/kubeflow/spark-operator/controller:2.4.0
+          imagePullPolicy: IfNotPresent
+          args:
+            - controller
+            - start
+            - --namespaces=spark
+
+            # ✅ 운영 HA 핵심
+            - --leader-election=true
+            - --leader-election-lock-namespace=spark-operator
+            - --leader-election-lock-name=spark-operator-lock
+
+            # metrics/health
+            - --enable-metrics=true
+            - --metrics-bind-address=:8080
+            - --health-probe-bind-address=:8081
+
+          ports:
+            - name: metrics
+              containerPort: 8080
+
+          # 운영 기본 리소스(환경에 맞게 조절)
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8081
+            initialDelaySeconds: 10
+            periodSeconds: 10
+
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 8081
+            initialDelaySeconds: 10
+            periodSeconds: 10
+
