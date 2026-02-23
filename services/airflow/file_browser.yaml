@@ -6,6 +6,8 @@ metadata:
   labels:
     name: ceph-explorer
 spec:
+  securityContext:
+    runAsUser: 0
   containers:
   - name: explorer
     image: 192.168.2.4/library/filebrowser:latest
