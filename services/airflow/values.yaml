@@ -1,7 +1,10 @@
 images:
   airflow:
-    repository: apache/airflow
+    repository: 192.168.2.4/library/airflow
     tag: 2.10.5
+  redis:
+    repository: 192.168.2.4/library/redis
+    tag: '7.2'
 
 executor: "CeleryExecutor"
 
