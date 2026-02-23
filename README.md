@@ -56,10 +56,10 @@ gitops-repo/
 │   └── 기타 서비스/
 │
 └── infrastructure/          # 클러스터 공통 리소스
-├── namespaces/
-├── storageclass/
-├── rbac/
-└── ingress/
+    ├── namespaces/
+    ├── storageclass/
+    ├── rbac/
+    └── ingress/
 ```
 
 ---
