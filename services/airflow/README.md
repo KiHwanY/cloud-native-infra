@@ -5,7 +5,7 @@ helm repo update
 # 2. 네임스페이스 생성
 kubectl create namespace airflow
 
-# 3. 설치 (values.yaml 파일경로에서 실행)
+# 3. 설치 (values.yaml 파일경로에서 실행), 오류날시 Harbor에 Postgresql 16버전 올라가있는지 확인 필요
 helm install airflow apache-airflow/airflow \
 	 --version 1.15.0 \
 	 --namespace airflow \
