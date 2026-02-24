@@ -69,12 +69,10 @@ spec:
         requiredDuringSchedulingIgnoredDuringExecution:
           nodeSelectorTerms:
           - matchExpressions:  
-            - key: kubernetes.io/hostname
+            - key: ceph-node
               operator: In
               values:
-              - k8s-worker3
-              - k8s-worker4
-              - k8s-worker5
+              - "true"
       podAntiAffinity:
         requiredDuringSchedulingIgnoredDuringExecution:
           - labelSelector:

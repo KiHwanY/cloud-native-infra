@@ -1,3 +1,4 @@
+# abcd
 # Kubernetes Data Platform Repository
 
 본 저장소는 ELUNA 데이터플랫폼 Kubernetes 리소스를  
@@ -56,10 +57,10 @@ gitops-repo/
 │   └── 기타 서비스/
 │
 └── infrastructure/          # 클러스터 공통 리소스
-├── namespaces/
-├── storageclass/
-├── rbac/
-└── ingress/
+    ├── namespaces/
+    ├── storageclass/
+    ├── rbac/
+    └── ingress/
 ```
 
 ---

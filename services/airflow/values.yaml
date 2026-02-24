@@ -1,0 +1,52 @@
+images:
+  airflow:
+    repository: 192.168.2.4/library/airflow
+    tag: 2.10.5
+  redis:
+    repository: 192.168.2.4/library/redis
+    tag: '7.2'
+
+executor: "CeleryExecutor"
+
+webserver:
+  defaultUser:
+    username: admin
+    password: admin123
+    role: Admin
+  service:
+    type: NodePort
+    ports:
+      - name: airflow-ui
+        port: 8080
+        nodePort: 30080
+
+postgresql:
+  enabled: true
+  image:
+    registry: 192.168.2.4
+    repository: library/postgresql
+    tag: "16"
+  primary:
+    persistence:
+      enabled: true
+      storageClass: "rook-ceph-block"
+      size: 8Gi
+
+redis:
+  enabled: true
+  persistence:
+    enabled: true
+    storageClassName: "rook-ceph-block"
+    size: 2Gi
+
+dags:
+  persistence:
+    enabled: true
+    storageClassName: "rook-cephfs"
+    size: 2Gi
+
+logs:
+  persistence:
+    enabled: true
+    storageClassName: "rook-cephfs"
+    size: 5Gi
