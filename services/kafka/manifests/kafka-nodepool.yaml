@@ -1,0 +1,103 @@
+# --- pool-a 설정 ---
+apiVersion: kafka.strimzi.io/v1beta2
+kind: KafkaNodePool
+metadata:
+  name: pool-a
+  namespace: kafka
+  labels:
+    strimzi.io/cluster: kafka-cluster-a
+spec:
+  replicas: 2
+  roles:
+    - controller
+    - broker
+  resources:
+    requests:
+      memory: 512Mi
+      cpu: "200m"
+    limits:
+      memory: 1Gi
+      cpu: "500m"
+  jvmOptions:
+    "-Xms": "256M"
+    "-Xmx": "256M"
+  storage:
+    type: persistent-claim
+    class: local-path
+    size: 50Gi
+    deleteClaim: true
+  template:
+    pod:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: role
+                    operator: In
+                    values:
+                      - kafka
+        podAntiAffinity:
+          # required 대신 preferred를 사용하여 노드 2대에 4개가 다 뜰 수 있게 합니다.
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                labelSelector:
+                  matchExpressions:
+                    - key: strimzi.io/name
+                      operator: In
+                      values:
+                        - kafka-cluster-a-kafka
+                topologyKey: "kubernetes.io/hostname"
+
+---
+# --- pool-b 설정 ---
+apiVersion: kafka.strimzi.io/v1beta2
+kind: KafkaNodePool
+metadata:
+  name: pool-b  # 이름을 pool-b로 변경
+  namespace: kafka
+  labels:
+    strimzi.io/cluster: kafka-cluster-a  # 같은 클러스터 소속임을 명시
+spec:
+  replicas: 2
+  roles:
+    - controller
+    - broker
+  resources:
+    requests:
+      memory: 512Mi
+      cpu: "200m"
+    limits:
+      memory: 1Gi
+      cpu: "500m"
+  jvmOptions:
+    "-Xms": "256M"
+    "-Xmx": "256M"
+  storage:
+    type: persistent-claim
+    class: local-path
+    size: 50Gi
+    deleteClaim: true
+  template:
+    pod:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: role
+                    operator: In
+                    values:
+                      - kafka
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                labelSelector:
+                  matchExpressions:
+                    - key: strimzi.io/name
+                      operator: In
+                      values:
+                        - kafka-cluster-a-kafka
+                topologyKey: "kubernetes.io/hostname"
