@@ -1,0 +1,70 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# 1. 모든 리소스를 배포할 네임스페이스 지정
+namespace: kafka
+
+# 2. 리소스 목록
+resources:
+  - install/cluster-operator/010-ServiceAccount-strimzi-cluster-operator.yaml
+  - install/cluster-operator/020-ClusterRole-strimzi-cluster-operator-role.yaml
+  - install/cluster-operator/020-RoleBinding-strimzi-cluster-operator.yaml
+  - install/cluster-operator/021-ClusterRoleBinding-strimzi-cluster-operator.yaml
+  - install/cluster-operator/021-ClusterRole-strimzi-cluster-operator-role.yaml
+  - install/cluster-operator/022-ClusterRole-strimzi-cluster-operator-role.yaml
+  - install/cluster-operator/022-RoleBinding-strimzi-cluster-operator.yaml
+  - install/cluster-operator/023-ClusterRole-strimzi-cluster-operator-role.yaml
+  - install/cluster-operator/023-RoleBinding-strimzi-cluster-operator.yaml
+  - install/cluster-operator/030-ClusterRoleBinding-strimzi-cluster-operator-kafka-broker-delegation.yaml
+  - install/cluster-operator/030-ClusterRole-strimzi-kafka-broker.yaml
+  - install/cluster-operator/031-ClusterRole-strimzi-entity-operator.yaml
+  - install/cluster-operator/031-RoleBinding-strimzi-cluster-operator-entity-operator-delegation.yaml
+  - install/cluster-operator/033-ClusterRoleBinding-strimzi-cluster-operator-kafka-client-delegation.yaml
+  - install/cluster-operator/033-ClusterRole-strimzi-kafka-client.yaml
+  - install/cluster-operator/040-Crd-kafka.yaml
+  - install/cluster-operator/041-Crd-kafkaconnect.yaml
+  - install/cluster-operator/042-Crd-strimzipodset.yaml
+  - install/cluster-operator/043-Crd-kafkatopic.yaml
+  - install/cluster-operator/044-Crd-kafkauser.yaml
+  - install/cluster-operator/045-Crd-kafkamirrormaker.yaml
+  - install/cluster-operator/046-Crd-kafkabridge.yaml
+  - install/cluster-operator/047-Crd-kafkaconnector.yaml
+  - install/cluster-operator/048-Crd-kafkamirrormaker2.yaml
+  - install/cluster-operator/049-Crd-kafkarebalance.yaml
+  - install/cluster-operator/04A-Crd-kafkanodepool.yaml
+  - install/cluster-operator/050-ConfigMap-strimzi-cluster-operator.yaml
+  - install/cluster-operator/060-Deployment-strimzi-cluster-operator.yaml
+
+# 3. 오퍼레이터 배포 위치 고정 패치
+patches:
+  - target:
+      kind: Deployment
+      name: strimzi-cluster-operator
+    patch: |-
+      - op: add
+        path: /spec/template/spec/affinity
+        value:
+          nodeAffinity:
+            requiredDuringSchedulingIgnoredDuringExecution:
+              nodeSelectorTerms:
+                - matchExpressions:
+                    - key: role
+                      operator: In
+                      values:
+                        - kafka
+
+# 4. RBAC 네임스페이스 강제 치환 설정 (추가된 부분)
+replacements:
+  - source:
+      kind: ServiceAccount
+      name: strimzi-cluster-operator
+      fieldPath: metadata.namespace
+    targets:
+      - select:
+          kind: RoleBinding
+        fieldPaths:
+          - subjects.[name=strimzi-cluster-operator].namespace
+      - select:
+          kind: ClusterRoleBinding
+        fieldPaths:
+          - subjects.[name=strimzi-cluster-operator].namespace
