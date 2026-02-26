@@ -35,13 +35,8 @@ spec:
       containers:
       - name: explorer
         image: 192.168.2.4/library/filebrowser:latest
-        env:
-        - name: FB_USERNAME
-          value: "admin"
-        - name: FB_PASSWORD
-          value: "adminpassword"
         ports: [{containerPort: 80}]
-        args: ["--database", "/config/database.db"]
+        args: ["--database", "/config/database.db", "--noauth"]
         volumeMounts:
         # airflow
         - name: dags-data
@@ -66,4 +61,4 @@ spec:
   type: NodePort
   ports: [{port: 80, nodePort: 30070}]
   selector:
-    name: ceph-explorer
+    app: ceph-explorer
