@@ -1,3 +1,8 @@
+# Dockerfile
+스파크 파드를 띄울 때 적용될 이미지, 권한문제 등 때문에 커스텀해서 사용중
+추후 Python파일까지 한번에 이미지로 올릴 예정
+
+
 # ceph-s3-reader-job.yaml
 airflow가 새로 태어나는 스파크 파드에게 쥐여줄 작업 지시서
 spark 이미지는 추가로 커스텀하여 (S3, delta 라이브러리 추가 )Harbor에 업로드 하였습니다

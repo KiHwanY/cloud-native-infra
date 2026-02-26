@@ -1,20 +1,24 @@
 apiVersion: "sparkoperator.k8s.io/v1beta2"
 kind: SparkApplication
 metadata:
-  name: ceph-s3-reader-{{ ds_nodash }}-{{ task_instance.try_number }}"
+  name: ceph-s3-reader-{{ ds_nodash }}
   namespace: airflow
 spec:
   type: Python
-  pythonVersion: "3"
   mode: cluster
-  
-  # S3, Delta 라이브러리가 포함된 커스텀 spark 이미지
-  image: "192.168.2.4/library/spark-s3-delta:3.5.1"
-  imagePullPolicy: Always
-  mainApplicationFile: "local:///opt/airflow/dags/scripts/read_s3.py"
   sparkVersion: "3.5.1"
+  image: "192.168.2.4/library/custom-spark-3.5.1:v1.1"
+  mainApplicationFile: "local:///opt/airflow/dags/scripts/aggregate_data.py"
+  timeToLiveSeconds: 600
   
   sparkConf:
+    # 확장 및 카탈로그 설정
+    "spark.sql.extensions": "io.delta.sql.DeltaSparkSessionExtension,org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions"
+    "spark.sql.catalog.spark_catalog": "org.apache.spark.sql.delta.catalog.DeltaCatalog"
+    "spark.sql.catalog.iceberg_catalog": "org.apache.iceberg.spark.SparkCatalog"
+    "spark.sql.catalog.iceberg_catalog.type": "hadoop"
+    "spark.sql.catalog.iceberg_catalog.warehouse": "s3a://iceberg-data"
+
     # S3 접속 정보
     "spark.hadoop.fs.s3a.endpoint": "http://10.110.138.236:80"
     "spark.hadoop.fs.s3a.access.key": "41D6DWINJ9GJ2G87OAFH"
@@ -23,23 +27,19 @@ spec:
     "spark.hadoop.fs.s3a.impl": "org.apache.hadoop.fs.s3a.S3AFileSystem"
     "spark.hadoop.fs.s3a.connection.ssl.enabled": "false"
     
-    # Delta Lake 확장 설정
-    "spark.sql.extensions": "io.delta.sql.DeltaSparkSessionExtension"
-    "spark.sql.catalog.spark_catalog": "org.apache.spark.sql.delta.catalog.DeltaCatalog"
-    
-    # Airflow FileBrowser 볼륨 강제 마운트 
+    # 볼륨 마운트
     "spark.kubernetes.driver.volumes.persistentVolumeClaim.airflow-dags-vol.options.claimName": "airflow-dags"
     "spark.kubernetes.driver.volumes.persistentVolumeClaim.airflow-dags-vol.mount.path": "/opt/airflow/dags"
     "spark.kubernetes.executor.volumes.persistentVolumeClaim.airflow-dags-vol.options.claimName": "airflow-dags"
     "spark.kubernetes.executor.volumes.persistentVolumeClaim.airflow-dags-vol.mount.path": "/opt/airflow/dags"
-    
+
   driver:
     cores: 1
-    coreLimit: "1200m"
     memory: "1024m"
     serviceAccount: spark
     labels:
       version: "3.5.1"
+    
   executor:
     cores: 1
     instances: 1
