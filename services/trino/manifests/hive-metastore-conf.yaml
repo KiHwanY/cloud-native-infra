@@ -1,0 +1,64 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: hive-metastore-conf
+  namespace: trino
+data:
+  hive-site.xml: |
+    <configuration>
+      <property>
+        <name>javax.jdo.option.ConnectionURL</name>
+        <value>jdbc:postgresql://metastore-db:5432/metastore</value>
+      </property>
+      <property>
+        <name>javax.jdo.option.ConnectionDriverName</name>
+        <value>org.postgresql.Driver</value>
+      </property>
+      <property>
+        <name>javax.jdo.option.ConnectionUserName</name>
+        <value>hive</value>
+      </property>
+      <property>
+        <name>javax.jdo.option.ConnectionPassword</name>
+        <value>hive123</value>
+      </property>
+
+      <property>
+        <name>fs.s3.impl</name>
+        <value>org.apache.hadoop.fs.s3a.S3AFileSystem</value>
+      </property>
+      <property>
+        <name>fs.s3a.impl</name>
+        <value>org.apache.hadoop.fs.s3a.S3AFileSystem</value>
+      </property>
+
+      <property>
+        <name>fs.s3a.endpoint</name>
+        <value>http://rook-ceph-rgw-ceph-store.rook-ceph.svc:80</value>
+      </property>
+      <property>
+        <name>fs.s3a.access.key</name>
+        <value>41D6DWINJ9GJ2G87OAFH</value>
+      </property>
+      <property>
+        <name>fs.s3a.secret.key</name>
+        <value>A0Yt0EBHSaBx1T0hTKTS4PZW9Ayp3zlP0sJPl8iv</value>
+      </property>
+      <property>
+        <name>fs.s3a.path.style.access</name>
+        <value>true</value>
+      </property>
+
+      <property>
+        <name>hive.metastore.pre.event.listeners</name>
+        <value></value>
+      </property>
+      <property>
+        <name>hive.metastore.warehouse.dir</name>
+        <value>/tmp/hive/warehouse</value>
+      </property>
+      <property>
+        <name>hive.metastore.schema.verification</name>
+        <value>false</value>
+      </property>
+    </configuration>
