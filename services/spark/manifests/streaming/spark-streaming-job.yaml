@@ -1,0 +1,49 @@
+apiVersion: "sparkoperator.k8s.io/v1beta2"
+kind: SparkApplication
+metadata:
+  name: streaming-job-test
+  namespace: spark
+spec:
+  type: Python
+  sparkVersion: "3.5.1"
+  pythonVersion: "3"
+  mode: cluster
+  image: "192.168.2.4/library/spark-streaming-custom:3.5.1-v3"
+  mainApplicationFile: "local:///opt/scripts/syslog_consumer.py"
+
+    #  deps:
+    #packages:
+    # - org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.1
+    # - io.delta:delta-spark_2.12:3.1.0
+    # - org.apache.hadoop:hadoop-aws:3.3.4
+    # - com.amazonaws:aws-java-sdk-bundle:1.12.262
+
+  sparkConf:
+    # --- Delta Lake 설정 ---
+    "spark.sql.extensions": "io.delta.sql.DeltaSparkSessionExtension"
+    "spark.sql.catalog.spark_catalog": "org.apache.spark.sql.delta.catalog.DeltaCatalog"
+    
+    # --- Ceph/S3 접속 정보 (실제 값으로 채워주세요) ---
+    "spark.hadoop.fs.s3a.impl": "org.apache.hadoop.fs.s3a.S3AFileSystem"
+    "spark.hadoop.fs.s3a.endpoint": "http://rook-ceph-rgw-ceph-store.rook-ceph.svc:80" 
+    "spark.hadoop.fs.s3a.access.key": "VQGCNSPE32LLXEY2923I"
+    "spark.hadoop.fs.s3a.secret.key": "KaT9d4gY4PMxPzSkAJwje5klZAhN34KhrBeAFltS"
+    "spark.hadoop.fs.s3a.path.style.access": "true"
+    "spark.hadoop.fs.s3a.connection.ssl.enabled": "false"
+    "spark.hadoop.fs.s3a.aws.credentials.provider": "org.apache.hadoop.fs.s3a.SimpleAWSCredentialsProvider"
+
+    # --- PVC 볼륨 설정 ---
+    "spark.kubernetes.driver.volumes.persistentVolumeClaim.python-script-vol.options.claimName": "spark-data-pvc"
+    "spark.kubernetes.driver.volumes.persistentVolumeClaim.python-script-vol.mount.path": "/opt/scripts"
+    "spark.kubernetes.executor.volumes.persistentVolumeClaim.python-script-vol.options.claimName": "spark-data-pvc"
+    "spark.kubernetes.executor.volumes.persistentVolumeClaim.python-script-vol.mount.path": "/opt/scripts"
+
+  driver:
+    cores: 1
+    memory: "1024m"
+    serviceAccount: spark-sa
+
+  executor:
+    cores: 1
+    instances: 1
+    memory: "1024m"
