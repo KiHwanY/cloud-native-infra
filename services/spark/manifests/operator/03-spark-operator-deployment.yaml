@@ -3,11 +3,19 @@ kind: Deployment
 metadata:
   name: spark-operator
   namespace: spark-operator
+  labels:
+    app: spark-operator
 spec:
   replicas: 2
+  revisionHistoryLimit: 10
   selector:
     matchLabels:
       app: spark-operator
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
   template:
     metadata:
       labels:
@@ -33,7 +41,9 @@ spec:
           args:
             - controller
             - start
-            - --namespaces=spark
+
+            # ✅ spark + airflow 네임스페이스의 SparkApplication/ScheduledSparkApplication 감시
+            - --namespaces=spark,airflow
 
             # ✅ 운영 HA 핵심
             - --leader-election=true
@@ -48,8 +58,11 @@ spec:
           ports:
             - name: metrics
               containerPort: 8080
+              protocol: TCP
+            - name: health
+              containerPort: 8081
+              protocol: TCP
 
-          # 운영 기본 리소스(환경에 맞게 조절)
           resources:
             requests:
               cpu: 100m
@@ -58,17 +71,33 @@ spec:
               cpu: 500m
               memory: 512Mi
 
+          # ✅ 초기 기동 보호(중요): 컨테이너가 뜨는 동안 liveness로 죽지 않게
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: 8081
+              scheme: HTTP
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 30  # 최대 150초(5s*30)까지 스타트업 허용
+
+          # ✅ 운영 안정형(과민 방지)
           livenessProbe:
             httpGet:
               path: /healthz
               port: 8081
-            initialDelaySeconds: 10
+              scheme: HTTP
+            initialDelaySeconds: 30
             periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 6
 
           readinessProbe:
             httpGet:
               path: /readyz
               port: 8081
-            initialDelaySeconds: 10
+              scheme: HTTP
+            initialDelaySeconds: 15
             periodSeconds: 10
-
+            timeoutSeconds: 3
+            failureThreshold: 6
