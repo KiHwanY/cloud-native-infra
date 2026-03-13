@@ -1,0 +1,18 @@
+crds:
+  enabled: true
+
+frrk8s:
+  enabled: false
+
+controller:
+  image:
+    repository: harbor.local/library/metallb/controller
+    tag: v0.15.3
+
+speaker:
+  image:
+    repository: harbor.local/library/metallb/speaker
+    tag: v0.15.3
+
+  frr:
+    enabled: false
