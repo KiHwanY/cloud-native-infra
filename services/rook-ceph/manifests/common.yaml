@@ -1527,3 +1527,4 @@ metadata:
     app.kubernetes.io/part-of: rook-ceph-operator
 # imagePullSecrets:
 #   - name: my-registry-secret
+

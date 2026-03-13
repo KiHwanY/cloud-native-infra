@@ -119,12 +119,12 @@ data:
   # The default version of CSI supported by Rook will be started. To change the version
   # of the CSI driver to something other than what is officially supported, change
   # these images to the desired release of the CSI driver.
-  # ROOK_CSI_CEPH_IMAGE: "quay.io/cephcsi/cephcsi:v3.16.0"
-  # ROOK_CSI_REGISTRAR_IMAGE: "registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.15.0"
-  # ROOK_CSI_RESIZER_IMAGE: "registry.k8s.io/sig-storage/csi-resizer:v2.0.0"
-  # ROOK_CSI_PROVISIONER_IMAGE: "registry.k8s.io/sig-storage/csi-provisioner:v6.0.0"
-  # ROOK_CSI_SNAPSHOTTER_IMAGE: "registry.k8s.io/sig-storage/csi-snapshotter:v8.4.0"
-  # ROOK_CSI_ATTACHER_IMAGE: "registry.k8s.io/sig-storage/csi-attacher:v4.10.0"
+  ROOK_CSI_CEPH_IMAGE: "192.168.2.4/library/rook-ceph/cephcsi:v3.16.0"
+  ROOK_CSI_REGISTRAR_IMAGE: "192.168.2.4/library/rook-ceph/csi-node-driver-registrar:v2.15.0"
+  ROOK_CSI_RESIZER_IMAGE: "192.168.2.4/library/rook-ceph/csi-resizer:v2.0.0"
+  ROOK_CSI_PROVISIONER_IMAGE: "192.168.2.4/library/rook-ceph/csi-provisioner:v6.0.0"
+  ROOK_CSI_SNAPSHOTTER_IMAGE: "192.168.2.4/library/rook-ceph/csi-snapshotter:v8.4.0"
+  ROOK_CSI_ATTACHER_IMAGE: "192.168.2.4/library/rook-ceph/csi-attacher:v4.10.0"
 
   # To indicate the image pull policy to be applied to all the containers in the csi driver pods.
   # ROOK_CSI_IMAGE_PULL_POLICY: "IfNotPresent"
@@ -612,14 +612,12 @@ spec:
         nodeAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:
             nodeSelectorTerms:
-            - matchExpressions:
-              - key: kubernetes.io/hostname
-                operator: In
-                values:
-                - k8s-worker3
-                - k8s-worker4
-                - k8s-worker5    
-                
+              - matchExpressions:
+                  - key: role
+                    operator: In
+                    values:
+                      - "ceph"
+
       tolerations:
         - effect: NoExecute
           key: node.kubernetes.io/unreachable
@@ -628,7 +626,7 @@ spec:
       serviceAccountName: rook-ceph-system
       containers:
         - name: rook-ceph-operator
-          image: docker.io/rook/ceph:v1.19.1
+          image: 192.168.2.4/library/rook-ceph/ceph:v1.19.1
           args: ["ceph", "operator"]
           securityContext:
             runAsNonRoot: true
@@ -723,3 +721,4 @@ spec:
         - name: default-config-dir
           emptyDir: {}
 # OLM: END OPERATOR DEPLOYMENT
+
