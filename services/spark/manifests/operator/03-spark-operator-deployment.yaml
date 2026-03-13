@@ -36,7 +36,7 @@ spec:
 
       containers:
         - name: controller
-          image: ghcr.io/kubeflow/spark-operator/controller:2.4.0
+          image: harbor.local/library/spark-operator-controller:2.4.0
           imagePullPolicy: IfNotPresent
           args:
             - controller
