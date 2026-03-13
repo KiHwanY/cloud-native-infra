@@ -3,30 +3,30 @@
 #  kubectl create -f object-user.yaml
 #################################################################################################################
 
-apiVersion: ceph.rook.io/v1
-kind: CephObjectStoreUser
-metadata:
-  name: iceberg-user
-  namespace: rook-ceph # namespace:cluster
-spec:
-  store: ceph-store
-  displayName: "Iceberg Spark User"
-  # Quotas set on the user
-  # quotas:
-  #   maxBuckets: 100
-  #   maxSize: 10G
-  #   maxObjects: 10000
-  # Additional permissions given to the user
-  # capabilities:
-  #   user: "*"
-  #   bucket: "*"
-  #   metadata: "*"
-  #   usage: "*"
-  #   zone: "*"
-  # If the CephObjectStoreUser is created in a namespace other than the Rook cluster namespace,
-  # specify the namespace where the cluster and object store are found.
-  # "allowUsersInNamespaces" must include this namespace to enable this feature.
-  # clusterNamespace: rook-ceph
+# apiVersion: ceph.rook.io/v1
+# kind: CephObjectStoreUser
+# metadata:
+#   name: iceberg-user
+#   namespace: rook-ceph # namespace:cluster
+# spec:
+#   store: ceph-store
+#   displayName: "Iceberg Spark User"
+# Quotas set on the user
+# quotas:
+#   maxBuckets: 100
+#   maxSize: 10G
+#   maxObjects: 10000
+# Additional permissions given to the user
+# capabilities:
+#   user: "*"
+#   bucket: "*"
+#   metadata: "*"
+#   usage: "*"
+#   zone: "*"
+# If the CephObjectStoreUser is created in a namespace other than the Rook cluster namespace,
+# specify the namespace where the cluster and object store are found.
+# "allowUsersInNamespaces" must include this namespace to enable this feature.
+# clusterNamespace: rook-ceph
 ---
 #################################################################################################################
 # Delta Lake용 신규 유저 추가
@@ -34,8 +34,9 @@ spec:
 apiVersion: ceph.rook.io/v1
 kind: CephObjectStoreUser
 metadata:
-  name: delta-user          # 이름만 다르게 설정
+  name: delta-user # 이름만 다르게 설정
   namespace: rook-ceph
 spec:
-  store: ceph-store         # 동일한 ceph-store 사용
+  store: ceph-store # 동일한 ceph-store 사용
   displayName: "Delta Lake Spark User"
+
