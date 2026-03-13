@@ -16848,7 +16848,7 @@ spec:
               value: ceph-csi-
             - name: WATCH_NAMESPACE
               value: ""
-          image: quay.io/cephcsi/ceph-csi-operator:v0.5.0
+          image: 192.168.2.4/library/rook-ceph/ceph-csi-operator:v0.5.0
           livenessProbe:
             httpGet:
               path: /healthz
@@ -16879,3 +16879,4 @@ spec:
         runAsNonRoot: true
       serviceAccountName: ceph-csi-controller-manager
       terminationGracePeriodSeconds: 10
+
