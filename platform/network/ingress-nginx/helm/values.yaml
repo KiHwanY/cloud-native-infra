@@ -1,0 +1,28 @@
+controller:
+
+  replicaCount: 2
+
+  ingressClassResource:
+    name: nginx
+    enabled: true
+    default: true
+
+  service:
+    type: LoadBalancer
+
+  image:
+    registry: harbor.local
+    image: library/ingress-nginx/controller
+    tag: v1.14.3
+    digest: ""
+
+  admissionWebhooks:
+    patch:
+      image:
+        registry: harbor.local
+        image: library/ingress-nginx/kube-webhook-certgen
+        tag: v1.5.2
+        digest: ""
+
+  metrics:
+    enabled: true
