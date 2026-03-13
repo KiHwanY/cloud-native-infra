@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
       - name: nginx
-        image: harbor.local/library/nginx:1.27.4-alpine
+        image: harbor.local/library/nginx/nginx:1.27.4-alpine
         ports:
         - containerPort: 80
         volumeMounts:
