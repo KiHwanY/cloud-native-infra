@@ -38,11 +38,11 @@ data:
       </property>
       <property>
         <name>fs.s3a.access.key</name>
-        <value>41D6DWINJ9GJ2G87OAFH</value>
+        <value>QI6AB6941SDVTBTTAIWP</value>
       </property>
       <property>
         <name>fs.s3a.secret.key</name>
-        <value>A0Yt0EBHSaBx1T0hTKTS4PZW9Ayp3zlP0sJPl8iv</value>
+        <value>Ip0vzBa9W1U1ROoWInYkA61TacQzoUuchzst54Jn</value>
       </property>
       <property>
         <name>fs.s3a.path.style.access</name>
