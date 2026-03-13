@@ -25,3 +25,6 @@ spec:
       - name: html
         configMap:
           name: dashboard-html
+      - name: nginx-conf
+        configMap:
+          name: dashboard-nginx-conf

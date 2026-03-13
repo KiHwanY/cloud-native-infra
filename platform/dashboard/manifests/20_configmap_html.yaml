@@ -8,6 +8,7 @@ data:
     <!DOCTYPE html>
     <html>
       <head>
+        <meta charset="UTF-8">
         <title>Data Platform Dashboard</title>
         <style>
           body{ font-family: Arial; background:#f5f6fa; text-align:center; }
