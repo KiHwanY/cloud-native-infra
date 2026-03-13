@@ -21,7 +21,7 @@ spec:
     # versions running within the cluster. See tags available at https://hub.docker.com/r/ceph/ceph/tags/.
     # If you want to be more precise, you can always use a timestamp tag such as quay.io/ceph/ceph:v20.2.0-20251104
     # This tag might not contain a new Ceph version, just security fixes from the underlying operating system, which will reduce vulnerabilities
-    image: quay.io/ceph/ceph:v19.2.3
+    image: 192.168.2.4/library/rook-ceph/ceph:v19.2.3
     # Whether to allow unsupported versions of Ceph. Currently Squid and Tentacle are supported.
     # Future versions such as Umbrella (v21) would require this to be set to `true`.
     # Do not set to true in production.
@@ -169,47 +169,43 @@ spec:
   # The example under 'all' would have all services scheduled on kubernetes nodes labeled with 'role=storage-node' and
   # tolerate taints with a key of 'storage-node'.
   mon:
-    count: 3 
+    count: 3
     allowMultiplePerNode: false
   placement:
     all:
       nodeAffinity:
         requiredDuringSchedulingIgnoredDuringExecution:
           nodeSelectorTerms:
-          - matchExpressions:
-            - key: kubernetes.io/hostname
-              operator: In
-              values:
-              - k8s-worker3
-              - k8s-worker4
-              - k8s-worker5
+            - matchExpressions:
+                - key: role
+                  operator: In
+                  values:
+                    - "ceph"
 
       tolerations:
-      - key: node-role.kubernetes.io/control-plane
-        operator: Exists
-        effect: NoSchedule
-      - key: node-role.kubernetes.io/master
-        operator: Exists
-        effect: NoSchedule
-  # The above placement information can also be specified for mon, osd, and mgr components
+        - key: node-role.kubernetes.io/control-plane
+          operator: Exists
+          effect: NoSchedule
+        - key: node-role.kubernetes.io/master
+          operator: Exists
+          effect: NoSchedule
+    # The above placement information can also be specified for mon, osd, and mgr components
     mon:
       nodeAffinity:
         requiredDuringSchedulingIgnoredDuringExecution:
           nodeSelectorTerms:
-          - matchExpressions:
-            - key: kubernetes.io/hostname
-              operator: In
-              values:
-              - k8s-worker3
-              - k8s-worker4
-              - k8s-worker5
+            - matchExpressions:
+                - key: role
+                  operator: In
+                  values:
+                    - "ceph"
       tolerations:
-      - key: node-role.kubernetes.io/control-plane
-        operator: Exists
-        effect: NoSchedule
-      - key: node-role.kubernetes.io/master
-        operator: Exists
-        effect: NoSchedule
+        - key: node-role.kubernetes.io/control-plane
+          operator: Exists
+          effect: NoSchedule
+        - key: node-role.kubernetes.io/master
+          operator: Exists
+          effect: NoSchedule
   # Monitor deployments may contain an anti-affinity rule for avoiding monitor
   # collocation on the same node. This is a required rule when host network is used
   # or when AllowMultiplePerNode is false. Otherwise this anti-affinity rule is a
@@ -379,3 +375,4 @@ spec:
         disabled: false
       osd:
         disabled: false
+
