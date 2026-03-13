@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
       - name: trino-container
-        image: trinodb/trino:468
+        image: harbor.local/library/trino:468
         securityContext:
           runAsUser: 0
         ports:
@@ -40,6 +40,13 @@ spec:
         - name: config-vol
           mountPath: /etc/trino/catalog/delta.properties
           subPath: delta.properties
+        - name: config-vol
+          mountPath: /etc/trino/password-authenticator.properties
+          subPath: password-authenticator.properties
+        - name: trino-password-secret
+          mountPath: /etc/trino/auth/password.db
+          subPath: password.db
+          readOnly: true
         # 실제 리눅스 서버 폴더(/home/cys/trino)와 연결
         - name: data-vol
           mountPath: /data/trino
@@ -47,7 +54,11 @@ spec:
       - name: config-vol
         configMap:
           name: trino-config
+      - name: trino-password-secret
+        secret:
+          secretName: trino-password-file
       - name: data-vol
         hostPath:
           path: /home/cys/trino
           type: DirectoryOrCreate
+

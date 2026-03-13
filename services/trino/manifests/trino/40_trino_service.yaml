@@ -10,4 +10,4 @@ spec:
   ports:
     - port: 8080
       targetPort: 8080
-      nodePort: 30099  # 외부에서 접속할 포트 (중복 시 변경 가능)
+      nodePort: 30992  # 외부에서 접속할 포트 (중복 시 변경 가능)

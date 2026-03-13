@@ -10,6 +10,10 @@ data:
     http-server.http.port=8080
     discovery.uri=http://localhost:8080
 
+    http-server.authentication.type=PASSWORD
+    http-server.authentication.allow-insecure-over-http=true
+    internal-communication.shared-secret=trino-internal-shared-secret-123456789
+
   jvm.config: |
     -server
     -Xmx2G
@@ -19,6 +23,10 @@ data:
     -XX:+ExplicitGCInvokesConcurrent
     -XX:+HeapDumpOnOutOfMemoryError
     -XX:+ExitOnOutOfMemoryError
+
+  password-authenticator.properties: |
+    password-authenticator.name=file
+    file.password-file=/etc/trino/auth/password.db
 
   node.properties: |
     node.environment=production
