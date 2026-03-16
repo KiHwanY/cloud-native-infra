@@ -1,7 +1,8 @@
 replicaCount: 1
 
 image:
-  repository: harbor.local/library/headlamp/headlamp
+  registry: harbor.local
+  repository: library/headlamp/headlamp
   tag: v0.40.1
   pullPolicy: IfNotPresent
 
