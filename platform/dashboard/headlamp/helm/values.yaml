@@ -20,3 +20,4 @@ resources:
 
 serviceAccount:
   create: true
+  name: headlamp-admin
