@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Data Platform Dashboard</title>
+<style>
+body{ font-family: Arial; background:#f5f6fa; text-align:center; }
+.container{ display:grid; grid-template-columns: repeat(3,200px); gap:20px; justify-content:center; margin-top:40px; }
+.card{ background:white; padding:20px; border-radius:10px; box-shadow:0 2px 6px rgba(0,0,0,0.2); }
+a{ text-decoration:none; font-weight:bold; color:#2f3640; }
+</style>
+</head>
+<body>
+<h1>Kubernetes Data Platform</h1>
+<p>Cluster Service Dashboard</p>
+<div class="container">
+  <div class="card"><a href="http://harbor.192.168.2.240.sslip.io">Harbor</a></div>
+  <div class="card"><a href="http://gitlab.192.168.2.240.sslip.io">GitLab</a></div>
+  <div class="card"><a href="http://superset.192.168.2.240.sslip.io">Superset</a></div>
+  <div class="card"><a href="http://grafana.192.168.2.240.sslip.io">Grafana</a></div>
+  <div class="card"><a href="http://kafka.192.168.2.240.sslip.io">Kafka UI</a></div>
+  <div class="card"><a href="http://headlamp.192.168.2.240.sslip.io">Headlamp</a></div>
+</div>
+</body>
+</html>
