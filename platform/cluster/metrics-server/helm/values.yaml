@@ -5,7 +5,7 @@ args:
   - --kubelet-preferred-address-types=InternalIP,Hostname,ExternalIP
 
 image:
-  repository: harbor.local/library/metrics-server/metrics-server
+  repository: harbor.local/library/kube-system/metrics-server
   tag: v0.8.0
   pullPolicy: IfNotPresent
 
