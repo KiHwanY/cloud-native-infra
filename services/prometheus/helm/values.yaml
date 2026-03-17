@@ -13,6 +13,10 @@ nodeExporter:
 
 # Prometheus 서버 PVC
 prometheus:
+  service:
+    type: ClusterIP
+    port: 80  # Ingress와 맞춤
+    targetPort: 9090  # 실제 pod 포트
   prometheusSpec:
     storageSpec:
       volumeClaimTemplate:
