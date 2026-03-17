@@ -2,6 +2,8 @@ controller:
 
   replicaCount: 2
 
+  allowSnippetAnnotations: true
+
   ingressClassResource:
     name: nginx
     enabled: true
