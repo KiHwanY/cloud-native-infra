@@ -69,10 +69,11 @@ spec:
         requiredDuringSchedulingIgnoredDuringExecution:
           nodeSelectorTerms:
           - matchExpressions:  
-            - key: ceph-node
+            - key: role
               operator: In
               values:
-              - "true"
+              - "ceph"
+
       podAntiAffinity:
         requiredDuringSchedulingIgnoredDuringExecution:
           - labelSelector:
