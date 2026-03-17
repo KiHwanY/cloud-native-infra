@@ -6,7 +6,8 @@
 nodeExporter:
   enabled: true
   image:
-    repository: harbor.local/library/monitoring/node-exporter
+    registry: harbor.local
+    repository: library/monitoring/node-exporter
     tag: v1.8.1
     pullPolicy: IfNotPresent
 
@@ -22,7 +23,8 @@ prometheus:
             requests:
               storage: 20Gi
     image: 
-      repository: harbor.local/library/monitoring/prometheus
+      registry: harbor.local
+      repository: library/monitoring/prometheus
       tag: v2.50.0
       pullPolicy: IfNotPresent
 
@@ -38,14 +40,16 @@ alertmanager:
             requests:
               storage: 5Gi
     image:
-      repository: harbor.local/library/monitoring/alertmanager
+      registry: harbor.local
+      repository: library/monitoring/alertmanager
       tag: v0.26.0
       pullPolicy: IfNotPresent
 
 # Grafana
 grafana:
   image:
-    repository: harbor.local/library/monitoring/grafana
+    registry: harbor.local
+    repository: library/monitoring/grafana
     tag: 12.4.0
     pullPolicy: IfNotPresent
 
