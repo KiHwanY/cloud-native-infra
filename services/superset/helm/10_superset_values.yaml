@@ -11,6 +11,11 @@ image:
   tag: "5.0.1"
   pullPolicy: IfNotPresent
 
+initImage:
+  repository: harbor.local/library/superset-dockerize
+  tag: "dockerize"
+  pullPolicy: IfNotPresent
+
 postgresql:
   enabled: true
   image:

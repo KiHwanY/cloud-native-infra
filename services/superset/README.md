@@ -85,6 +85,11 @@ image:
   tag: "5.0.1"
   pullPolicy: IfNotPresent
 
+initImage:
+  repository: harbor.local/library/superset-dockerize
+  tag: "dockerize"
+  pullPolicy: IfNotPresent
+
 postgresql:
   enabled: true
   image:
@@ -124,6 +129,7 @@ configOverrides:
   secret: |
     SECRET_KEY = 'UEp10tAn2qzHK2wzng2f4Q6EKv26aBsDYKfrg5le9qWhihn3aPDMb+1i'
     SQLALCHEMY_DATABASE_URI = "postgresql+psycopg2://admin:admin123@superset-postgresql:5432/superset"
+
 ```
 
 ---
