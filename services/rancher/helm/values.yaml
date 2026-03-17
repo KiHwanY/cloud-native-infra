@@ -1,3 +1,0 @@
-bootstrapPassword: admin
-hostname: rancher.192.168.2.36.sslip.io
-replicas: 1
