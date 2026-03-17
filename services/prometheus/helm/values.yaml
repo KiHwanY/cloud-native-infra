@@ -1,27 +1,54 @@
-server:
+# ======================================
+# Prometheus + Alertmanager + NodeExporter + Grafana
+# ======================================
+
+# NodeExporter
+nodeExporter:
+  enabled: true
   image:
-    repository: harbor.local/library/monitoring/prometheus
-    tag: v2.52.0
+    repository: harbor.local/library/monitoring/node-exporter
+    tag: v1.8.1
+    pullPolicy: IfNotPresent
 
-  persistentVolume:
-    enabled: true
-    storageClass: rook-ceph-block
-    accessModes: ["ReadWriteOnce"]
-    size: 20Gi
+# Prometheus 서버 PVC
+prometheus:
+  prometheusSpec:
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: rook-ceph-block
+          accessModes: ["ReadWriteOnce"]
+          resources:
+            requests:
+              storage: 20Gi
+    image: 
+      repository: harbor.local/library/monitoring/prometheus
+      tag: v2.50.0
+      pullPolicy: IfNotPresent
 
-  retention: "7d"
+# Alertmanager PVC
+alertmanager:
+  alertmanagerSpec:
+    storage:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: rook-ceph-block
+          accessModes: ["ReadWriteOnce"]
+          resources:
+            requests:
+              storage: 5Gi
+    image:
+      repository: harbor.local/library/monitoring/alertmanager
+      tag: v0.26.0
+      pullPolicy: IfNotPresent
 
-  service:
-    type: ClusterIP
+# Grafana
+grafana:
+  image:
+    repository: harbor.local/library/monitoring/grafana
+    tag: 12.4.0
+    pullPolicy: IfNotPresent
 
-# node-exporter 자동 수집
-serverFiles:
-  prometheus.yml:
-    scrape_configs:
-      - job_name: 'node-exporter'
-        kubernetes_sd_configs:
-          - role: endpoints
-        relabel_configs:
-          - source_labels: [__meta_kubernetes_service_name]
-            action: keep
-            regex: node-exporter
+# RBAC
+rbac:
+  create: true
