@@ -1,5 +1,6 @@
 image:
-  repository: harbor.local/library/monitoring/node-exporter
+  registry: harbor.local
+  repository: library/monitoring/node-exporter
   tag: v1.8.1
   pullPolicy: IfNotPresent
 
