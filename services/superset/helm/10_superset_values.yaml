@@ -1,0 +1,53 @@
+service:
+  type: NodePort
+  nodePort:
+    http: 32088
+
+ingress:
+  enabled: false
+
+image:
+  repository: harbor.local/library/superset-custom
+  tag: "5.0.1"
+  pullPolicy: IfNotPresent
+
+postgresql:
+  enabled: true
+  image:
+    registry: harbor.local
+    repository: library/postgresql
+    tag: "16"
+  auth:
+    username: admin
+    password: admin123
+    database: superset
+  primary:
+    persistence:
+      enabled: true
+      storageClass: rook-ceph-block
+      size: 8Gi
+
+redis:
+  enabled: true
+  image:
+    registry: harbor.local
+    repository: library/redis
+    tag: "7.2"
+
+supersetNode:
+  replicaCount: 1
+
+supersetWorker:
+  replicaCount: 1
+
+supersetCeleryBeat:
+  enabled: true
+
+secretEnv:
+  create: true
+
+configOverrides:
+  secret: |
+    SECRET_KEY = 'UEp10tAn2qzHK2wzng2f4Q6EKv26aBsDYKfrg5le9qWhihn3aPDMb+1i'
+    SQLALCHEMY_DATABASE_URI = "postgresql+psycopg2://admin:admin123@superset-postgresql:5432/superset"
+
