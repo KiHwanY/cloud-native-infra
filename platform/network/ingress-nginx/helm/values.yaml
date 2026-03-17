@@ -2,6 +2,12 @@ controller:
 
   replicaCount: 2
 
+  allowSnippetAnnotations: true
+
+  config:
+    allow-snippet-annotations: "true"
+    annotations-risk-level: Critical
+
   ingressClassResource:
     name: nginx
     enabled: true

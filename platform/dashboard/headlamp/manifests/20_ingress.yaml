@@ -1,0 +1,22 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: headlamp
+  namespace: headlamp
+  annotations:
+    nginx.ingress.kubernetes.io/configuration-snippet: |      
+      proxy_set_header Authorization "Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6ImxYVmFIWkkwdGNIdERWQ1RwcVRaUXJJbFFqUGVjNzdSbVQ3MXoxWnctUmMifQ.eyJhdWQiOlsiaHR0cHM6Ly9rdWJlcm5ldGVzLmRlZmF1bHQuc3ZjLmNsdXN0ZXIubG9jYWwiXSwiZXhwIjoxODA1MjUwMjE5LCJpYXQiOjE3NzM3MTQyMTksImlzcyI6Imh0dHBzOi8va3ViZXJuZXRlcy5kZWZhdWx0LnN2Yy5jbHVzdGVyLmxvY2FsIiwianRpIjoiNmMwZmY3NGEtOGJkMS00NjViLWIwNWMtMjYwNTYzNTc3MWI1Iiwia3ViZXJuZXRlcy5pbyI6eyJuYW1lc3BhY2UiOiJoZWFkbGFtcCIsInNlcnZpY2VhY2NvdW50Ijp7Im5hbWUiOiJoZWFkbGFtcC1hZG1pbiIsInVpZCI6IjljMTM0MjFkLTgzZDYtNDNhNC05N2QzLTk2MDg3NzJlZDkzZSJ9fSwibmJmIjoxNzczNzE0MjE5LCJzdWIiOiJzeXN0ZW06c2VydmljZWFjY291bnQ6aGVhZGxhbXA6aGVhZGxhbXAtYWRtaW4ifQ.rpPjVw6-gGtK6FuGHfEIy7MxG8AJIB41Rnd8D70qigJEZUgKR0y9rhreeI4ZSD2JxejMNd65YuK022meKCDsh_84FXUvR2XNr6Ee1haDHhiRVME9FgmM0S0_1tX01MsqdQay0rERsykrtstoM1R0TDWLzhs5VFx_CER0_2Gwzn15QBX9TU__ahOpHtsqY0bQMaiQNVG1u7wlTSsYsp4BccACXJqF1YZI7kHmkR-LMeJE9UVbt4m7c1PMFeFjYkhU5Yem7NmuXOSInNQ--PF3DJDHQzFGoeA2QEquP37Fcj5ZKSWcUJrwUw1fvN7ZRHhqMYQzWjIcRykZRwMbo8Yy8w";
+
+spec:
+  ingressClassName: nginx
+  rules:
+  - host: headlamp.192.168.2.240.sslip.io
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: headlamp
+            port:
+              number: 80
