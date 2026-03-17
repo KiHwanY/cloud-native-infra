@@ -1,0 +1,62 @@
+# ======================================
+# Prometheus + Alertmanager + NodeExporter + Grafana
+# ======================================
+
+# NodeExporter
+nodeExporter:
+  enabled: true
+  image:
+    registry: harbor.local
+    repository: library/monitoring/node-exporter
+    tag: v1.8.1
+    pullPolicy: IfNotPresent
+
+# Prometheus 서버 PVC
+prometheus:
+  service:
+    type: ClusterIP
+    port: 80  # Ingress와 맞춤
+    targetPort: 9090  # 실제 pod 포트
+  prometheusSpec:
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: rook-ceph-block
+          accessModes: ["ReadWriteOnce"]
+          resources:
+            requests:
+              storage: 20Gi
+    image: 
+      registry: harbor.local
+      repository: library/monitoring/prometheus
+      tag: v2.50.0
+      pullPolicy: IfNotPresent
+
+# Alertmanager PVC
+alertmanager:
+  alertmanagerSpec:
+    storage:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: rook-ceph-block
+          accessModes: ["ReadWriteOnce"]
+          resources:
+            requests:
+              storage: 5Gi
+    image:
+      registry: harbor.local
+      repository: library/monitoring/alertmanager
+      tag: v0.26.0
+      pullPolicy: IfNotPresent
+
+# Grafana
+grafana:
+  image:
+    registry: harbor.local
+    repository: library/monitoring/grafana
+    tag: 12.4.0
+    pullPolicy: IfNotPresent
+
+# RBAC
+rbac:
+  create: true

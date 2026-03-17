@@ -1,4 +1,4 @@
-# ingress-nginx 설치 가이드 (v1.14.3)
+# ingress-nginx 설치 가이드 (v1.14.3) 
 
 기준 환경:
 

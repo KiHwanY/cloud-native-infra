@@ -1,4 +1,4 @@
-# Dashboard GitOps 설치 가이드라인 (Namespace: `dashboard`)
+# Dashboard GitOps 설치 가이드라인 (Namespace: `dashboard`) 
 
 ## 1️⃣ Git Repository 구조
 
