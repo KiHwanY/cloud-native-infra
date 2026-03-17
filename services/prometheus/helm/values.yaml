@@ -1,0 +1,25 @@
+server:
+  image:
+    repository: harbor.local/library/monitoring/prometheus
+    tag: v2.52.0
+
+  persistentVolume:
+    enabled: true
+    size: 20Gi
+
+  retention: "7d"
+
+  service:
+    type: ClusterIP
+
+# node-exporter 자동 수집
+serverFiles:
+  prometheus.yml:
+    scrape_configs:
+      - job_name: 'node-exporter'
+        kubernetes_sd_configs:
+          - role: endpoints
+        relabel_configs:
+          - source_labels: [__meta_kubernetes_service_name]
+            action: keep
+            regex: node-exporter
