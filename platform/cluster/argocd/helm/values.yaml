@@ -1,0 +1,20 @@
+global:
+  image:
+    repository: harbor.local/library/argocd/argocd
+    tag: v2.11.0
+
+redis:
+  image:
+    repository: harbor.local/library/redis/redis
+    tag: 7
+
+dex:
+  enabled: false
+
+server:
+  service:
+    type: ClusterIP
+
+configs:
+  params:
+    server.insecure: true
