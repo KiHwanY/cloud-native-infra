@@ -16,37 +16,37 @@ Rook-Ceph는 온프레미스 Kubernetes 환경에서 블록(RBD), 공유 파일 
 
 ## 2. GitOps Repository 구조
 
-Plaintext
-
+```jsx
 data-platform/
 │
-├─ services/rook-ceph/ # [인프라 본체 (공장) 영역]
-│ ├─ README.md # 인프라 구성 및 배포 가이드 (현재 문서)
-│ └─ manifests/ # K8s 배포용 YAML 파일 모음
-│ ├─ 01-setup/ # 1단계: K8s 오퍼레이터 및 드라이버
-│ │ ├─ 10_crds.yaml
-│ │ ├─ 11_common.yaml
-│ │ ├─ 12_csi-operator.yaml # (순서 승격: CSI 드라이버 우선 설치)
-│ │ └─ 13_operator.yaml
-│ │
-│ ├─ 02-cluster/ # 2단계: Ceph 클러스터 및 도구
-│ │ ├─ 20_cluster.yaml
-│ │ ├─ 21_toolbox.yaml
-│ │ ├─ 22_dashboard-external-https.yaml
-│ │ └─ 23_ceph-dashboard-ingress.yaml # (대시보드 외부 접속용)
-│ │
-│ └─ 03-storage-backend/ # 3단계: 스토리지 엔진 (S3, CephFS 본체)
-│ ├─ 30_object-store.yaml # S3 본체 (RGW)
-│ ├─ 31_object-user.yaml # S3 유저 키 발급
-│ └─ 40_filesystem.yaml # 공유 파일 시스템(CephFS) 본체
+├─ services/rook-ceph/                       # [인프라 본체 (공장) 영역]
+│   ├─ README.md                             # 인프라 구성 및 배포 가이드 (현재 문서)
+│   └─ manifests/                            # K8s 배포용 YAML 파일 모음
+│       ├─ 01-setup/                         # 1단계: K8s 오퍼레이터 및 드라이버
+│       │   ├─ 10_crds.yaml
+│       │   ├─ 11_common.yaml
+│       │   ├─ 12_csi-operator.yaml          # (순서 승격: CSI 드라이버 우선 설치)
+│       │   └─ 13_operator.yaml
+│       │
+│       ├─ 02-cluster/                       # 2단계: Ceph 클러스터 및 도구
+│       │   ├─ 20_cluster.yaml
+│       │   ├─ 21_toolbox.yaml
+│       │   ├─ 22_dashboard-external-https.yaml
+│       │   └─ 23_ceph-dashboard-ingress.yaml # (대시보드 외부 접속용)
+│       │
+│       └─ 03-storage-backend/               # 3단계: 스토리지 엔진 (S3, CephFS 본체)
+│           ├─ 30_object-store.yaml          # S3 본체 (RGW)
+│           ├─ 31_object-user.yaml           # S3 유저 키 발급
+│           └─ 40_filesystem.yaml            # 공유 파일 시스템(CephFS) 본체
 │
-└─ storageclass/rook-ceph/ # [스토리지 프로비저닝 (자판기) 영역]
-│
-├─ 10-cephfs/ # 공유 폴더 자판기
-│ └─ storageclass-fs.yaml
-│
-└─ 20-rbd/ # 단일 블록 스토리지 자판기
-└─ storageclass-rbd.yaml
+└─ storageclass/rook-ceph/                   # [스토리지 프로비저닝 (자판기) 영역]
+    │
+    ├─ 10-cephfs/                            # 공유 폴더 자판기
+    │   └─ storageclass-fs.yaml
+    │
+    └─ 20-rbd/                               # 단일 블록 스토리지 자판기
+        └─ storageclass-rbd.yaml
+```
 
 ## 3. Harbor Repository 구조
 
