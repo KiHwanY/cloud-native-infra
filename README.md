@@ -1,4 +1,3 @@
-# abcd
 # Kubernetes Data Platform Repository
 
 본 저장소는 ELUNA 데이터플랫폼 Kubernetes 리소스를  
