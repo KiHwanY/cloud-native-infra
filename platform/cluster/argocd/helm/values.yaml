@@ -1,7 +1,7 @@
 global:
   image:
     repository: harbor.local/library/argocd/argocd
-    tag: v2.11.0
+    tag: v3.3.4
 
 redis:
   image:
@@ -9,7 +9,7 @@ redis:
     tag: 7
 
 dex:
-  enabled: false
+  enabled: false   # SSO 인증관련 서비스 사용여부
 
 server:
   service:
@@ -18,3 +18,12 @@ server:
 configs:
   params:
     server.insecure: true
+
+  cm:
+    url: http://argocd.192.168.2.240.sslip.io
+
+  repositories:
+    harbor-helm:
+      url: harbor.local/helm-chart
+      type: helm
+      name: harbor
