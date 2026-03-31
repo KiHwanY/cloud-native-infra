@@ -34,7 +34,7 @@ spec:
         runAsUser: 0
       containers:
       - name: explorer
-        image: 192.168.2.4/library/filebrowser:latest
+        image: harbor.local/library/filebrowser:latest
         ports: [{containerPort: 80}]
         args: ["--database", "/config/database.db", "--noauth"]
         volumeMounts:
