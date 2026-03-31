@@ -16848,7 +16848,7 @@ spec:
               value: ceph-csi-
             - name: WATCH_NAMESPACE
               value: ""
-          image: 192.168.2.4/library/rook-ceph/ceph-csi-operator:v0.5.0
+          image: harbor.local/library/rook-ceph/ceph-csi-operator:v0.5.0
           livenessProbe:
             httpGet:
               path: /healthz

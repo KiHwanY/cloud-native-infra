@@ -19,7 +19,7 @@ spec:
       serviceAccountName: rook-ceph-default
       containers:
         - name: rook-ceph-tools
-          image: 192.168.2.4/library/rook-ceph/ceph:v19
+          image: harbor.local/library/rook-ceph/ceph:v19
           command:
             - /bin/bash
             - -c
