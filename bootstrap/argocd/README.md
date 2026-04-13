@@ -41,7 +41,7 @@ harbor.local/library/{서비스명}/{이미지}:{버전}
 ### 📌 사용 이미지
 
 ```
-harbor.local/library/argocd/argocd:v2.11.0
+harbor.local/library/argocd/argocd:v3.3.4
 harbor.local/library/redis/redis:7
 ```
 
@@ -51,9 +51,9 @@ harbor.local/library/redis/redis:7
 
 ```
 # ArgoCD
-docker pull quay.io/argoproj/argocd:v2.11.0
-docker tag quay.io/argoproj/argocd:v2.11.0 harbor.local/library/argocd/argocd:v2.11.0
-docker push harbor.local/library/argocd/argocd:v2.11.0
+docker pull quay.io/argoproj/argocd:v3.3.4
+docker tag quay.io/argoproj/argocd:v3.3.4 harbor.local/library/argocd/argocd:v3.3.4
+docker push harbor.local/library/argocd/argocd:v3.3.4
 
 # Redis
 docker pull redis:7
@@ -79,8 +79,8 @@ harbor.local/helm-chart/{차트명}:{버전}
 helm repo add argo https://argoproj.github.io/argo-helm
 helm repo update
 
-helm pull argo/argo-cd --version 5.51.6
-helm push argo-cd-5.51.6.tgz oci://harbor.local/helm-chart
+helm pull argo/argo-cd --version 9.4.14
+helm push argo-cd-9.4.14.tgz oci://harbor.local/helm-chart
 ```
 
 ---
@@ -123,7 +123,7 @@ set -e
 
 NAMESPACE=argocd
 CHART=oci://harbor.local/helm-chart/argo-cd
-VERSION=5.51.6
+VERSION=9.4.14
 
 echo "== namespace 생성 =="
 kubectl create namespace $NAMESPACE --dry-run=client -o yaml | kubectl apply -f -
