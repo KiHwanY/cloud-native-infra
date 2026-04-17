@@ -9,7 +9,9 @@ spec:
   source:
     repoURL: http://192.168.2.8:37000/eluna/data-platform.git
     targetRevision: main
-    path: platform/cluster/argocd/manifests   # 🔥 여기 중요
+    path: gitops/apps
+    directory:
+      recurse: true   # 🔥 여기 중요
 
   destination:
     server: https://kubernetes.default.svc
