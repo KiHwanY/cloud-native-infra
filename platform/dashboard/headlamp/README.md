@@ -269,7 +269,7 @@ subjects:
 # 8️⃣ 토큰 추출
 
 ```
-kubectlget secret headlamp-admin-token \
+kubectl get secret headlamp-admin-token \
 -n headlamp \
 -ojsonpath="{.data.token}" | base64-d
 ```
@@ -323,8 +323,8 @@ cd platform/dashboard/headlamp/helm
 kubectl apply-f ../manifests
 
 # 3. 확인
-kubectlget pods-n headlamp
-kubectlget ingress-n headlamp
+kubectl get pods -n headlamp
+kubectl get ingress -n headlamp
 ```
 
 ---

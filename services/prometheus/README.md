@@ -208,9 +208,9 @@ cd platform/monitoring/kube-prometheus/helm
 kubectl apply-f ../manifests
 
 # 3. 상태 확인
-kubectlget pods-n monitoring
-kubectlget svc-n monitoring
-kubectlget ingress-n monitoring
+kubectl get pods-n monitoring
+kubectl get svc-n monitoring
+kubectl get ingress-n monitoring
 ```
 
 - Prometheus: `http://prometheus.192.168.2.240.sslip.io`

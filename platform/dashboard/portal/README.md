@@ -186,9 +186,9 @@ kubectl apply -f platform/dashboard/manifests/
 확인
 
 ```
-kubectlget pods-n dashboard
-kubectlget svc-n dashboard
-kubectlget ingress-n dashboard
+kubectl get pods-n dashboard
+kubectl get svc-n dashboard
+kubectl get ingress-n dashboard
 ```
 
 접속
