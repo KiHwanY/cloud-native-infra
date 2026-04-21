@@ -1,3 +1,4 @@
+# [BOOTSTRAP ONLY]
 # ingress-nginx 설치 가이드 (v1.14.3) 
 
 기준 환경:
@@ -12,7 +13,7 @@
 - GitOps repo
 
 ```
-data-platform/platform/networking/ingress-nginx
+data-platform/bootstrap/01_ingress-nginx
 ```
 
 ---
@@ -126,7 +127,7 @@ harbor.local/helm-chart/ingress-nginx
 경로
 
 ```
-platform/networking/ingress-nginx/helm/values.yaml
+bootstrap/01_ingress-nginx/helm/values.yaml
 ```
 
 내용
@@ -179,7 +180,7 @@ controller:
 경로
 
 ```
-platform/networking/ingress-nginx/helm/install.sh
+bootstrap/01_ingress-nginx/helm/install.sh
 ```
 
 내용
@@ -208,29 +209,6 @@ chmod +x install.sh
 
 ---
 
-# 6️⃣ IngressClass 생성
-
-경로
-
-```
-platform/networking/ingress-nginx/manifests
-```
-
----
-
-## 10_ingressclass.yaml
-
-```
-apiVersion: networking.k8s.io/v1
-kind: IngressClass
-metadata:
-  name: nginx
-spec:
-  controller: k8s.io/ingress-nginx
-```
-
----
-
 # 7️⃣ 설치 순서
 
 Helm 설치
@@ -250,27 +228,6 @@ kubectl get pods -n ingress-nginx
 
 ```
 ingress-nginx-controller
-```
-
----
-
-IngressClass 적용
-
-```
-kubectl apply -f ../manifests
-```
-
-확인
-
-```
-kubectl get ingressclass
-```
-
-예시
-
-```
-NAME    CONTROLLER
-nginx   k8s.io/ingress-nginx
 ```
 
 ---

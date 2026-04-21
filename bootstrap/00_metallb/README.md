@@ -328,5 +328,4 @@ MetalLB IP Pool은 DHCP 및 VM IP와 겹치지 않도록 구성해야 합니다.
 MetalLB 설치 이후 다음 플랫폼 컴포넌트를 설치합니다.
 
 1. ingress-nginx
-2. headlamp
-3. argocd
+2. argocd
