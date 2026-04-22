@@ -14,7 +14,7 @@ spec:
   source:
     repoURL: http://192.168.2.8:37000/eluna/data-platform.git
     targetRevision: main
-    path: rook-ceph/manifests/40_cluster
+    path: services/rook-ceph/manifests/40_cluster
 
   destination:
     server: https://kubernetes.default.svc
