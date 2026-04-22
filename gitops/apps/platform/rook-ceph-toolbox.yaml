@@ -1,0 +1,72 @@
+# ===================================================================
+# file: gitops/apps/platform/rook-ceph-toolbox.yaml
+# ===================================================================
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: rook-ceph-toolbox
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "44"   # cluster 안정화 후 toolbox/dashboard
+spec:
+  project: default
+
+  source:
+    repoURL: http://192.168.2.8:37000/eluna/data-platform.git
+    targetRevision: main
+    path: rook-ceph/manifests/50_toolbox
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: rook-ceph
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+
+    retry:
+      limit: 10
+      backoff:
+        duration: 20s
+        factor: 2
+        maxDuration: 3m
+
+    syncOptions:
+      - CreateNamespace=true
+# ===================================================================
+# file: gitops/apps/platform/rook-ceph-toolbox.yaml
+# ===================================================================
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: rook-ceph-toolbox
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "44"   # cluster 안정화 후 toolbox/dashboard
+spec:
+  project: default
+
+  source:
+    repoURL: http://192.168.2.8:37000/eluna/data-platform.git
+    targetRevision: main
+    path: rook-ceph/manifests/50_toolbox
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: rook-ceph
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+
+    retry:
+      limit: 10
+      backoff:
+        duration: 20s
+        factor: 2
+        maxDuration: 3m
+
+    syncOptions:
+      - CreateNamespace=true
