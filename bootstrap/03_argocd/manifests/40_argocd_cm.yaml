@@ -1,0 +1,36 @@
+# ===================================================================
+# 추가 필요사항 (중요)
+# file: argocd-cm (ConfigMap)
+# CephCluster Health Lua Check
+# ===================================================================
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-cm
+  namespace: argocd
+data:
+  resource.customizations.health.ceph.rook.io_CephCluster: |
+    hs = {}
+
+    if obj.status ~= nil then
+      local state = obj.status.state or ""
+      local health = ""
+
+      if obj.status.ceph ~= nil then
+        health = obj.status.ceph.health or ""
+      end
+
+      if state == "Created" and health == "HEALTH_OK" then
+        hs.status = "Healthy"
+        hs.message = "Ceph cluster is healthy"
+        return hs
+      end
+
+      hs.status = "Progressing"
+      hs.message = "State=" .. state .. " Health=" .. health
+      return hs
+    end
+
+    hs.status = "Progressing"
+    hs.message = "Waiting for CephCluster status"
+    return hs
