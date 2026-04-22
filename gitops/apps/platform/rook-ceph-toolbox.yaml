@@ -50,7 +50,7 @@ spec:
   source:
     repoURL: http://192.168.2.8:37000/eluna/data-platform.git
     targetRevision: main
-    path: rook-ceph/manifests/50_toolbox
+    path: services/rook-ceph/manifests/50_toolbox
 
   destination:
     server: https://kubernetes.default.svc
