@@ -9,7 +9,7 @@ spec:
   source:
     repoURL: http://192.168.2.8:37000/eluna/data-platform.git
     targetRevision: main
-    path: gitops/apps
+    path: gitops/apps/platform
     directory:
       recurse: true   # 🔥 여기 중요
 
