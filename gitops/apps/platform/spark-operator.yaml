@@ -1,0 +1,34 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: spark-operator
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "83"   # CRD / namespace / rbac 준비 후 operator 설치
+spec:
+  project: default
+ 
+  source:
+    repoURL: http://192.168.2.8:37000/eluna/data-platform.git
+    targetRevision: main
+    path: services/spark/manifests/operator
+ 
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: spark-operator
+ 
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+ 
+    retry:
+      limit: 10
+      backoff:
+        duration: 30s
+        factor: 2
+        maxDuration: 5m
+ 
+    syncOptions:
+      - CreateNamespace=true
+ 
