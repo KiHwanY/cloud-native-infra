@@ -23,7 +23,7 @@ spec:
     "-Xmx": "256M"
   storage:
     type: persistent-claim
-    class: local-path
+    class: kafka-local-path
     size: 50Gi
     deleteClaim: true
   template:
@@ -76,7 +76,7 @@ spec:
     "-Xmx": "256M"
   storage:
     type: persistent-claim
-    class: local-path
+    class: kafka-local-path
     size: 50Gi
     deleteClaim: true
   template:
