@@ -13,6 +13,6 @@ spec:
         pathType: Prefix
         backend:
           service:
-            name: superset
+            name: superset-helm
             port:
               number: 8088
