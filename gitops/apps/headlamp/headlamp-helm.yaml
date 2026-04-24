@@ -10,8 +10,7 @@ spec:
   project: default
 
   sources:
-    - repoURL: oci://harbor.local/helm-chart
-      chart: headlamp
+    - repoURL: oci://harbor.local/helm-chart/headlamp
       targetRevision: 0.23.0
       helm:
         valueFiles:
