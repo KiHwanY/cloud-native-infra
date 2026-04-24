@@ -17,6 +17,7 @@ server:
 
 configs:
   params:
+    helm.oci.enabled: true
     server.insecure: true
 
   cm:
