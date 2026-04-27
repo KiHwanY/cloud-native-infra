@@ -1,9 +1,9 @@
 images:
   airflow:
-    repository: 192.168.2.4/library/airflow
+    repository: harbor.local/library/airflow
     tag: 2.10.5
   redis:
-    repository: 192.168.2.4/library/redis
+    repository: harbor.local/library/redis
     tag: '7.2'
 
 executor: "CeleryExecutor"
@@ -23,7 +23,7 @@ webserver:
 postgresql:
   enabled: true
   image:
-    registry: 192.168.2.4
+    registry: harbor.local
     repository: library/postgresql
     tag: "16"
   primary:
