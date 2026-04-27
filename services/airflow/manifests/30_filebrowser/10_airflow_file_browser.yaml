@@ -47,7 +47,7 @@ spec:
       volumes:
       - name: dags-data
         persistentVolumeClaim:
-          claimName: airflow-dags  
+          claimName: airflow-helm-dags  
       - name: fb-config
         persistentVolumeClaim:
           claimName: airflow-filebrowser-config-pvc
