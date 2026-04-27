@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: superset-ingress
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "102"
+spec:
+  project: default
+  source:
+    repoURL: http://192.168.2.8:37000/eluna/data-platform.git
+    targetRevision: main
+    path: services/superset/yaml
+    directory:
+     include: "20_superset_ingress.yaml"
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: superset
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

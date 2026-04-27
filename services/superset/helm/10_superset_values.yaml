@@ -54,5 +54,5 @@ secretEnv:
 configOverrides:
   secret: |
     SECRET_KEY = 'UEp10tAn2qzHK2wzng2f4Q6EKv26aBsDYKfrg5le9qWhihn3aPDMb+1i'
-    SQLALCHEMY_DATABASE_URI = "postgresql+psycopg2://admin:admin123@superset-postgresql:5432/superset"
+    SQLALCHEMY_DATABASE_URI = "postgresql+psycopg2://admin:admin123@superset-helm-postgresql:5432/superset"
 

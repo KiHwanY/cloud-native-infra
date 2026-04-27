@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: ServiceAccount
 metadata:
-  name: kafka-local-path-provisioner-service-account
+  name: local-path-provisioner-service-account
   namespace: kafka
 
 ---
@@ -72,7 +72,7 @@ roleRef:
   name: kafka-local-path-provisioner-role
 subjects:
   - kind: ServiceAccount
-    name: kafka-local-path-provisioner-service-account
+    name: local-path-provisioner-service-account
     namespace: kafka
 
 ---
@@ -86,7 +86,7 @@ roleRef:
   name: kafka-local-path-provisioner-role
 subjects:
   - kind: ServiceAccount
-    name: kafka-local-path-provisioner-service-account
+    name: local-path-provisioner-service-account
     namespace: kafka
 
 ---
@@ -107,7 +107,7 @@ spec:
         app: kafka-local-path-provisioner
 
     spec:
-      serviceAccountName: kafka-local-path-provisioner-service-account
+      serviceAccountName: local-path-provisioner-service-account
 
       containers:
         - name: kafka-local-path-provisioner
