@@ -54,9 +54,11 @@ logs:
     size: 5Gi
 
 migrateDatabaseJob:
+  useHelmHooks: false
   jobAnnotations:
     "argocd.argoproj.io/hook": Sync
 
 createUserJob:
+  useHelmHooks: false
   jobAnnotations:
     "argocd.argoproj.io/hook": Sync
