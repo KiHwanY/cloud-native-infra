@@ -9,8 +9,7 @@ metadata:
 spec:
   project: default
   sources:
-    - repoURL: oci://harbor.local/helm-chart
-      chart: prometheus    
+    - repoURL: oci://harbor.local/helm-chart/prometheus    
       targetRevision: 25.27.0
       helm:
         valueFiles:
