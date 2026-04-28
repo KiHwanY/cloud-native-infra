@@ -3,6 +3,8 @@ kind: Application
 metadata:
   name: airflow-ingress
   namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "94"
 spec:
   project: default
   source:

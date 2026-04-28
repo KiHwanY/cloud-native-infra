@@ -1,14 +1,16 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: airflow-pvc
+  name: airflow-rbac
   namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "90"
 spec:
   project: default
   source:
     repoURL: 'http://192.168.2.8:37000/eluna/data-platform.git'
     targetRevision: main
-    path: services/airflow/manifests/10_pvc
+    path: services/airflow/manifests/00_rbac
   destination:
     server: 'https://kubernetes.default.svc'
     namespace: airflow
@@ -16,3 +18,5 @@ spec:
     automated:
       prune: true
       selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
