@@ -15,7 +15,7 @@ spec:
      include: "10_ingress_prometheus.yaml"
   destination:
     server: https://kubernetes.default.svc
-    namespace: prometheus
+    namespace: monitoring
   syncPolicy:
     automated:
       prune: true

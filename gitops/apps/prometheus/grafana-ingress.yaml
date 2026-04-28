@@ -15,7 +15,7 @@ spec:
      include: "20_ingress_grafana.yaml"
   destination:
     server: https://kubernetes.default.svc
-    namespace: grafana
+    namespace: monitoring
   syncPolicy:
     automated:
       prune: true
