@@ -9,12 +9,13 @@ metadata:
 spec:
   project: default
   sources:
-    - repoURL: oci://harbor.local/helm-chart/prometheus    
+    - repoURL: 'harbor.local/helm-chart' 
+      chart: prometheus
       targetRevision: 25.27.0
       helm:
         valueFiles:
           - $values/services/prometheus/helm/values.yaml
-    - repoURL: http://192.168.2.8:37000/eluna/data-platform.git
+    - repoURL: 'http://192.168.2.8:37000/eluna/data-platform.git'
       targetRevision: main
       ref: values
 
