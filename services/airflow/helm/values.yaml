@@ -11,7 +11,7 @@ executor: "CeleryExecutor"
 webserver:
   defaultUser:
     username: admin
-    password: admin123
+    password: secure123!
     role: Admin
   service:
     type: NodePort
