@@ -6,13 +6,13 @@ metadata:
 spec:
   ingressClassName: nginx
   rules:
-  - host: airflow.192.168.2.240.sslip.io
+  - host: local.airflow
     http:
       paths:
       - path: /
         pathType: Prefix
         backend:
           service:
-            name: airflow-webserver
+            name: airflow-helm-webserver
             port:
               number: 8080
