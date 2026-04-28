@@ -1,3 +1,5 @@
+webserverSecretKey: "8c56d3811bebaa5eb0a6445d1d45b855"
+
 images:
   airflow:
     repository: harbor.local/library/airflow
