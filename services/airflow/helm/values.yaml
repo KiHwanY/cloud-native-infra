@@ -52,3 +52,11 @@ logs:
     storageClassName: "rook-cephfs"
     existingClaim: airflow-logs-manual-pvc
     size: 5Gi
+
+migrateDatabaseJob:
+  jobAnnotations:
+    "argocd.argoproj.io/hook": Sync
+
+createUserJob:
+  jobAnnotations:
+    "argocd.argoproj.io/hook": Sync
