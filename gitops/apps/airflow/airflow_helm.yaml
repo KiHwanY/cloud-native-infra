@@ -27,3 +27,10 @@ spec:
       selfHeal: true
     syncOptions:
       - CreateNamespace=true
+  
+ignoreDifferences:
+  - group: ""
+    kind: Secret
+    name: airflow-helm-webserver-secret-key
+    jsonPointers:
+    - /data/webserver-secret-key
