@@ -9,7 +9,8 @@ metadata:
 spec:
   project: default
   sources:
-    - repoURL: 'harbor.local/helm-chart/kube-prometheus-stack' 
+    - repoURL: 'harbor.local/helm-chart' 
+      chart: kube-prometheus-stack
       targetRevision: 82.10.5
       helm:
         valueFiles:
