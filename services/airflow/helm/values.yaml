@@ -1,4 +1,5 @@
 webserverSecretKey: "8c56d3811bebaa5eb0a6445d1d45b855"
+fernetKey: "4O2j_A8pU1qK-7Z5m_V9nF6bH4xW0yC3sL9tR5eD2cA="
 
 images:
   airflow:
