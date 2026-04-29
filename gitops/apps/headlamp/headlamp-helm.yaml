@@ -10,7 +10,7 @@ spec:
   project: default
 
   sources:
-    - repoURL: https://harbor.local/helm-chart
+    - repoURL: harbor.local/helm-chart
       chart: headlamp
       targetRevision: 0.23.0
       helm:
