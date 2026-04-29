@@ -41,6 +41,7 @@ redis:
     enabled: true
     storageClassName: "rook-ceph-block"
     size: 2Gi
+  password: secure123!
 
 dags:
   persistence:
