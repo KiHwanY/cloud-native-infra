@@ -10,8 +10,8 @@ spec:
   project: default
   sources:
     - repoURL: 'harbor.local/helm-chart' 
-      chart: prometheus
-      targetRevision: 25.27.0
+      chart: kube-prometheus-stack
+      targetRevision: 82.10.5
       helm:
         valueFiles:
           - $values/services/prometheus/helm/values.yaml
