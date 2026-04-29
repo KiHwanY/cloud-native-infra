@@ -1,11 +1,4 @@
 apiVersion: v1
-kind: ServiceAccount
-metadata:
-  name: headlamp-admin
-  namespace: headlamp
-
----
-apiVersion: v1
 kind: Secret
 metadata:
   name: headlamp-admin-token
