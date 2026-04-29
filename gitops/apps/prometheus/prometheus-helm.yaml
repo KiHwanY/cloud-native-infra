@@ -11,6 +11,7 @@ spec:
   sources:
     - repoURL: 'harbor.local/helm-chart/kube-prometheus-stack' 
       targetRevision: 82.10.5
+      chart: ""
       helm:
         valueFiles:
           - $values/services/prometheus/helm/values.yaml
