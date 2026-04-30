@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: platform-trino
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: http://192.168.2.8:37000/eluna/data-platform.git
+    targetRevision: main
+    path: gitops/apps/trino 
+  destination:
+    server: 'https://kubernetes.default.svc'
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

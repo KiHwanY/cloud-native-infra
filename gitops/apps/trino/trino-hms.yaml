@@ -7,7 +7,7 @@ spec:
   project: default
   source:
     repoURL: 'http://192.168.2.8:37000/eluna/data-platform.git'
-    targetRevision: HEAD
+    targetRevision: main
     path: services/trino/manifests/hms
   destination:
     server: 'https://kubernetes.default.svc'
