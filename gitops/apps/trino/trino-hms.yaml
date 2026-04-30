@@ -3,6 +3,8 @@ kind: Application
 metadata:
   name: trino-hms
   namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "96"
 spec:
   project: default
   source:
@@ -18,4 +20,3 @@ spec:
       selfHeal: true
     syncOptions:
       - CreateNamespace=true
-    syncWave: "96"
