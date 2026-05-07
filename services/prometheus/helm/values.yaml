@@ -14,9 +14,10 @@ nodeExporter:
 # Prometheus 서버 PVC
 prometheus:
   service:
-    type: ClusterIP
+    type: NodePort
     port: 80  # Ingress와 맞춤
     targetPort: 9090  # 실제 pod 포트
+    nodePort: 31010
   prometheusSpec:
     storageSpec:
       volumeClaimTemplate:
@@ -51,11 +52,17 @@ alertmanager:
 
 # Grafana
 grafana:
+  service:
+    type: NodePort
+    port: 80
+    targetPort: 9191
+    nodePort: 31020
   image:
     registry: harbor.local
     repository: library/monitoring/grafana
     tag: 12.4.0
     pullPolicy: IfNotPresent
+
 
 # RBAC
 rbac:
