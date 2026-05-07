@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: headlamp-app
+  namespace: headlamp
+spec:
+  type: NodePort
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      nodePort: 30020
+  selector:
+    app.kubernetes.io/instance: headlamp-app
+    app.kubernetes.io/name: headlamp
