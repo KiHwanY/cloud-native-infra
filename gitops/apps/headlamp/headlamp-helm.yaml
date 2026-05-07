@@ -13,7 +13,15 @@ spec:
       targetRevision: 0.23.0
       helm:
         valueFiles:
-          - $values/platform/dashboard/headlamp/helm/values.yaml        
+          - $values/platform/dashboard/headlamp/helm/values.yaml    
+        patches:
+          - target:
+              kind: service
+              name: headlamp-app
+            patch: |
+              - op: add
+                path: /spec/ports/0/nodePort
+                value: 30020
     - repoURL: http://192.168.2.8:37000/eluna/data-platform.git
       targetRevision: main
       ref: values
