@@ -13,7 +13,8 @@ dex:
 
 server:
   service:
-    type: ClusterIP
+    type: NodePort
+    nodePortHttp: 30010
 
 configs:
   params:
