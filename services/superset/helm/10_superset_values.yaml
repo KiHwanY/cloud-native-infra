@@ -1,7 +1,7 @@
 service:
   type: NodePort
   nodePort:
-    http: 32088
+    http: 31510
 
 ingress:
   enabled: false
