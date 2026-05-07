@@ -32,7 +32,7 @@ spec:
     spec:
       securityContext:
         runAsUser: 0
-        fsGroup: 185
+        fsGroup: 755
       containers:
       - name: explorer
         image: harbor.local/library/filebrowser:latest
