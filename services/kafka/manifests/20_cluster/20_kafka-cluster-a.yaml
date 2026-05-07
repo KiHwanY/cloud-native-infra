@@ -21,6 +21,19 @@ spec:
         configuration:
           bootstrap:
             nodePort: 30130
+          brokers:
+            - broker: 0
+              nodePort: 30132
+              advertisedHost: 192.168.2.10 # 외부 클라이언트가 찾아올 IP 고정
+            - broker: 1
+              nodePort: 30133
+              advertisedHost: 192.168.2.11
+            - broker: 2
+              nodePort: 30134
+              advertisedHost: 192.168.2.10
+            - broker: 3
+              nodePort: 30135
+              advertisedHost: 192.168.2.11
     config:
       default.replication.factor: 2
       min.insync.replicas: 1
