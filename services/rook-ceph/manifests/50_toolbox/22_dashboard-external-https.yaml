@@ -12,7 +12,7 @@ spec:
       port: 8443
       protocol: TCP
       targetPort: 8443
-      nodePort: 30542
+      nodePort: 30510
   selector:
     app: rook-ceph-mgr
     mgr_role: active
