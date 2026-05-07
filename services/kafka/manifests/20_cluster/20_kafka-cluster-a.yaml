@@ -18,9 +18,9 @@ spec:
         port: 9094
         type: nodeport
         tls: false
-          #        configuration:
-          #          bootstrap:
-          #            nodePort: 32094
+        configuration:
+          bootstrap:
+            nodePort: 30130
     config:
       default.replication.factor: 2
       min.insync.replicas: 1
