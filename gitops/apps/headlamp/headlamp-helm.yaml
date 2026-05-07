@@ -5,10 +5,8 @@ metadata:
   namespace: argocd
   annotations:
     argocd.argoproj.io/sync-wave: "62"
-
 spec:
   project: default
-
   sources:
     - repoURL: harbor.local/helm-chart
       chart: headlamp
@@ -16,15 +14,23 @@ spec:
       helm:
         valueFiles:
           - $values/platform/dashboard/headlamp/helm/values.yaml
-
+        patches:
+          - target:
+              kind: Service
+              name: headlamp-app
+            patch: |
+              - op: replace
+                path: /spec/type
+                value: NodePort
+              - op: add
+                path: /spec/ports/0/nodePort
+                value: 30020
     - repoURL: http://192.168.2.8:37000/eluna/data-platform.git
       targetRevision: main
       ref: values
-
   destination:
     server: https://kubernetes.default.svc
     namespace: headlamp
-
   syncPolicy:
     automated:
       prune: true
