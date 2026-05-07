@@ -16,7 +16,7 @@ spec:
           - $values/platform/dashboard/headlamp/helm/values.yaml    
         patches:
           - target:
-              kind: service
+              kind: Service
               name: headlamp-app
             patch: |
               - op: add
