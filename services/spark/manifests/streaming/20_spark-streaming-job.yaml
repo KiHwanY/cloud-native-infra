@@ -6,12 +6,6 @@ metadata:
 spec:
   type: Python
   sparkVersion: "3.5.1"
-  uiService:
-    enable: true
-    port: 4040
-    type: NodePort
-    servicePort: 4040
-    nodePort: 30111
   pythonVersion: "3"
   mode: cluster
   image: "harbor.local/library/spark-streaming-custom:3.5.1-v3"
