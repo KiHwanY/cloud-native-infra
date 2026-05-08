@@ -5,7 +5,7 @@ metadata:
   namespace: airflow
 subjects:
 - kind: ServiceAccount
-  name: airflow-worker
+  name: airflow-helm-worker
   namespace: airflow
 roleRef:
   kind: Role
