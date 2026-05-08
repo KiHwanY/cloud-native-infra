@@ -4,7 +4,7 @@ metadata:
   name: kafka-topic
   namespace: argocd
   annotations:
-    argocd.argoproj.io/sync-wave: "74"
+    argocd.argoproj.io/sync-wave: "75"
 spec:
   project: default
 
