@@ -1,3 +1,15 @@
+image:
+  registry: harbor.local
+  repository: library/superset-custom
+  tag: "5.0.1"
+  pullPolicy: IfNotPresent
+
+initImage:
+  registry: harbor.local
+  repository: library/superset-dockerize
+  tag: "dockerize"
+  pullPolicy: IfNotPresent
+
 service:
   type: NodePort
   nodePort:
@@ -6,15 +18,30 @@ service:
 ingress:
   enabled: false
 
-image:
-  repository: harbor.local/library/superset-custom
-  tag: "5.0.1"
-  pullPolicy: IfNotPresent
+resources:
+  requests:
+    cpu: 500m
+    memory: 512Mi
+  limits:
+    cpu: 1000m
+    memory: 1Gi
 
-initImage:
-  repository: harbor.local/library/superset-dockerize
-  tag: "dockerize"
-  pullPolicy: IfNotPresent
+supersetNode:
+  replicaCount: 1
+
+supersetWorker:
+  replicaCount: 1
+
+supersetCeleryBeat:
+  enabled: true
+
+secretEnv:
+  create: true
+
+configOverrides:
+  secret: |
+    SECRET_KEY = 'UEp10tAn2qzHK2wzng2f4Q6EKv26aBsDYKfrg5le9qWhihn3aPDMb+1i'
+    SQLALCHEMY_DATABASE_URI = "postgresql+psycopg2://admin:admin123@superset-helm-postgresql:5432/superset"
 
 postgresql:
   enabled: true
@@ -38,21 +65,3 @@ redis:
     registry: harbor.local
     repository: library/redis
     tag: "7.2"
-
-supersetNode:
-  replicaCount: 1
-
-supersetWorker:
-  replicaCount: 1
-
-supersetCeleryBeat:
-  enabled: true
-
-secretEnv:
-  create: true
-
-configOverrides:
-  secret: |
-    SECRET_KEY = 'UEp10tAn2qzHK2wzng2f4Q6EKv26aBsDYKfrg5le9qWhihn3aPDMb+1i'
-    SQLALCHEMY_DATABASE_URI = "postgresql+psycopg2://admin:admin123@superset-helm-postgresql:5432/superset"
-
