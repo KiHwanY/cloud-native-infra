@@ -1,12 +1,10 @@
 image:
-  registry: harbor.local
-  repository: library/superset-custom
+  repository: harbor.local/library/superset-custom
   tag: "5.0.1"
   pullPolicy: IfNotPresent
 
 initImage:
-  registry: harbor.local
-  repository: library/superset-dockerize
+  repository: harbor.local/library/superset-dockerize
   tag: "dockerize"
   pullPolicy: IfNotPresent
 
