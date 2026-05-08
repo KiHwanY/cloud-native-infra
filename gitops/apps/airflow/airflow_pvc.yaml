@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: airflow-pvc
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "91"
+spec:
+  project: default
+  source:
+    repoURL: 'http://192.168.2.8:37000/eluna/data-platform.git'
+    targetRevision: main
+    path: services/airflow/manifests/10_pvc
+  destination:
+    server: 'https://kubernetes.default.svc'
+    namespace: airflow
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
