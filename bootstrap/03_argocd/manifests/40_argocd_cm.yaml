@@ -9,6 +9,8 @@ metadata:
   name: argocd-cm
   namespace: argocd
 data:
+  # api 토큰 발급 위한 계정 생성
+  accounts.chimera: apiKey
   resource.customizations.health.ceph.rook.io_CephCluster: |
     hs = {}
 
