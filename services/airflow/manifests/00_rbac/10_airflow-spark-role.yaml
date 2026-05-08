@@ -8,5 +8,5 @@ rules:
   resources: ["sparkapplications", "sparkapplications/status"]
   verbs: ["create", "get", "watch", "list", "update", "patch", "delete"]
 - apiGroups: [""]
-  resources: ["pods", "pods/log", "pods/status"]
-  verbs: ["get", "watch", "list"]
+  resources: ["pods", "pods/log", "pods/status", "services", "configmaps", "persistentvolumeclaims"]
+  verbs: [ "create", "get", "watch", "list", "update", "patch", "delete", "deletecollection"]
