@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: banner
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: banner
+  template:
+    metadata:
+      labels:
+        app: banner
+    spec:
+      containers:
+        - name: banner
+          image: harbor.local/apps/eluna-banner
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 80
