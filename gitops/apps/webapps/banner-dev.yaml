@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: banner-dev
+  name: webapps-banner-dev
   namespace: argocd
 spec:
   project: default
