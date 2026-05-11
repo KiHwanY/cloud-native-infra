@@ -5,7 +5,7 @@ namespace: webapps-stage
 
 images:
   - name: harbor.local/apps/eluna-banner
-    newTag: stage-467a4aa0
+    newTag: stage-6f3fc586
 
 patches:
   - path: ingress-patch.yaml
