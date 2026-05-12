@@ -10,12 +10,20 @@ spec:
   mode: cluster
   image: "harbor.local/library/spark-streaming-custom:3.5.1-v3"
   mainApplicationFile: "local:///opt/scripts/syslog_consumer.py"
+
+    #  deps:
+    #packages:
+    # - org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.1
+    # - io.delta:delta-spark_2.12:3.1.0
+    # - org.apache.hadoop:hadoop-aws:3.3.4
+    # - com.amazonaws:aws-java-sdk-bundle:1.12.262
+
   sparkConf:
     # --- Delta Lake 설정 ---
     "spark.sql.extensions": "io.delta.sql.DeltaSparkSessionExtension"
     "spark.sql.catalog.spark_catalog": "org.apache.spark.sql.delta.catalog.DeltaCatalog"
 
-    # --- Ceph/S3 접속 정보 ---
+    # --- Ceph/S3 접속 정보 (실제 값으로 채워주세요) ---
     "spark.hadoop.fs.s3a.impl": "org.apache.hadoop.fs.s3a.S3AFileSystem"
     "spark.hadoop.fs.s3a.endpoint": "http://rook-ceph-rgw-ceph-store.rook-ceph.svc:80"
     "spark.hadoop.fs.s3a.access.key": "QI6AB6941SDVTBTTAIWP"
@@ -30,20 +38,13 @@ spec:
     "spark.kubernetes.executor.volumes.persistentVolumeClaim.python-script-vol.options.claimName": "spark-data-pvc"
     "spark.kubernetes.executor.volumes.persistentVolumeClaim.python-script-vol.mount.path": "/opt/scripts"
 
-    # --- Spark UI 설정 ---
-    "spark.ui.enabled": "true"
-    "spark.ui.port": "4040"
-
   driver:
     cores: 1
     memory: "1024m"
     serviceAccount: spark-sa
-    uiOptions:
-      serviceType: NodePort
-      servicePort: 4040
-      serviceNodePort: 31040
 
   executor:
     cores: 1
     instances: 1
     memory: "1024m"
+
