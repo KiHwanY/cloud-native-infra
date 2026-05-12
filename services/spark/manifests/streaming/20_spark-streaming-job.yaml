@@ -40,7 +40,8 @@ spec:
     serviceAccount: spark-sa
     uiOptions:
       serviceType: NodePort
-      servicePort: 30111
+      servicePort: 4040
+      serviceNodePort: 31040
 
   executor:
     cores: 1
