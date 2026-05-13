@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: chimera
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: chimera
+
+  template:
+    metadata:
+      labels:
+        app: chimera
+
+    spec:
+      containers:
+        - name: chimera
+
+          image: harbor.local/apps/chimera:latest
+
+          imagePullPolicy: Always
+
+          ports:
+            - containerPort: 8080
