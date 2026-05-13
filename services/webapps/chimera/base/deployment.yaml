@@ -20,7 +20,7 @@ spec:
       containers:
         - name: chimera
 
-          image: harbor.local/apps/chimera:latest
+          image: harbor.local/apps/chimera:v0.1.0
 
           imagePullPolicy: Always
 
