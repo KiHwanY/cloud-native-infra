@@ -8,7 +8,7 @@ resources:
 
 images:
   - name: harbor.local/apps/chimera
-    newTag: latest
+    newTag: v0.1.0
 
 patches:
   - path: ingress-patch.yaml
