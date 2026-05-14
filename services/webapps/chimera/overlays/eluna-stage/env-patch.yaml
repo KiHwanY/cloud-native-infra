@@ -24,3 +24,7 @@ spec:
 
             - name: BUILD_TIME
               value: "__BUILD_TIME__"
+              
+            # Spring Profile
+            - name: SPRING_PROFILES_ACTIVE
+              value: dev
