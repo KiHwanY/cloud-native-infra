@@ -23,7 +23,7 @@ spec:
               value: "139e9f0a"
 
             - name: BUILD_TIME
-              value: "__BUILD_TIME__"
+              value: "2026-05-14T08:20:42"
               
             # Spring Profile
             - name: SPRING_PROFILES_ACTIVE
