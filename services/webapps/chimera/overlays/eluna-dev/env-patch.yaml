@@ -24,6 +24,3 @@ spec:
 
             - name: BUILD_TIME
               value: "2026-05-14T05:02:10"
-
-            - name: SPRING_PROFILES_ACTIVE
-              value: "dev"

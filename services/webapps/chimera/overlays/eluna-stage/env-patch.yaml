@@ -9,7 +9,7 @@ spec:
     spec:
       containers:
         - name: chimera
-        
+
         # CI/CD build metadata
         # GitLab CI deploy stage 에서 branch/tag/commit 정보로 치환됨
           env:
@@ -23,7 +23,4 @@ spec:
               value: "139e9f0a"
 
             - name: BUILD_TIME
-              value: "2026-05-14T06:03:54"
-
-            - name: SPRING_PROFILES_ACTIVE
-              value: "stage"
+              value: "__BUILD_TIME__"
