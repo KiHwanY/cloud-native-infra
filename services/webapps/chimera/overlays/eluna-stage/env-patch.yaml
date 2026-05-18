@@ -9,7 +9,7 @@ spec:
     spec:
       containers:
         - name: chimera
-        
+
         # CI/CD build metadata
         # GitLab CI deploy stage 에서 branch/tag/commit 정보로 치환됨
           env:
@@ -30,4 +30,4 @@ spec:
               
             # Spring Profile
             - name: SPRING_PROFILES_ACTIVE
-              value: "stage"
+              value: dev

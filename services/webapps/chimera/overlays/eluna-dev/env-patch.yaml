@@ -32,5 +32,3 @@ spec:
             - name: SPRING_PROFILES_ACTIVE
               value: dev
 
-            - name: SPRING_PROFILES_ACTIVE
-              value: "dev"
