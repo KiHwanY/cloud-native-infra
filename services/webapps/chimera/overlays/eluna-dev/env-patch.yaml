@@ -14,16 +14,23 @@ spec:
         # GitLab CI deploy stage 에서 branch/tag/commit 정보로 치환됨
           env:
             - name: APP_VERSION
-              value: "__APP_VERSION__"
+              value: ""
 
             - name: GIT_BRANCH
-              value: "__GIT_BRANCH__"
+              value: ""
 
             - name: GIT_COMMIT
-              value: "__GIT_COMMIT__"
+              value: ""
 
             - name: BUILD_TIME
-              value: "__BUILD_TIME__"
+              value: ""
+
+            - name: RECENT_COMMITS_B64
+              value: ""
+              
+            # Spring Profile
+            - name: SPRING_PROFILES_ACTIVE
+              value: dev
 
             - name: SPRING_PROFILES_ACTIVE
               value: "dev"
