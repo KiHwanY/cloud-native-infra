@@ -14,16 +14,19 @@ spec:
         # GitLab CI deploy stage 에서 branch/tag/commit 정보로 치환됨
           env:
             - name: APP_VERSION
-              value: "eluna-stage-139e9f0a"
+              value: ""
 
             - name: GIT_BRANCH
-              value: "eluna-stage"
+              value: ""
 
             - name: GIT_COMMIT
-              value: "139e9f0a"
+              value: ""
 
             - name: BUILD_TIME
-              value: "2026-05-14T08:20:42"
+              value: ""
+
+            - name: RECENT_COMMITS_B64
+              value: ""
               
             # Spring Profile
             - name: SPRING_PROFILES_ACTIVE
