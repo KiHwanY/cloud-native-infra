@@ -14,19 +14,19 @@ spec:
         # GitLab CI deploy stage 에서 branch/tag/commit 정보로 치환됨
           env:
             - name: APP_VERSION
-              value: "eluna-dev-42e84d47"
+              value: "eluna-dev-1c961092"
 
             - name: GIT_BRANCH
               value: "eluna-dev"
 
             - name: GIT_COMMIT
-              value: "42e84d47"
+              value: "1c961092"
 
             - name: BUILD_TIME
-              value: "2026-05-19T05:58:04"
+              value: "2026-05-19T06:25:20"
 
             - name: RECENT_COMMITS_B64
-              value: "NDJlODRkNHxNZXJnZSBicmFuY2ggJ2VsdW5hLXByb21ldGhldXMtdjMnIGludG8gJ2VsdW5hL2Rldid87JiB64KoIOq5gHwyMDI2LTA1LTE5OzllMDBmZGV8TWVyZ2UgYnJhbmNoICdlbHVuYS1wcm9tZXRoZXVzLXYzJyBvZiBodHRwOi8vMTkyLjE2OC4yLjg6MzcwMDAvc29sdXRpb24vY2hpbWVyYSBpbnRvIGVsdW5hLXByb21ldGhldXMtdjN8Qk9PSy1UUE80MUNUOExTXGNvdXJhfDIwMjYtMDUtMTk7OTIwM2EyYnxmZWF0IDogUHJvbWV0aGV1cyBLOHMg66mU7Yq466at7KCV67O0IOyImOynkSBQcm9tUUwgQXBpIOy2lOqwgHxCT09LLVRQTzQxQ1Q4TFNcY291cmF8MjAyNi0wNS0xOTs4YWNmZDgzfHJlZmFjdCA6IFByb21ldGhldXMg7LCo7Yq4IOy2lOqwgCAxLiBBbGVydCAgc2V2ZXJpdHkg67aE7Y+sIOywqO2KuCDstpTqsIAgLSBBbGVydCDsoJXrs7TsnZgg6ri06riJ64+E66W8IOywqO2KuOuhnCDtkZztmIR8Q2hhbnwyMDI2LTA1LTE5OzBjOThkMTJ8TWVyZ2UgYnJhbmNoICdlbHVuYS1od2FuLXYxJyBpbnRvICdlbHVuYS9kZXYnfEtpSHdhbnwyMDI2LTA1LTE5Cg=="
+              value: "MWM5NjEwOXxNZXJnZSBicmFuY2ggJ2VsdW5hLWh3YW4tdjEnIGludG8gJ2VsdW5hL2Rldid8S2lId2FufDIwMjYtMDUtMTk7YmM1NDdhOXxhZGQgT3NzQXBpQ2VydEtleUhzdHJ5IHNhdmUgbG9naWMgZm9yIEFQSSBrZXkgc2VsZWN0IGFuZCB1cGRhdGUgaGlzdG9yeXxLaUh3YW58MjAyNi0wNS0xOTs0MmU4NGQ0fE1lcmdlIGJyYW5jaCAnZWx1bmEtcHJvbWV0aGV1cy12MycgaW50byAnZWx1bmEvZGV2J3zsmIHrgqgg6rmAfDIwMjYtMDUtMTk7OWUwMGZkZXxNZXJnZSBicmFuY2ggJ2VsdW5hLXByb21ldGhldXMtdjMnIG9mIGh0dHA6Ly8xOTIuMTY4LjIuODozNzAwMC9zb2x1dGlvbi9jaGltZXJhIGludG8gZWx1bmEtcHJvbWV0aGV1cy12M3xCT09LLVRQTzQxQ1Q4TFNcY291cmF8MjAyNi0wNS0xOTs5MjAzYTJifGZlYXQgOiBQcm9tZXRoZXVzIEs4cyDrqZTtirjrpq3soJXrs7Qg7IiY7KeRIFByb21RTCBBcGkg7LaU6rCAfEJPT0stVFBPNDFDVDhMU1xjb3VyYXwyMDI2LTA1LTE5Cg=="
               
             # Spring Profile
             - name: SPRING_PROFILES_ACTIVE
