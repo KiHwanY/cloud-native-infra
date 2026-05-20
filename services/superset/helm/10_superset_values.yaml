@@ -50,6 +50,7 @@ postgresql:
   auth:
     username: admin
     password: admin123
+    postgresPassword: admin123    
     database: superset
   primary:
     persistence:
