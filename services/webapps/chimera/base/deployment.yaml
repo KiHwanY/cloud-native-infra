@@ -29,6 +29,8 @@ spec:
           # Kubernetes runtime metadata
           # Pod 생성 시 Kubernetes Downward API 로 자동 주입됨
           env:
+            - name: TZ
+              value: Asia/Seoul
             - name: POD_NAME
               valueFrom:
                 fieldRef:
