@@ -14,19 +14,19 @@ spec:
         # GitLab CI deploy stage 에서 branch/tag/commit 정보로 치환됨
           env:
             - name: APP_VERSION
-              value: "eluna-dev-9908308e"
+              value: "eluna-dev-853c7172"
 
             - name: GIT_BRANCH
               value: "eluna-dev"
 
             - name: GIT_COMMIT
-              value: "9908308e"
+              value: "853c7172"
 
             - name: BUILD_TIME
-              value: "2026-05-21T03:14:13"
+              value: "2026-05-21T04:33:56"
 
             - name: RECENT_COMMITS_B64
-              value: "OTkwODMwOHxFbHVuYSDrqqjri4jthLDrp4Eg7JyE7LmYIOuzgOqyvXxCT09LLTlFRVEwTDRFUjdccm9ra3V8MjAyNi0wNS0yMTs1YzcyYzlmfE1lcmdlIGJyYW5jaCAnZWx1bmEtb3BlcmF0aW9uLXYyJyBpbnRvIGVsdW5hL2RldnxCT09LLTlFRVEwTDRFUjdccm9ra3V8MjAyNi0wNS0yMTtiMDc2OWE2fOyXmOujqOuCmCDrqqjri4jthLDrp4Eg7Y6Y7J207KeAIO2KuOufrOu4lCDsnbTsiogg67CPIFBJRCDqtIDroKgg7J6R7JeF7LaU6rCAfEJPT0stOUVFUTBMNEVSN1xyb2trdXwyMDI2LTA1LTIxO2VlZTY1MGJ8Zml4OiBLVUJFUk5FVEVTIGNsY3RfdHlwZV9jZCDrk6TsnZgg642w7J207YSw66eMIHN0cmVhbSwgc25hcHNob3DsnLzroZwg67Cb7J2EIOyImCDsnojrj4TroZ0g67OA6rK9IChTU0UpfFNTT05HX0JPT0t8MjAyNi0wNS0yMTs0MGEyZTRlfGZpeDogQUlSRkxPVyBjbGN0X3R5cGVfY2Qg65Ok7J2YIOuNsOydtO2EsOunjCBzdHJlYW0sIHNuYXBzaG9w7Jy866GcIOuwm+ydhCDsiJgg7J6I64+E66GdIOuzgOqyvSAoU1NFKXxTU09OR19CT09LfDIwMjYtMDUtMjEK"
+              value: "ODUzYzcxN3zsobDtmowg7L+866asIOuzgOqyvXxCT09LLTlFRVEwTDRFUjdccm9ra3V8MjAyNi0wNS0yMTs5OTA4MzA4fEVsdW5hIOuqqOuLiO2EsOungSDsnITsuZgg67OA6rK9fEJPT0stOUVFUTBMNEVSN1xyb2trdXwyMDI2LTA1LTIxOzVjNzJjOWZ8TWVyZ2UgYnJhbmNoICdlbHVuYS1vcGVyYXRpb24tdjInIGludG8gZWx1bmEvZGV2fEJPT0stOUVFUTBMNEVSN1xyb2trdXwyMDI2LTA1LTIxO2IwNzY5YTZ87JeY66Oo64KYIOuqqOuLiO2EsOungSDtjpjsnbTsp4Ag7Yq465+s67iUIOydtOyKiCDrsI8gUElEIOq0gOugqCDsnpHsl4XstpTqsIB8Qk9PSy05RUVRMEw0RVI3XHJva2t1fDIwMjYtMDUtMjE7ZWVlNjUwYnxmaXg6IEtVQkVSTkVURVMgY2xjdF90eXBlX2NkIOuTpOydmCDrjbDsnbTthLDrp4wgc3RyZWFtLCBzbmFwc2hvcOycvOuhnCDrsJvsnYQg7IiYIOyeiOuPhOuhnSDrs4Dqsr0gKFNTRSl8U1NPTkdfQk9PS3wyMDI2LTA1LTIxCg=="
               
             # Spring Profile
             - name: SPRING_PROFILES_ACTIVE
