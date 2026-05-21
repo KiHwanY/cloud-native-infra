@@ -34,6 +34,9 @@ spec:
      # S3Guard 비활성화 추가 ← 핵심
     "spark.hadoop.fs.s3a.metadatastore.impl": "org.apache.hadoop.fs.s3a.s3guard.NullMetadataStore"
     "spark.hadoop.fs.s3a.s3guard.ddb.region": ""
+    "spark.hadoop.fs.s3a.multipart.purge": "false"
+    "spark.hadoop.fs.s3a.committer.name": "directory"
+    "spark.hadoop.fs.s3a.bucket.spark-event-logs.metadatastore.impl": "org.apache.hadoop.fs.s3a.s3guard.NullMetadataStore"
     # --- 이벤트 로그 설정 ---        
     "spark.eventLog.enabled": "true"   
     "spark.eventLog.dir": "s3a://spark-event-logs"
