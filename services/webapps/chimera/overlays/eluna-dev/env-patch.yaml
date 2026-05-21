@@ -14,19 +14,19 @@ spec:
         # GitLab CI deploy stage 에서 branch/tag/commit 정보로 치환됨
           env:
             - name: APP_VERSION
-              value: "eluna-dev-9a0ac953"
+              value: "eluna-dev-979907ce"
 
             - name: GIT_BRANCH
               value: "eluna-dev"
 
             - name: GIT_COMMIT
-              value: "9a0ac953"
+              value: "979907ce"
 
             - name: BUILD_TIME
-              value: "2026-05-21T10:38:09"
+              value: "2026-05-21T10:52:15"
 
             - name: RECENT_COMMITS_B64
-              value: "OWEwYWM5NXxyZWZhY3QgOiAxLiBBaXJmbG93RGFzaGJvYXJkLmh0bWwgIOywqO2KuCAvIOyYgeyXreuzhCBDU1Mg67OA6rK9IDIuIFByb21ldGhldXMg6rCBIOyYgeyXreuzhCDrs7TsobAg7ISk66qFIOy2lOqwgCAzLiBBaXJmbG93QXBpQ2xpZW50IC0gQWlyZmxvd+yqvSB0YXNrSWQsIG1hcEluZGV4LCB0cnlOdW1iZXIsIGV4dHJhIOy7rOufvCDstpTqsIB8Q2hhbnwyMDI2LTA1LTIxOzlhZmViN2Z8TWVyZ2UgYnJhbmNoICdlbHVuYS1od2FuLXYxJyBpbnRvICdlbHVuYS9kZXYnfEtpSHdhbnwyMDI2LTA1LTIxO2FiY2M5NzZ8QWlyZmxvdyBEQUcg7Zmc7ISx7ZmUL+u5hO2ZnOyEse2ZlCBSRVNUIEFQSSDstpTqsIB8S2lId2FufDIwMjYtMDUtMjE7NjQ0M2YxZnxNZXJnZSBicmFuY2ggJ2VsdW5hLWh3YW4tdjEnIGludG8gJ2VsdW5hL2Rldid8S2lId2FufDIwMjYtMDUtMjE7ZjVjOTkyMHxLdWJlcm5ldGVzIFBvZCDrpqzshozsiqQg7IKs7Jqp66WgIOqzhOyCsCDqsJzshKB8S2lId2FufDIwMjYtMDUtMjEK"
+              value: "OTc5OTA3Y3zsg4Hri6gg7JeF642w7J207Yq4IOyLnOqwhCDshKTsoJUg7LaU6rCAfEJPT0stSURMOU4zQzJKQ1xqc2dhMXwyMDI2LTA1LTIxOzlhMGFjOTV8cmVmYWN0IDogMS4gQWlyZmxvd0Rhc2hib2FyZC5odG1sICDssKjtirggLyDsmIHsl63rs4QgQ1NTIOuzgOqyvSAyLiBQcm9tZXRoZXVzIOqwgSDsmIHsl63rs4Qg67O07KGwIOyEpOuqhSDstpTqsIAgMy4gQWlyZmxvd0FwaUNsaWVudCAtIEFpcmZsb3fsqr0gdGFza0lkLCBtYXBJbmRleCwgdHJ5TnVtYmVyLCBleHRyYSDsu6zrn7wg7LaU6rCAfENoYW58MjAyNi0wNS0yMTs5YWZlYjdmfE1lcmdlIGJyYW5jaCAnZWx1bmEtaHdhbi12MScgaW50byAnZWx1bmEvZGV2J3xLaUh3YW58MjAyNi0wNS0yMTthYmNjOTc2fEFpcmZsb3cgREFHIO2ZnOyEse2ZlC/ruYTtmZzshLHtmZQgUkVTVCBBUEkg7LaU6rCAfEtpSHdhbnwyMDI2LTA1LTIxOzY0NDNmMWZ8TWVyZ2UgYnJhbmNoICdlbHVuYS1od2FuLXYxJyBpbnRvICdlbHVuYS9kZXYnfEtpSHdhbnwyMDI2LTA1LTIxCg=="
               
             # Spring Profile
             - name: SPRING_PROFILES_ACTIVE
