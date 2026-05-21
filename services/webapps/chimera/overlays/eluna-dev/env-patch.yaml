@@ -14,19 +14,19 @@ spec:
         # GitLab CI deploy stage 에서 branch/tag/commit 정보로 치환됨
           env:
             - name: APP_VERSION
-              value: "eluna-dev-eee650bd"
+              value: "eluna-dev-5c72c9fb"
 
             - name: GIT_BRANCH
               value: "eluna-dev"
 
             - name: GIT_COMMIT
-              value: "eee650bd"
+              value: "5c72c9fb"
 
             - name: BUILD_TIME
-              value: "2026-05-21T02:59:25"
+              value: "2026-05-21T03:05:45"
 
             - name: RECENT_COMMITS_B64
-              value: "ZWVlNjUwYnxmaXg6IEtVQkVSTkVURVMgY2xjdF90eXBlX2NkIOuTpOydmCDrjbDsnbTthLDrp4wgc3RyZWFtLCBzbmFwc2hvcOycvOuhnCDrsJvsnYQg7IiYIOyeiOuPhOuhnSDrs4Dqsr0gKFNTRSl8U1NPTkdfQk9PS3wyMDI2LTA1LTIxOzQwYTJlNGV8Zml4OiBBSVJGTE9XIGNsY3RfdHlwZV9jZCDrk6TsnZgg642w7J207YSw66eMIHN0cmVhbSwgc25hcHNob3DsnLzroZwg67Cb7J2EIOyImCDsnojrj4TroZ0g67OA6rK9IChTU0UpfFNTT05HX0JPT0t8MjAyNi0wNS0yMTsxMzY1NDdjfGZpeDoga2Fma2EgY2xjdF90eXBlX2NkIOuTpOydmCDrjbDsnbTthLDrp4wgc3RyZWFtLCBzbmFwc2hvcOycvOuhnCDrsJvsnYQg7IiYIOyeiOuPhOuhnSDrs4Dqsr0gKFNTRSl8U1NPTkdfQk9PS3wyMDI2LTA1LTIxO2IwYzFmYzV8ZG9jczoga2Fma2EgU1NFIHJlc3BvbnNlIOygleuztCDrp4jtgazri6TsmrQg7YyM7J28IOy2lOqwgHxTU09OR19CT09LfDIwMjYtMDUtMjE7YjM5ZDRjZXxmaXg6IGthZmthIFRvcGljIOuqqeuhnSDsobDtmowg7IucIG5vZGVMaXN0IOygleuztOuPhCDstpTqsIB8U1NPTkdfQk9PS3wyMDI2LTA1LTIxCg=="
+              value: "NWM3MmM5ZnxNZXJnZSBicmFuY2ggJ2VsdW5hLW9wZXJhdGlvbi12MicgaW50byBlbHVuYS9kZXZ8Qk9PSy05RUVRMEw0RVI3XHJva2t1fDIwMjYtMDUtMjE7YjA3NjlhNnzsl5jro6jrgpgg66qo64uI7YSw66eBIO2OmOydtOyngCDtirjrn6zruJQg7J207IqIIOuwjyBQSUQg6rSA66CoIOyekeyXhey2lOqwgHxCT09LLTlFRVEwTDRFUjdccm9ra3V8MjAyNi0wNS0yMTtlZWU2NTBifGZpeDogS1VCRVJORVRFUyBjbGN0X3R5cGVfY2Qg65Ok7J2YIOuNsOydtO2EsOunjCBzdHJlYW0sIHNuYXBzaG9w7Jy866GcIOuwm+ydhCDsiJgg7J6I64+E66GdIOuzgOqyvSAoU1NFKXxTU09OR19CT09LfDIwMjYtMDUtMjE7NDBhMmU0ZXxmaXg6IEFJUkZMT1cgY2xjdF90eXBlX2NkIOuTpOydmCDrjbDsnbTthLDrp4wgc3RyZWFtLCBzbmFwc2hvcOycvOuhnCDrsJvsnYQg7IiYIOyeiOuPhOuhnSDrs4Dqsr0gKFNTRSl8U1NPTkdfQk9PS3wyMDI2LTA1LTIxOzEzNjU0N2N8Zml4OiBrYWZrYSBjbGN0X3R5cGVfY2Qg65Ok7J2YIOuNsOydtO2EsOunjCBzdHJlYW0sIHNuYXBzaG9w7Jy866GcIOuwm+ydhCDsiJgg7J6I64+E66GdIOuzgOqyvSAoU1NFKXxTU09OR19CT09LfDIwMjYtMDUtMjEK"
               
             # Spring Profile
             - name: SPRING_PROFILES_ACTIVE
