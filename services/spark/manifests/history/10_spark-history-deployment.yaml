@@ -22,7 +22,7 @@ spec:
           env:
             - name: SPARK_HISTORY_OPTS
               value: >-
-                -Dspark.history.fs.logDirectory=s3a://spark-event-logs
+                -Dspark.history.fs.logDirectory=s3a://spark-event-logs/
                 -Dspark.history.ui.port=18080
                 -Dspark.history.fs.update.interval=10s
                 -Dspark.hadoop.fs.s3a.impl=org.apache.hadoop.fs.s3a.S3AFileSystem
