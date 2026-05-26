@@ -6,7 +6,10 @@ metadata:
   annotations:
     nginx.ingress.kubernetes.io/configuration-snippet: |      
       proxy_set_header Authorization "Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6ImxYVmFIWkkwdGNIdERWQ1RwcVRaUXJJbFFqUGVjNzdSbVQ3MXoxWnctUmMifQ.eyJhdWQiOlsiaHR0cHM6Ly9rdWJlcm5ldGVzLmRlZmF1bHQuc3ZjLmNsdXN0ZXIubG9jYWwiXSwiZXhwIjoyMDkzMzg2MjE2LCJpYXQiOjE3NzgwMjYyMTYsImlzcyI6Imh0dHBzOi8va3ViZXJuZXRlcy5kZWZhdWx0LnN2Yy5jbHVzdGVyLmxvY2FsIiwianRpIjoiNWE3OGY2ZDItOTkxOS00MjlhLWJhYzQtZjMyNjYzMzM1YTE5Iiwia3ViZXJuZXRlcy5pbyI6eyJuYW1lc3BhY2UiOiJoZWFkbGFtcCIsInNlcnZpY2VhY2NvdW50Ijp7Im5hbWUiOiJoZWFkbGFtcC1hZG1pbiIsInVpZCI6ImM3MzkzY2E5LTBkN2QtNDdmYS1iZGE1LWE0YzQxYTAyMjY3NSJ9fSwibmJmIjoxNzc4MDI2MjE2LCJzdWIiOiJzeXN0ZW06c2VydmljZWFjY291bnQ6aGVhZGxhbXA6aGVhZGxhbXAtYWRtaW4ifQ.2MCjKhAXLA5z4RaDh1ZOnCa9mW5VKwaxLf1-tr1bt7Kg55kASAoW_cyRew5oqAhXdbgsaoCjX1K0fMjsKycTmnzegLwUB8OWS9hr2lI3w5D0u_gzaWwq3A5xx1YjQQ9Vx2an2ZE0B2UyeIRuucSVszWFAJKfoCjmFYHFT-0uORW2TOngq8kuqFllxQGf5acLpfXWgssBV2t5fOC0Mm_k_hFXIxMWCWF81_gYqOG8Tb7e1gQfZcqrZL3l9Bg_1DiUqaZ8eqnK2pLq5DOOl_KwlBexswr7rug243Qw_fk2uPQrVizsZpruegTlGUsmvTxT1cW93jqzJRZdCtLhVctsAg";
-
+    nginx.ingress.kubernetes.io/enable-cors: "true"
+    nginx.ingress.kubernetes.io/cors-allow-origin: "*"
+    nginx.ingress.kubernetes.io/cors-allow-methods: "GET, POST, PUT, DELETE, OPTIONS"
+    nginx.ingress.kubernetes.io/cors-allow-headers: "Authorization, Content-Type"
 spec:
   ingressClassName: nginx
   rules:
