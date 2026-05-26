@@ -8,22 +8,13 @@ spec:
   sparkVersion: "3.5.1"
   pythonVersion: "3"
   mode: cluster
-  image: "harbor.local/library/spark-streaming-custom:3.5.1-v3"
+  image: "harbor.local/library/spark-streaming-custom:3.5.1-v5"
   mainApplicationFile: "local:///opt/scripts/syslog_consumer.py"
-
-    #  deps:
-    #packages:
-    # - org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.1
-    # - io.delta:delta-spark_2.12:3.1.0
-    # - org.apache.hadoop:hadoop-aws:3.3.4
-    # - com.amazonaws:aws-java-sdk-bundle:1.12.262
-
   sparkConf:
     # --- Delta Lake 설정 ---
     "spark.sql.extensions": "io.delta.sql.DeltaSparkSessionExtension"
     "spark.sql.catalog.spark_catalog": "org.apache.spark.sql.delta.catalog.DeltaCatalog"
-
-    # --- Ceph/S3 접속 정보 (실제 값으로 채워주세요) ---
+    # --- Ceph/S3 접속 정보 ---
     "spark.hadoop.fs.s3a.impl": "org.apache.hadoop.fs.s3a.S3AFileSystem"
     "spark.hadoop.fs.s3a.endpoint": "http://rook-ceph-rgw-ceph-store.rook-ceph.svc:80"
     "spark.hadoop.fs.s3a.access.key": "QI6AB6941SDVTBTTAIWP"
@@ -31,20 +22,29 @@ spec:
     "spark.hadoop.fs.s3a.path.style.access": "true"
     "spark.hadoop.fs.s3a.connection.ssl.enabled": "false"
     "spark.hadoop.fs.s3a.aws.credentials.provider": "org.apache.hadoop.fs.s3a.SimpleAWSCredentialsProvider"
-
-    # --- PVC 볼륨 설정 ---
+   
+     # --- S3Guard 비활성화 ---
+    "spark.hadoop.fs.s3a.metadatastore.impl": "org.apache.hadoop.fs.s3a.s3guard.NullMetadataStore"
+    # --- 이벤트 로그 설정 ---
+    "spark.eventLog.enabled": "true"
+    "spark.eventLog.dir": "s3a://spark-event-logs/"
+    "spark.eventLog.compress": "false"
+    # --- S3A 업로드 설정 ---
+    "spark.hadoop.fs.s3a.multipart.size": "104857600"
+    "spark.hadoop.fs.s3a.fast.upload": "true"
+    "spark.hadoop.fs.s3a.fast.upload.buffer": "bytebuffer"
+     # --- PVC 볼륨 설정 ---
     "spark.kubernetes.driver.volumes.persistentVolumeClaim.python-script-vol.options.claimName": "spark-data-pvc"
     "spark.kubernetes.driver.volumes.persistentVolumeClaim.python-script-vol.mount.path": "/opt/scripts"
     "spark.kubernetes.executor.volumes.persistentVolumeClaim.python-script-vol.options.claimName": "spark-data-pvc"
     "spark.kubernetes.executor.volumes.persistentVolumeClaim.python-script-vol.mount.path": "/opt/scripts"
-
   driver:
     cores: 1
-    memory: "1024m"
+    memory: "2g"
+    memoryOverhead: "1g"
     serviceAccount: spark-sa
-
   executor:
     cores: 1
-    instances: 1
-    memory: "1024m"
-
+    instances: 2
+    memory: "2g"
+    memoryOverhead: "2g"
