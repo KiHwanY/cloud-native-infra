@@ -15,14 +15,14 @@ spec:
     spec:
       containers:
         - name: spark-history-server
-          image: harbor.local/library/spark-streaming-custom:3.5.1-v3
+          image: harbor.local/library/spark-streaming-custom:3.5.1-v4
           command:
             - /opt/spark/bin/spark-class
             - org.apache.spark.deploy.history.HistoryServer
           env:
             - name: SPARK_HISTORY_OPTS
               value: >-
-                -Dspark.history.fs.logDirectory=s3a://spark-event-logs/
+                -Dspark.history.fs.logDirectory=s3a://spark-event-logs
                 -Dspark.history.ui.port=18080
                 -Dspark.history.fs.update.interval=10s
                 -Dspark.hadoop.fs.s3a.impl=org.apache.hadoop.fs.s3a.S3AFileSystem
@@ -32,6 +32,7 @@ spec:
                 -Dspark.hadoop.fs.s3a.path.style.access=true
                 -Dspark.hadoop.fs.s3a.connection.ssl.enabled=false
                 -Dspark.hadoop.fs.s3a.aws.credentials.provider=org.apache.hadoop.fs.s3a.SimpleAWSCredentialsProvider
+                -Dspark.hadoop.fs.s3a.metadatastore.impl=org.apache.hadoop.fs.s3a.s3guard.NullMetadataStore
                 -Dspark.sql.extensions=io.delta.sql.DeltaSparkSessionExtension
                 -Dspark.sql.catalog.spark_catalog=org.apache.spark.sql.delta.catalog.DeltaCatalog
           ports:
