@@ -40,10 +40,11 @@ spec:
     "spark.kubernetes.executor.volumes.persistentVolumeClaim.python-script-vol.mount.path": "/opt/scripts"
   driver:
     cores: 1
-    memory: "1024m"
+    memory: "2g"
+    memoryOverhead: "1g"
     serviceAccount: spark-sa
   executor:
     cores: 1
     instances: 2
     memory: "2g"
-    memoryOverhead: "1g"
+    memoryOverhead: "2g"
