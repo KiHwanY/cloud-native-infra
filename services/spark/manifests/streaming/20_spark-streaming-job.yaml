@@ -27,7 +27,7 @@ spec:
     "spark.hadoop.fs.s3a.metadatastore.impl": "org.apache.hadoop.fs.s3a.s3guard.NullMetadataStore"
     # --- 이벤트 로그 설정 ---
     "spark.eventLog.enabled": "true"
-    "spark.eventLog.dir": "s3a://spark-event-logs"
+    "spark.eventLog.dir": "s3a://spark-event-logs/"
     "spark.eventLog.compress": "false"
     # --- S3A 업로드 설정 ---
     "spark.hadoop.fs.s3a.multipart.size": "104857600"
