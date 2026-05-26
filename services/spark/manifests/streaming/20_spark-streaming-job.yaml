@@ -8,7 +8,7 @@ spec:
   sparkVersion: "3.5.1"
   pythonVersion: "3"
   mode: cluster
-  image: "harbor.local/library/spark-streaming-custom:3.5.1-v3"
+  image: "harbor.local/library/spark-streaming-custom:3.5.1-v4"
   mainApplicationFile: "local:///opt/scripts/syslog_consumer.py"
 
     #  deps:
