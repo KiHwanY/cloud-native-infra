@@ -3,6 +3,7 @@ kind: Ingress
 metadata:
   name: openapi
 spec:
+  ingressClassName: nginx
   rules:
     - host: openapi.placeholder
       http:
