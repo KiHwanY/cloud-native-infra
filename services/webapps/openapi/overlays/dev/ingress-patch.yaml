@@ -13,6 +13,6 @@ spec:
 
             backend:
               service:
-                name: chimera
+                name: openapi
                 port:
                   number: 80
