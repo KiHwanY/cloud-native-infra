@@ -1,18 +1,25 @@
 apiVersion: ceph.rook.io/v1
 kind: CephObjectStore
 metadata:
-  name: ceph-store        
+  name: ceph-store
   namespace: rook-ceph
 spec:
   metadataPool:
-    failureDomain: host  
+    failureDomain: host
     replicated:
-      size: 3            
+      size: 3
   dataPool:
     failureDomain: host
     replicated:
       size: 3
   preservePoolsOnDelete: true
   gateway:
-    port: 80              
-    instances: 1          
+    port: 80
+    instances: 2
+    resources:
+      requests:
+        cpu: 500m
+        memory: 1Gi
+      limits:
+        cpu: 2000m
+        memory: 2Gi
