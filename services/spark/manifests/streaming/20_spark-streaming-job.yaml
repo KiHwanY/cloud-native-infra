@@ -10,6 +10,9 @@ spec:
   mode: cluster
   image: "harbor.local/library/spark-streaming-custom:3.5.1-v5"
   mainApplicationFile: "local:///opt/scripts/syslog_consumer.py"
+  restartPolicy:
+    type: Never
+  timeToLiveSeconds: 600
   sparkConf:
     # --- Delta Lake 설정 ---
     "spark.sql.extensions": "io.delta.sql.DeltaSparkSessionExtension"
@@ -33,6 +36,11 @@ spec:
     "spark.hadoop.fs.s3a.multipart.size": "104857600"
     "spark.hadoop.fs.s3a.fast.upload": "true"
     "spark.hadoop.fs.s3a.fast.upload.buffer": "bytebuffer"
+    
+    # --- 트리픽 대비 설정 ---
+    "spark.hadoop.fs.s3a.threads.max": "50"
+    "spark.hadoop.fs.s3a.connection.maximum": "100"
+
      # --- PVC 볼륨 설정 ---
     "spark.kubernetes.driver.volumes.persistentVolumeClaim.python-script-vol.options.claimName": "spark-data-pvc"
     "spark.kubernetes.driver.volumes.persistentVolumeClaim.python-script-vol.mount.path": "/opt/scripts"
@@ -45,6 +53,6 @@ spec:
     serviceAccount: spark-sa
   executor:
     cores: 1
-    instances: 2
+    instances: 3
     memory: "2g"
     memoryOverhead: "2g"
