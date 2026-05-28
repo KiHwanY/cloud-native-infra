@@ -5,7 +5,7 @@ namespace: webapps-dev
 
 images:
   - name: harbor.local/apps/openapi
-    newTag: dev-2612f61c
+    newTag: dev-723af29f
 
 patches:
   - path: ingress-patch.yaml
