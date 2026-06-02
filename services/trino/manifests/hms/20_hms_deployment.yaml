@@ -12,7 +12,17 @@ spec:
     metadata:
       labels:
         app: hive-metastore
-    spec:
+    spec:    
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            preference:
+              matchExpressions:
+              - key: eluna.role
+                operator: In
+                values:
+                - trino
       containers:
       - name: hive-metastore
         image: harbor.local/library/hive:3.1.3
