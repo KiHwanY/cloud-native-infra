@@ -13,9 +13,32 @@ spec:
       labels:
         app: trino
     spec:
+      affinity:                        # ✅ 여기 추가
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            preference:
+              matchExpressions:
+              - key: eluna.role
+                operator: In
+                values:
+                - trino
+          - weight: 40
+            preference:
+              matchExpressions:
+              - key: role
+                operator: NotIn
+                values:
+                - kafka
+
       containers:
       - name: trino-container
         image: harbor.local/library/trino:468
+        resources:
+          requests:
+            memory: "4Gi"
+            cpu: "1"
+
         securityContext:
           runAsUser: 0
         ports:
