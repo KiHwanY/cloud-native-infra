@@ -35,3 +35,12 @@ spec:
           value: hive123
         ports:
         - containerPort: 5432
+        
+        volumeMounts:
+        - name: postgres-data-vol
+          mountPath: /var/lib/postgresql/data    
+
+      volumes:                
+      - name: postgres-data-vol
+        persistentVolumeClaim:
+          claimName: metastore-db-pvc
