@@ -39,6 +39,7 @@ spec:
         volumeMounts:
         - name: postgres-data-vol
           mountPath: /var/lib/postgresql/data    
+          subPath: pgdata
 
       volumes:                
       - name: postgres-data-vol
