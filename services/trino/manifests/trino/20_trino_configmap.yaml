@@ -16,7 +16,7 @@ data:
 
   jvm.config: |
     -server
-    -Xmx2G
+    -Xmx4G
     -XX:+UseG1GC
     -XX:G1HeapRegionSize=32M
     -XX:+UseGCOverheadLimit
