@@ -1,0 +1,11 @@
+resources:
+  - ../../base
+
+namespace: webapps-dev
+
+images:
+  - name: harbor.local/apps/openapi
+    newTag: dev-75ddfe26
+
+patches:
+  - path: ingress-patch.yaml

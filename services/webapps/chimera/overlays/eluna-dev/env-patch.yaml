@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: chimera
+
+spec:
+  template:
+    spec:
+      containers:
+        - name: chimera
+
+        # CI/CD build metadata
+        # GitLab CI deploy stage 에서 branch/tag/commit 정보로 치환됨
+          env:
+            - name: APP_VERSION
+              value: "eluna-dev-d0271310"
+
+            - name: GIT_BRANCH
+              value: "eluna-dev"
+
+            - name: GIT_COMMIT
+              value: "d0271310"
+
+            - name: BUILD_TIME
+              value: "2026-06-10T05:58:21"
+
+            - name: RECENT_COMMITS_B64
+              value: "ZDAyNzEzMXxmaXg6IOyKpOy8gOykhCDrr7jrpqzrs7TquLAg64Sk7Yq47JuM7YGsIOyYpOulmCDrqZTsi5zsp4Ag6rWs67aEfFlvb0o5fDIwMjYtMDYtMTA7ZDYxNDcxZXxmZWF0OiBBcmdvQ0Qg7Yag7YGwIOqwseyLoCDrsI8g7IiY7KeRIEpvYiDsiqTsvIDspIQg6rSA66asIOq4sOuKpSDstpTqsIB8WW9vSjl8MjAyNi0wNi0xMDs0MTk2NjJhfGZpeDogUHJvbWV0aGV1cyBSQU5HRV9RVUVSWSBKb2Ig7KSRIOuvuOyCrOyaqeykkeyduCDsu6zrn7wg7KCV66asICjsgqzsmqntlaDrp4ztlZwg7ZuE67O06rWw7J2YIOqyveyasCDrr7jsgq3soJwpICAtIHNlcmllc0xpc3RbXS5pbnN0YW5jZSwgc2VyaWVzTGlzdFtdLmpvYiwgc2VyaWVzTGlzdFtdLm1ldHJpYyDso7zshJ0g7LKY66asfFNTT05HX0JPT0t8MjAyNi0wNi0xMDsxZWQxNGFlfGZpeDogUHJvbWV0aGV1cyBDVVNUT01fUkFOR0VfUVVFUlksIFJBTkdFX1FVRVJZIEpPQuydmCDsobDtmowg67Cp7IudIOuzgOqyvSAgMS4gc25hcHNob3Qg7KGw7ZqMIOuwjyBzdHJlYW0g7KGw7ZqMIOyLnCDqtIDroKggcXVlcnkgcGFyYW1zIOygnOqxsCAgMi4gcmFuZ2VTbmFwc2hvdHMgQVBJIOy2lOqwgCjstZzqt7wgc25hcHNob3Qg7KGw7ZqMKSDrsI8g7KO86riw7KCB7Jy866GcIEFQSSDtmLjstpztlZjrj4TroZ0g67OA6rK9ICjstIjquLAg642w7J207YSw6rCAIOyXhuycvOuptCDsnpDrj5nqsLHsi6Ag7Iuc6rCE7JeQIOunnuy2sOyEnCwg642w7J207YSw6rCAIOyeiOycvOuptCAzMOy0iC8x67aE7Jy866GcIOyEpOyglSkgIC0gTk9URTogc25hcHNob3Qg64yA7IOBIOuwjyDso7zquLAg7KGw7KCV7J2AIFBST01FVEhFVVNfUkFOR0VfUFVMTF9HUk9VUFMg7LC46rOgfFNTT05HX0JPT0t8MjAyNi0wNi0wOTthYjIwMzY4fE1lcmdlIGJyYW5jaCAnZWx1bmEvZGV2JyBpbnRvIGVsdW5hLXNzb25nLXYxfFNTT05HX0JPT0t8MjAyNi0wNi0wOQo="
+              
+            # Spring Profile
+            - name: SPRING_PROFILES_ACTIVE
+              value: dev
+

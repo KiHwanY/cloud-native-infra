@@ -1,0 +1,17 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: openapi
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: openapi.placeholder
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: openapi
+                port:
+                  number: 80

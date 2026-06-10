@@ -52,6 +52,7 @@ alertmanager:
 
 # Grafana
 grafana:
+  adminPassword: "secure123!" # OutOfSync 방지용 고정 비밀번호  
   service:
     type: NodePort
     port: 80

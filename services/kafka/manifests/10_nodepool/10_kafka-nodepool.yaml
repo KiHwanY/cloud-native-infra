@@ -13,14 +13,14 @@ spec:
     - broker
   resources:
     requests:
-      memory: 512Mi
-      cpu: "200m"
-    limits:
       memory: 1Gi
+      cpu: "300m"
+    limits:
+      memory: 2Gi
       cpu: "500m"
   jvmOptions:
-    "-Xms": "256M"
-    "-Xmx": "256M"
+    "-Xms": "512M"
+    "-Xmx": "512M"
   storage:
     type: persistent-claim
     class: kafka-local-path
@@ -66,14 +66,14 @@ spec:
     - broker
   resources:
     requests:
-      memory: 512Mi
-      cpu: "200m"
-    limits:
       memory: 1Gi
+      cpu: "300m"
+    limits:
+      memory: 2Gi
       cpu: "500m"
   jvmOptions:
-    "-Xms": "256M"
-    "-Xmx": "256M"
+    "-Xms": "512M"
+    "-Xmx": "512M"
   storage:
     type: persistent-claim
     class: kafka-local-path

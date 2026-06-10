@@ -13,6 +13,16 @@ spec:
       labels:
         app: metastore-db
     spec:
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            preference:
+              matchExpressions:
+              - key: eluna.role
+                operator: In
+                values:
+                - trino
       containers:
       - name: postgres
         image: harbor.local/library/metastore/postgres:13
@@ -25,3 +35,13 @@ spec:
           value: hive123
         ports:
         - containerPort: 5432
+        
+        volumeMounts:
+        - name: postgres-data-vol
+          mountPath: /var/lib/postgresql/data    
+          subPath: pgdata
+
+      volumes:                
+      - name: postgres-data-vol
+        persistentVolumeClaim:
+          claimName: metastore-db-pvc

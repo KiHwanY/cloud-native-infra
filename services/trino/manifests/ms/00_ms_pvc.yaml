@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: metastore-db-pvc  # Deployment에 적은 claimName과 정확히 일치해야 합니다.
+  namespace: trino        # Deployment와 동일한 네임스페이스
+spec:
+  accessModes:
+    - ReadWriteOnce       # DB용이므로 반드시 단일 노드 읽기/쓰기 모드로 설정!
+  storageClassName: rook-ceph-block  
+  resources:
+    requests:
+      storage: 10Gi       
