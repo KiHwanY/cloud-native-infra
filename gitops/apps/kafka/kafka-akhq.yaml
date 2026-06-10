@@ -4,7 +4,7 @@ metadata:
   name: kafka-akhq
   namespace: argocd
   annotations:
-    argocd.argoproj.io/sync-wave: "75"
+    argocd.argoproj.io/sync-wave: "76"
 spec:
   project: default
 

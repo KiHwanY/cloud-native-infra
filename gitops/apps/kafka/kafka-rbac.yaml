@@ -1,0 +1,33 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kafka-rbac
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "72"
+spec:
+  project: default
+
+  source:
+    repoURL: http://192.168.2.8:37000/eluna/data-platform.git
+    targetRevision: main
+    path: services/kafka/manifests/01_rbac
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: kafka
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+
+    retry:
+      limit: 10
+      backoff:
+        duration: 30s
+        factor: 2
+        maxDuration: 5m
+
+    syncOptions:
+      - CreateNamespace=true
