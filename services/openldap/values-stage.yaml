@@ -1,0 +1,17 @@
+image:
+  repository: harbor.local/library/openldap
+  tag: "1.5.0"
+  pullPolicy: IfNotPresent
+
+ldap:
+  domain: eluna.stage
+  organisation: eluna
+  adminPassword: stagepassword
+
+persistence:
+  storageClass: rook-ceph-block
+  size: 5Gi
+
+service:
+  type: ClusterIP
+  port: 389
