@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: openldap
+spec:
+  type: {{ .Values.service.type }}
+  selector:
+    app: openldap
+  ports:
+    - port: {{ .Values.service.port }}
+      targetPort: 389
