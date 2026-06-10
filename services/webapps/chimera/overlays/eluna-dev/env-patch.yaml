@@ -14,19 +14,19 @@ spec:
         # GitLab CI deploy stage 에서 branch/tag/commit 정보로 치환됨
           env:
             - name: APP_VERSION
-              value: "eluna-dev-419662a1"
+              value: "eluna-dev-d61471ed"
 
             - name: GIT_BRANCH
               value: "eluna-dev"
 
             - name: GIT_COMMIT
-              value: "419662a1"
+              value: "d61471ed"
 
             - name: BUILD_TIME
-              value: "2026-06-10T01:39:06"
+              value: "2026-06-10T02:07:35"
 
             - name: RECENT_COMMITS_B64
-              value: "NDE5NjYyYXxmaXg6IFByb21ldGhldXMgUkFOR0VfUVVFUlkgSm9iIOykkSDrr7jsgqzsmqnspJHsnbgg7Lus65+8IOygleumrCAo7IKs7Jqp7ZWg66eM7ZWcIO2bhOuztOq1sOydmCDqsr3smrAg66+47IKt7KCcKSAgLSBzZXJpZXNMaXN0W10uaW5zdGFuY2UsIHNlcmllc0xpc3RbXS5qb2IsIHNlcmllc0xpc3RbXS5tZXRyaWMg7KO87ISdIOyymOumrHxTU09OR19CT09LfDIwMjYtMDYtMTA7MWVkMTRhZXxmaXg6IFByb21ldGhldXMgQ1VTVE9NX1JBTkdFX1FVRVJZLCBSQU5HRV9RVUVSWSBKT0LsnZgg7KGw7ZqMIOuwqeyLnSDrs4Dqsr0gIDEuIHNuYXBzaG90IOyhsO2ajCDrsI8gc3RyZWFtIOyhsO2ajCDsi5wg6rSA66CoIHF1ZXJ5IHBhcmFtcyDsoJzqsbAgIDIuIHJhbmdlU25hcHNob3RzIEFQSSDstpTqsIAo7LWc6re8IHNuYXBzaG90IOyhsO2ajCkg67CPIOyjvOq4sOyggeycvOuhnCBBUEkg7Zi47Lac7ZWY64+E66GdIOuzgOqyvSAo7LSI6riwIOuNsOydtO2EsOqwgCDsl4bsnLzrqbQg7J6Q64+Z6rCx7IugIOyLnOqwhOyXkCDrp57strDshJwsIOuNsOydtO2EsOqwgCDsnojsnLzrqbQgMzDstIgvMeu2hOycvOuhnCDshKTsoJUpICAtIE5PVEU6IHNuYXBzaG90IOuMgOyDgSDrsI8g7KO86riwIOyhsOygleydgCBQUk9NRVRIRVVTX1JBTkdFX1BVTExfR1JPVVBTIOywuOqzoHxTU09OR19CT09LfDIwMjYtMDYtMDk7YWIyMDM2OHxNZXJnZSBicmFuY2ggJ2VsdW5hL2RldicgaW50byBlbHVuYS1zc29uZy12MXxTU09OR19CT09LfDIwMjYtMDYtMDk7NTRmZTg2ZXxmaXg6IENlcGggT1NEX0xJU1QgSm9iIOykkSDrr7jsgqzsmqnspJHsnbgg7Lus65+8IOygleumrCAo7IKs7Jqp7ZWg66eM7ZWcIO2bhOuztOq1sOydmCDqsr3smrAg66+47IKt7KCcKSAgLSDquLDsobTsnZggcmF366W8IOygnOqxsCAoaXRlbUxpc3Qg7IKs7JqpKXxTU09OR19CT09LfDIwMjYtMDYtMDk7NWRmMzJiOXxmaXg6IENlcGggUkdXX1BPT0xfTElTVCBKb2Ig7KSRIOuvuOyCrOyaqeykkeyduCDsu6zrn7wg7KCV66asICjsgqzsmqntlaDrp4ztlZwg7ZuE67O06rWw7J2YIOqyveyasCDrr7jsgq3soJwpICAtIOq4sOyhtOydmCByYXfrpbwg7KCc6rGwIChpdGVtTGlzdCDsgqzsmqkpfFNTT05HX0JPT0t8MjAyNi0wNi0wOQo="
+              value: "ZDYxNDcxZXxmZWF0OiBBcmdvQ0Qg7Yag7YGwIOqwseyLoCDrsI8g7IiY7KeRIEpvYiDsiqTsvIDspIQg6rSA66asIOq4sOuKpSDstpTqsIB8WW9vSjl8MjAyNi0wNi0xMDs0MTk2NjJhfGZpeDogUHJvbWV0aGV1cyBSQU5HRV9RVUVSWSBKb2Ig7KSRIOuvuOyCrOyaqeykkeyduCDsu6zrn7wg7KCV66asICjsgqzsmqntlaDrp4ztlZwg7ZuE67O06rWw7J2YIOqyveyasCDrr7jsgq3soJwpICAtIHNlcmllc0xpc3RbXS5pbnN0YW5jZSwgc2VyaWVzTGlzdFtdLmpvYiwgc2VyaWVzTGlzdFtdLm1ldHJpYyDso7zshJ0g7LKY66asfFNTT05HX0JPT0t8MjAyNi0wNi0xMDsxZWQxNGFlfGZpeDogUHJvbWV0aGV1cyBDVVNUT01fUkFOR0VfUVVFUlksIFJBTkdFX1FVRVJZIEpPQuydmCDsobDtmowg67Cp7IudIOuzgOqyvSAgMS4gc25hcHNob3Qg7KGw7ZqMIOuwjyBzdHJlYW0g7KGw7ZqMIOyLnCDqtIDroKggcXVlcnkgcGFyYW1zIOygnOqxsCAgMi4gcmFuZ2VTbmFwc2hvdHMgQVBJIOy2lOqwgCjstZzqt7wgc25hcHNob3Qg7KGw7ZqMKSDrsI8g7KO86riw7KCB7Jy866GcIEFQSSDtmLjstpztlZjrj4TroZ0g67OA6rK9ICjstIjquLAg642w7J207YSw6rCAIOyXhuycvOuptCDsnpDrj5nqsLHsi6Ag7Iuc6rCE7JeQIOunnuy2sOyEnCwg642w7J207YSw6rCAIOyeiOycvOuptCAzMOy0iC8x67aE7Jy866GcIOyEpOyglSkgIC0gTk9URTogc25hcHNob3Qg64yA7IOBIOuwjyDso7zquLAg7KGw7KCV7J2AIFBST01FVEhFVVNfUkFOR0VfUFVMTF9HUk9VUFMg7LC46rOgfFNTT05HX0JPT0t8MjAyNi0wNi0wOTthYjIwMzY4fE1lcmdlIGJyYW5jaCAnZWx1bmEvZGV2JyBpbnRvIGVsdW5hLXNzb25nLXYxfFNTT05HX0JPT0t8MjAyNi0wNi0wOTs1NGZlODZlfGZpeDogQ2VwaCBPU0RfTElTVCBKb2Ig7KSRIOuvuOyCrOyaqeykkeyduCDsu6zrn7wg7KCV66asICjsgqzsmqntlaDrp4ztlZwg7ZuE67O06rWw7J2YIOqyveyasCDrr7jsgq3soJwpICAtIOq4sOyhtOydmCByYXfrpbwg7KCc6rGwIChpdGVtTGlzdCDsgqzsmqkpfFNTT05HX0JPT0t8MjAyNi0wNi0wOQo="
               
             # Spring Profile
             - name: SPRING_PROFILES_ACTIVE
