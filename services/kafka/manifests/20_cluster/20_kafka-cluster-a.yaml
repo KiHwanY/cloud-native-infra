@@ -30,7 +30,9 @@ spec:
       unclean.leader.election.enable: "false"
       auto.create.topics.enable: "false"
       log.retention.hours: 168
-
   entityOperator:
     topicOperator: {}
     userOperator: {}
+  kafkaExporter:
+    topicRegex: ".*"
+    groupRegex: ".*"
