@@ -29,3 +29,5 @@ logging:
     level: 0
   webhooks:
     level: info
+crds:
+  install: false
