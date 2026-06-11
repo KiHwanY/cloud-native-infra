@@ -29,7 +29,7 @@ spec:
   selector:
     matchLabels:
       strimzi.io/cluster: kafka-cluster-a
-      app.kubernetes.io/name: kafka-exporter
+      strimzi.io/kind: Kafka
   endpoints:
   - port: metrics
     interval: 30s
