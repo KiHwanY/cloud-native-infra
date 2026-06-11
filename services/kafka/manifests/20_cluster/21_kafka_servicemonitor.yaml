@@ -1,0 +1,15 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: kafka-exporter-monitor
+  namespace: kafka
+  labels:
+    release: prometheus 
+spec:
+  selector:
+    matchLabels:
+      strimzi.io/cluster: kafka-cluster-a
+      strimzi.io/kind: KafkaExporter
+  endpoints:
+  - port: metrics # 서비스에 정의된 포트 이름
+    interval: 30s
