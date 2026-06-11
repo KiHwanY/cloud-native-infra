@@ -26,6 +26,7 @@ postgresql:
   auth:
     username: admin
     password: secure123!
+    postgresPassword: secure123!
     database: infisical
 
 redis:
