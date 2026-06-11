@@ -1,0 +1,7 @@
+image:
+  registry: harbor.local
+  repository: library/sealed-secrets-controller
+  tag: "0.29.0"
+  pullPolicy: IfNotPresent
+
+fullnameOverride: "sealed-secrets-controller"

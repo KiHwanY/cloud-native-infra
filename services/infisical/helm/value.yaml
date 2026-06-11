@@ -1,0 +1,38 @@
+# infisical-standalone values
+infisical:
+  replicaCount: 1
+  image:
+    repository: harbor.local/library/infisical
+    tag: "v0.158.0"
+    pullPolicy: IfNotPresent
+
+  databaseSchemaMigrationJob:
+    image:
+      repository: harbor.local/library/k8s-wait-for
+      tag: no-root-v2.0
+      pullPolicy: IfNotPresent
+
+  kubeSecretRef: "infisical-secrets"
+
+  service:
+    type: ClusterIP
+
+postgresql:
+  enabled: true
+  image:
+    registry: harbor.local
+    repository: library/postgresql
+    tag: "16"
+  auth:
+    username: admin
+    password: secure123!
+    database: infisical
+
+redis:
+  enabled: true
+  image:
+    registry: harbor.local
+    repository: library/redis
+    tag: "7.4-alpine"
+  cluster:
+    enabled: false
