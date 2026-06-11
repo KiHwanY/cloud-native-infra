@@ -13,8 +13,7 @@ spec:
       labels:
         app: authelia
     spec:
-      imagePullSecrets:
-        - name: harbor-creds
+      imagePullSecrets: []
 
       containers:
         - name: authelia
