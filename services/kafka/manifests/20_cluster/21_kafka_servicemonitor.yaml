@@ -21,7 +21,7 @@ metadata:
   name: kafka-exporter-monitor
   namespace: kafka
   labels:
-    release: prometheus
+    release: prometheus-helm
 spec:
   selector:
     matchLabels:
