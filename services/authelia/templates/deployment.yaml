@@ -17,12 +17,16 @@ spec:
 
       containers:
         - name: authelia
-          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"          
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+
+          # 🔥 핵심 수정
           args:
-            - "--config=/config/configuration.yml"
+            - "--config"
+            - "/config/configuration.yml"
 
           ports:
             - containerPort: 9091
+
           volumeMounts:
             - name: config
               mountPath: /config
