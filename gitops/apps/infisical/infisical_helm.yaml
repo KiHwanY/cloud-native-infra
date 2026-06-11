@@ -12,6 +12,7 @@ spec:
       chart: infisical-standalone
       targetRevision: 1.9.0
       helm:
+        releaseName: infisical
         valueFiles:
           - $values/services/infisical/helm/values.yaml
     - repoURL: 'http://192.168.2.8:37000/eluna/data-platform.git'
