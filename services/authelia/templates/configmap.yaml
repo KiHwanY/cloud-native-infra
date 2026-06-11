@@ -1,0 +1,49 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: authelia-config
+  namespace: auth
+data:
+  configuration.yml: |
+    server:
+      address: "tcp://0.0.0.0:9091"
+
+    log:
+      level: info
+
+    authentication_backend:
+      ldap:
+        address: {{ .Values.ldap.address }}
+        base_dn: {{ .Values.ldap.base_dn }}
+        user: {{ .Values.ldap.user }}
+        password: {{ .Values.ldap.password }}
+
+        users_filter: (&({username_attribute}={input})(objectClass=inetOrgPerson))
+        groups_filter: "(objectClass=groupOfNames)"
+
+        attributes:
+          username: uid
+          group_name: cn
+
+    access_control:
+      default_policy: one_factor
+
+    session:
+      secret: {{ .Values.session.secret }}
+
+      cookies:
+        - domain: {{ .Values.config.domain }}
+          authelia_url: https://auth.{{ .Values.config.domain }}
+
+    storage:
+      encryption_key: supersecret_encryption_key_123
+      local:
+        path: /config/db.sqlite3
+
+    notifier:
+      filesystem:
+        filename: /config/notification.txt
+
+    identity_validation:
+      reset_password:
+        jwt_secret: dummy_secret
