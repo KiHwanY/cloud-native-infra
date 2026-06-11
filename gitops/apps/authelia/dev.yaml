@@ -9,7 +9,7 @@ spec:
   sources:
     - repoURL: 'harbor.local/helm-chart'
       chart: authelia
-      targetRevision: 0.1.0
+      targetRevision: 0.1.1
       helm:
         valueFiles:
           - $values/services/authelia/values-dev.yaml
