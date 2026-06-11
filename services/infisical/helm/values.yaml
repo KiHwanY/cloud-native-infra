@@ -21,8 +21,8 @@ postgresql:
   enabled: true
   image:
     registry: harbor.local
-    repository: library/postgresql
-    tag: "16"
+    repository: library/bitnami-postgresql
+    tag: "16.2.0-debian-11-r16"
   auth:
     username: admin
     password: secure123!
@@ -32,7 +32,7 @@ redis:
   enabled: true
   image:
     registry: harbor.local
-    repository: library/redis
-    tag: "7.4-alpine"
+    repository: library/bitnami-redis
+    tag: "7.2.4-debian-11-r18"
   cluster:
     enabled: false
