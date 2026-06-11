@@ -5,9 +5,6 @@ metadata:
   namespace: auth
 data:
   configuration.yml: |
-    server:
-      address: "tcp://0.0.0.0:9091"
-
     log:
       level: info
 
