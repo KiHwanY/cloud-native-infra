@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: infisical-crds
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "160"
+spec:
+  project: default
+  sources:
+    - repoURL: 'http://192.168.2.8:37000/eluna/data-platform.git'
+      targetRevision: main
+      path: services/infisical/crds
+      directory:
+        recurse: true
+  destination:
+    server: 'https://kubernetes.default.svc'
+    namespace: infisical
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
