@@ -19,10 +19,13 @@ apiVersion: monitoring.coreos.com/v1
 kind: ServiceMonitor
 metadata:
   name: kafka-exporter-monitor
-  namespace: kafka
+  namespace: monitoring  # kafka → monitoring 으로 변경
   labels:
     release: prometheus-helm
 spec:
+  namespaceSelector:
+    matchNames:
+    - kafka              # kafka 네임스페이스의 서비스를 감시
   selector:
     matchLabels:
       strimzi.io/cluster: kafka-cluster-a
