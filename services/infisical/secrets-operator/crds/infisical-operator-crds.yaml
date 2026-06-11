@@ -1,5 +1,3 @@
----
-apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   name: clustergenerators.secrets.infisical.com
@@ -105,9 +103,6 @@ status:
     plural: ""
   conditions: []
   storedVersions: []
----
-# Source: secrets-operator/templates/infisicalauth-crd.yaml
-apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   name: infisicalauths.secrets.infisical.com
@@ -482,9 +477,6 @@ status:
     plural: ""
   conditions: []
   storedVersions: []
----
-# Source: secrets-operator/templates/infisicalconnection-crd.yaml
-apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   name: infisicalconnections.secrets.infisical.com
@@ -637,9 +629,6 @@ status:
     plural: ""
   conditions: []
   storedVersions: []
----
-# Source: secrets-operator/templates/infisicaldynamicsecret-crd.yaml
-apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   name: infisicaldynamicsecrets.secrets.infisical.com
@@ -997,9 +986,6 @@ status:
     plural: ""
   conditions: []
   storedVersions: []
----
-# Source: secrets-operator/templates/infisicalpushsecret-crd.yaml
-apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   name: infisicalpushsecrets.secrets.infisical.com
@@ -1352,9 +1338,6 @@ status:
     plural: ""
   conditions: []
   storedVersions: []
----
-# Source: secrets-operator/templates/infisicalsecret-crd.yaml
-apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   name: infisicalsecrets.secrets.infisical.com
@@ -1983,9 +1966,6 @@ status:
     plural: ""
   conditions: []
   storedVersions: []
----
-# Source: secrets-operator/templates/infisicalstaticsecret-crd.yaml
-apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   name: infisicalstaticsecrets.secrets.infisical.com
@@ -2220,355 +2200,3 @@ status:
     plural: ""
   conditions: []
   storedVersions: []
----
-# Source: secrets-operator/templates/manager-rbac.yaml
-apiVersion: rbac.authorization.k8s.io/v1
-kind: ClusterRole
-metadata:
-  name: secrets-operato-manager-role
-  labels:
-    helm.sh/chart: secrets-operator-v0.11.0
-    app.kubernetes.io/name: secrets-operator
-    app.kubernetes.io/instance: secrets-operator
-    app.kubernetes.io/version: "v0.11.0"
-    app.kubernetes.io/managed-by: Helm
-rules:
-- apiGroups:
-  - ""
-  resources:
-  - configmaps
-  - secrets
-  verbs:
-  - create
-  - delete
-  - get
-  - list
-  - update
-  - watch
-- apiGroups:
-  - ""
-  resources:
-  - pods
-  verbs:
-  - get
-  - list
-- apiGroups:
-  - ""
-  resources:
-  - serviceaccounts
-  verbs:
-  - get
-  - list
-  - watch
-- apiGroups:
-  - ""
-  resources:
-  - serviceaccounts/token
-  verbs:
-  - create
-- apiGroups:
-  - apps
-  resources:
-  - daemonsets
-  - deployments
-  - statefulsets
-  verbs:
-  - get
-  - list
-  - update
-  - watch
-- apiGroups:
-  - authentication.k8s.io
-  resources:
-  - tokenreviews
-  verbs:
-  - create
-- apiGroups:
-  - secrets.infisical.com
-  resources:
-  - clustergenerators
-  - infisicalauths
-  - infisicalconnections
-  - infisicaldynamicsecrets
-  - infisicalpushsecrets
-  - infisicalsecrets
-  - infisicalstaticsecrets
-  verbs:
-  - create
-  - delete
-  - get
-  - list
-  - patch
-  - update
-  - watch
-- apiGroups:
-  - secrets.infisical.com
-  resources:
-  - infisicalauths/status
-  - infisicalconnections/status
-  - infisicaldynamicsecrets/status
-  - infisicalpushsecrets/status
-  - infisicalsecrets/status
-  - infisicalstaticsecrets/status
-  verbs:
-  - get
-  - patch
-  - update
-- apiGroups:
-  - secrets.infisical.com
-  resources:
-  - infisicaldynamicsecrets/finalizers
-  - infisicalpushsecrets/finalizers
-  - infisicalsecrets/finalizers
-  verbs:
-  - update
----
-# Source: secrets-operator/templates/metrics-auth-rbac.yaml
-apiVersion: rbac.authorization.k8s.io/v1
-kind: ClusterRole
-metadata:
-  name: secrets-operato-metrics-auth-role
-  labels:
-    helm.sh/chart: secrets-operator-v0.11.0
-    app.kubernetes.io/name: secrets-operator
-    app.kubernetes.io/instance: secrets-operator
-    app.kubernetes.io/version: "v0.11.0"
-    app.kubernetes.io/managed-by: Helm
-rules:
-- apiGroups:
-  - authentication.k8s.io
-  resources:
-  - tokenreviews
-  verbs:
-  - create
-- apiGroups:
-  - authorization.k8s.io
-  resources:
-  - subjectaccessreviews
-  verbs:
-  - create
----
-# Source: secrets-operator/templates/metrics-reader-rbac.yaml
-apiVersion: rbac.authorization.k8s.io/v1
-kind: ClusterRole
-metadata:
-  name: secrets-operato-metrics-reader
-  labels:
-    helm.sh/chart: secrets-operator-v0.11.0
-    app.kubernetes.io/name: secrets-operator
-    app.kubernetes.io/instance: secrets-operator
-    app.kubernetes.io/version: "v0.11.0"
-    app.kubernetes.io/managed-by: Helm
-rules:
-- nonResourceURLs:
-  - /metrics
-  verbs:
-  - get
----
-# Source: secrets-operator/templates/manager-rbac.yaml
-apiVersion: rbac.authorization.k8s.io/v1
-kind: ClusterRoleBinding
-metadata:
-  name: secrets-operato-manager-rolebinding
-  labels:
-    helm.sh/chart: secrets-operator-v0.11.0
-    app.kubernetes.io/name: secrets-operator
-    app.kubernetes.io/instance: secrets-operator
-    app.kubernetes.io/version: "v0.11.0"
-    app.kubernetes.io/managed-by: Helm
-roleRef:
-  apiGroup: rbac.authorization.k8s.io
-  kind: ClusterRole
-  name: secrets-operato-manager-role
-subjects:
-- kind: ServiceAccount
-  name: secrets-operato-controller-manager
-  namespace: default
----
-# Source: secrets-operator/templates/metrics-auth-rbac.yaml
-apiVersion: rbac.authorization.k8s.io/v1
-kind: ClusterRoleBinding
-metadata:
-  name: secrets-operato-metrics-auth-rolebinding
-  labels:
-    helm.sh/chart: secrets-operator-v0.11.0
-    app.kubernetes.io/name: secrets-operator
-    app.kubernetes.io/instance: secrets-operator
-    app.kubernetes.io/version: "v0.11.0"
-    app.kubernetes.io/managed-by: Helm
-roleRef:
-  apiGroup: rbac.authorization.k8s.io
-  kind: ClusterRole
-  name: 'secrets-operato-metrics-auth-role'
-subjects:
-- kind: ServiceAccount
-  name: 'secrets-operato-controller-manager'
-  namespace: 'default'
----
-# Source: secrets-operator/templates/leader-election-rbac.yaml
-apiVersion: rbac.authorization.k8s.io/v1
-kind: Role
-metadata:
-  name: secrets-operato-leader-election-role
-  labels:
-    helm.sh/chart: secrets-operator-v0.11.0
-    app.kubernetes.io/name: secrets-operator
-    app.kubernetes.io/instance: secrets-operator
-    app.kubernetes.io/version: "v0.11.0"
-    app.kubernetes.io/managed-by: Helm
-rules:
-- apiGroups:
-  - ""
-  resources:
-  - configmaps
-  verbs:
-  - get
-  - list
-  - watch
-  - create
-  - update
-  - patch
-  - delete
-- apiGroups:
-  - coordination.k8s.io
-  resources:
-  - leases
-  verbs:
-  - get
-  - list
-  - watch
-  - create
-  - update
-  - patch
-  - delete
-- apiGroups:
-  - ""
-  resources:
-  - events
-  verbs:
-  - create
-  - patch
----
-# Source: secrets-operator/templates/leader-election-rbac.yaml
-apiVersion: rbac.authorization.k8s.io/v1
-kind: RoleBinding
-metadata:
-  name: secrets-operato-leader-election-rolebinding
-  labels:
-    helm.sh/chart: secrets-operator-v0.11.0
-    app.kubernetes.io/name: secrets-operator
-    app.kubernetes.io/instance: secrets-operator
-    app.kubernetes.io/version: "v0.11.0"
-    app.kubernetes.io/managed-by: Helm
-roleRef:
-  apiGroup: rbac.authorization.k8s.io
-  kind: Role
-  name: 'secrets-operato-leader-election-role'
-subjects:
-- kind: ServiceAccount
-  name: 'secrets-operato-controller-manager'
-  namespace: 'default'
----
-# Source: secrets-operator/templates/metrics-service.yaml
-apiVersion: v1
-kind: Service
-metadata:
-  name: secrets-operato-controller-manager-metrics-service
-  labels:
-    control-plane: controller-manager
-    helm.sh/chart: secrets-operator-v0.11.0
-    app.kubernetes.io/name: secrets-operator
-    app.kubernetes.io/instance: secrets-operator
-    app.kubernetes.io/version: "v0.11.0"
-    app.kubernetes.io/managed-by: Helm
-spec:
-  type: ClusterIP
-  selector:
-    control-plane: controller-manager
-    app.kubernetes.io/name: secrets-operator
-    app.kubernetes.io/instance: secrets-operator
-  ports:
-  - name: https
-    port: 8443
-    protocol: TCP
-    targetPort: 8443
----
-# Source: secrets-operator/templates/deployment.yaml
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: secrets-operato-controller-manager
-  labels:
-    control-plane: controller-manager
-    helm.sh/chart: secrets-operator-v0.11.0
-    app.kubernetes.io/name: secrets-operator
-    app.kubernetes.io/instance: secrets-operator
-    app.kubernetes.io/version: "v0.11.0"
-    app.kubernetes.io/managed-by: Helm
-spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      control-plane: controller-manager
-      app.kubernetes.io/name: secrets-operator
-      app.kubernetes.io/instance: secrets-operator
-  template:
-    metadata:
-      labels:
-        control-plane: controller-manager
-        app.kubernetes.io/name: secrets-operator
-        app.kubernetes.io/instance: secrets-operator
-      annotations:
-        kubectl.kubernetes.io/default-container: manager
-    spec:
-      containers:
-      - args:
-        - --metrics-bind-address=:8443
-        - --leader-elect
-        - --health-probe-bind-address=:8081
-        command:
-        - /manager
-        env:
-        - name: KUBERNETES_CLUSTER_DOMAIN
-          value: "cluster.local"
-        - name: INFISICAL_HOST_API
-          value: "https://app.infisical.com/api"
-        - name: INFISICAL_LOG_WRITER
-          value: "stderr"
-        image: infisical/kubernetes-operator:v0.11.0
-        livenessProbe:
-          httpGet:
-            path: /healthz
-            port: 8081
-          initialDelaySeconds: 15
-          periodSeconds: 20
-        name: manager
-        readinessProbe:
-          httpGet:
-            path: /readyz
-            port: 8081
-          initialDelaySeconds: 5
-          periodSeconds: 10
-        resources:
-          limits:
-            cpu: 500m
-            memory: 128Mi
-          requests:
-            cpu: 10m
-            memory: 64Mi
-        securityContext:
-          allowPrivilegeEscalation: false
-          capabilities:
-            drop:
-            - ALL
-          readOnlyRootFilesystem: true
-      securityContext:
-        runAsNonRoot: true
-        seccompProfile:
-          type: RuntimeDefault
-      serviceAccountName: secrets-operato-controller-manager
-      terminationGracePeriodSeconds: 10
-      nodeSelector: 
-        {}
-      tolerations: 
-        []
