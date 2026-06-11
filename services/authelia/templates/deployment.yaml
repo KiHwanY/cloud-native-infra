@@ -19,7 +19,6 @@ spec:
         - name: authelia
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
 
-          # 🔥 핵심 수정
           args:
             - "--config"
             - "/config/configuration.yml"
@@ -29,9 +28,17 @@ spec:
 
           volumeMounts:
             - name: config
+              mountPath: /config/configuration.yml
+              subPath: configuration.yml
+
+            - name: data
               mountPath: /config
 
-      volumes:
+
+      volumes:        
         - name: config
           configMap:
             name: authelia-config
+
+        - name: data
+          emptyDir: {}
