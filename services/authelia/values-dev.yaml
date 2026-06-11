@@ -3,7 +3,7 @@ image:
   tag: "4.39"
 
 config:
-  domain: 192.168.2.240.sslip.io   ✅ 핵심
+  domain: 192.168.2.240.sslip.io
 
 ldap:
   address: ldap://openldap.auth.svc.cluster.local:389
@@ -18,4 +18,4 @@ service:
   port: 9091
 
 ingress:
-  enabled: false   ✅ 처음에는 꺼라
+  enabled: false
