@@ -8,7 +8,7 @@ metadata:
 spec:
   project: default
   sources:
-    - repoURL: 'https://dandydeveloper.github.io/charts'
+    - repoURL: 'harbor.local/helm-chart'
       chart: redis-ha
       targetRevision: 4.35.10
       helm:
