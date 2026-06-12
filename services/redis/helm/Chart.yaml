@@ -1,0 +1,7 @@
+apiVersion: v2
+name: eluna-redis
+version: 1.0.0
+dependencies:
+  - name: redis-ha
+    version: "4.35.10"
+    repository: "https://dandydeveloper.github.io/charts"
