@@ -7,12 +7,19 @@ metadata:
     argocd.argoproj.io/sync-wave: "141"
 spec:
   project: default
-  source:
-    repoURL: http://192.168.2.8:37000/eluna/data-platform.git
-    targetRevision: main
-    path: services/redis/helm
+  sources:
+    - repoURL: 'https://dandydeveloper.github.io/charts'
+      chart: redis-ha
+      targetRevision: 4.35.10
+      helm:
+        valueFiles:
+          - $values/services/redis/helm/values.yaml
+    - repoURL: 'http://192.168.2.8:37000/eluna/data-platform.git'
+      targetRevision: main
+      ref: values
+
   destination:
-    server: https://kubernetes.default.svc
+    server: 'https://kubernetes.default.svc'
     namespace: redis
   syncPolicy:
     automated:
