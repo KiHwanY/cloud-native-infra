@@ -1,7 +1,7 @@
 redis-ha:
   image:
     repository: harbor.local/library/redis
-    tag: 7.2.4-debian-11-r18
+    tag: 7.4-alpine
   replicas: 3
   auth: false
   persistentVolume:
