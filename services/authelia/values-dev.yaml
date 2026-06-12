@@ -1,21 +1,39 @@
-image:
-  repository: harbor.local/library/authelia
-  tag: "4.39"
+log:
+  level: info
 
-config:
-  domain: 192.168.2.240.sslip.io
+authentication_backend:
+  ldap:
+    implementation: custom
+    url: ldap://openldap.auth.svc.cluster.local:389
+    base_dn: dc=eluna,dc=local
+    username_attribute: uid
+    additional_users_dn: ou=people
+    additional_groups_dn: ou=groups
+    user: cn=admin,dc=eluna,dc=local
+    password: adminpassword
 
-ldap:
-  address: ldap://openldap.auth.svc.cluster.local:389
-  base_dn: dc=eluna,dc=local
-  user: cn=admin,dc=eluna,dc=local
-  password: adminpassword
+access_control:
+  default_policy: deny
+  rules:
+    - domain: "*.192.168.2.240.sslip.io"
+      policy: one_factor
 
 session:
-  secret: supersecretkey123
+  name: authelia_session
+  secret: "ELUNA_DEV_AUTHELIA_SESSION_SECRET_7f3c9a8d2b5e4c91a0f6d3e8c2b1a9d7"
+  cookies:
+    - domain: 192.168.2.240.sslip.io
+      authelia_url: https://auth.192.168.2.240.sslip.io
 
-service:
-  port: 9091
+storage:
+  encryption_key: "ELUNA_DEV_AUTHELIA_STORAGE_KEY_9d1f3c7a8e2b5c4d6f1a0e9b7c3d8f2a"
+  local:
+    path: /config/db.sqlite3
 
-ingress:
-  enabled: false
+notifier:
+  filesystem:
+    filename: /config/notification.txt
+
+identity_validation:
+  reset_password:
+    jwt_secret: "ELUNA_DEV_AUTHELIA_JWT_SECRET_3a9f1c7e2b8d4f6c9a0d1e5f7b3c8d2e"
