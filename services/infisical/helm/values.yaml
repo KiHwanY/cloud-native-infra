@@ -1,4 +1,7 @@
 # infisical-standalone values
+ingress:
+  enabled: false
+
 infisical:
   replicaCount: 1
   image:
