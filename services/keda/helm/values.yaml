@@ -1,0 +1,33 @@
+operator:
+  nodeSelector:
+    keda.role: keda
+  image:
+    registry: harbor.local
+    repository: library/keda/keda
+    tag: "2.19.0"
+
+metricsServer:
+  nodeSelector:
+    keda.role: keda
+  image:
+    registry: harbor.local
+    repository: library/keda/keda-metrics-apiserver
+    tag: "2.19.0"
+
+webhooks:
+  nodeSelector:
+    keda.role: keda
+  image:
+    registry: harbor.local
+    repository: library/keda/keda-admission-webhooks
+    tag: "2.19.0"
+
+logging:
+  operator:
+    level: info
+  metricServer:
+    level: 0
+  webhooks:
+    level: info
+crds:
+  install: false

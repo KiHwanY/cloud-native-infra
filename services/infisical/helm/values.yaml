@@ -1,0 +1,39 @@
+# infisical-standalone values
+infisical:
+  replicaCount: 1
+  image:
+    repository: harbor.local/library/infisical
+    tag: "v0.158.0"
+    pullPolicy: IfNotPresent
+
+  databaseSchemaMigrationJob:
+    image:
+      repository: harbor.local/library/k8s-wait-for
+      tag: no-root-v2.0
+      pullPolicy: IfNotPresent
+
+  kubeSecretRef: "infisical-secrets"
+
+  service:
+    type: ClusterIP
+
+postgresql:
+  enabled: true
+  image:
+    registry: harbor.local
+    repository: library/bitnami-postgresql
+    tag: "16.2.0-debian-11-r16"
+  auth:
+    username: admin
+    password: secure123!
+    postgresPassword: secure123!
+    database: infisical
+
+redis:
+  enabled: true
+  image:
+    registry: harbor.local
+    repository: library/bitnami-redis
+    tag: "7.2.4-debian-11-r18"
+  cluster:
+    enabled: false

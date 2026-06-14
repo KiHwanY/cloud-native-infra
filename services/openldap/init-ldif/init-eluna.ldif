@@ -1,0 +1,69 @@
+dn: ou=people,dc=eluna,dc=local
+objectClass: organizationalUnit
+ou: people
+
+dn: ou=groups,dc=eluna,dc=local
+objectClass: organizationalUnit
+ou: groups
+
+
+# -----------------------
+# USERS
+# -----------------------
+
+dn: uid=eluna-admin,ou=people,dc=eluna,dc=local
+objectClass: inetOrgPerson
+uid: eluna-admin
+cn: ELUNA Admin
+sn: Admin
+mail: admin@eluna.local
+userPassword: {SSHA}XpP/5+cVXTJDoaMkAmtvxaIJ1Cyn92U1
+
+dn: uid=eluna-operator,ou=people,dc=eluna,dc=local
+objectClass: inetOrgPerson
+uid: eluna-operator
+cn: ELUNA Operator
+sn: Operator
+mail: operator@eluna.local
+userPassword: {SSHA}XpP/5+cVXTJDoaMkAmtvxaIJ1Cyn92U1
+
+dn: uid=eluna-developer,ou=people,dc=eluna,dc=local
+objectClass: inetOrgPerson
+uid: eluna-developer
+cn: ELUNA Developer
+sn: Developer
+mail: developer@eluna.local
+userPassword: {SSHA}XpP/5+cVXTJDoaMkAmtvxaIJ1Cyn92U1
+
+dn: uid=eluna-data,ou=people,dc=eluna,dc=local
+objectClass: inetOrgPerson
+uid: eluna-data
+cn: ELUNA Data
+sn: Data
+mail: data@eluna.local
+userPassword: {SSHA}XpP/5+cVXTJDoaMkAmtvxaIJ1Cyn92U1
+
+
+# -----------------------
+# GROUPS
+# -----------------------
+
+dn: cn=eluna-admin,ou=groups,dc=eluna,dc=local
+objectClass: groupOfNames
+cn: eluna-admin
+member: uid=eluna-admin,ou=people,dc=eluna,dc=local
+
+dn: cn=eluna-operator,ou=groups,dc=eluna,dc=local
+objectClass: groupOfNames
+cn: eluna-operator
+member: uid=eluna-operator,ou=people,dc=eluna,dc=local
+
+dn: cn=eluna-developer,ou=groups,dc=eluna,dc=local
+objectClass: groupOfNames
+cn: eluna-developer
+member: uid=eluna-developer,ou=people,dc=eluna,dc=local
+
+dn: cn=eluna-data,ou=groups,dc=eluna,dc=local
+objectClass: groupOfNames
+cn: eluna-data
+member: uid=eluna-data,ou=people,dc=eluna,dc=local

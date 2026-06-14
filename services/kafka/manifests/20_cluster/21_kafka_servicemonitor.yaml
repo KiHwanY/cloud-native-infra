@@ -1,0 +1,35 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: kafka-cluster-a-kafka-exporter
+  namespace: kafka
+  labels:
+    strimzi.io/cluster: kafka-cluster-a
+    strimzi.io/kind: Kafka
+spec:
+  selector:
+    strimzi.io/cluster: kafka-cluster-a
+    app.kubernetes.io/name: kafka-exporter
+  ports:
+  - name: metrics
+    port: 9404
+    targetPort: 9404
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: kafka-exporter-monitor
+  namespace: monitoring  # kafka → monitoring 으로 변경
+  labels:
+    release: prometheus-helm
+spec:
+  namespaceSelector:
+    matchNames:
+    - kafka              # kafka 네임스페이스의 서비스를 감시
+  selector:
+    matchLabels:
+      strimzi.io/cluster: kafka-cluster-a
+      strimzi.io/kind: Kafka
+  endpoints:
+  - port: metrics
+    interval: 30s

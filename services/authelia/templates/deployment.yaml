@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: authelia
+  namespace: auth
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: authelia
+  template:
+    metadata:
+      labels:
+        app: authelia
+    spec:
+      imagePullSecrets: []
+
+      containers:
+        - name: authelia
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+
+          args:
+            - "--config"
+            - "/config/configuration.yml"
+
+          ports:
+            - containerPort: 9091
+
+          volumeMounts:
+            - name: config
+              mountPath: /config/configuration.yml
+              subPath: configuration.yml
+
+            - name: data
+              mountPath: /config
+
+
+      volumes:        
+        - name: config
+          configMap:
+            name: authelia-config
+
+        - name: data
+          emptyDir: {}

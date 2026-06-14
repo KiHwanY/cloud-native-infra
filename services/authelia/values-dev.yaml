@@ -1,0 +1,21 @@
+image:
+  repository: harbor.local/library/authelia
+  tag: "4.39"
+
+config:
+  domain: 192.168.2.240.sslip.io
+
+ldap:
+  address: ldap://openldap.auth.svc.cluster.local:389
+  base_dn: dc=eluna,dc=local
+  user: cn=admin,dc=eluna,dc=local
+  password: adminpassword
+
+session:
+  secret: supersecretkey123
+
+service:
+  port: 9091
+
+ingress:
+  enabled: false
