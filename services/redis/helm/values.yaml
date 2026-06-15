@@ -10,3 +10,10 @@ persistentVolume:
   enabled: true
   storageClass: "rook-ceph-block"
   size: 20Gi
+
+haproxy:
+  enabled: true              
+  service:
+    type: LoadBalancer        
+    annotations:
+      metallb.universe.tf/address-pool: metallb-ip-pool 
