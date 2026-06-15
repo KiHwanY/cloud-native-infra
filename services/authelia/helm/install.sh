@@ -11,7 +11,16 @@ VERSION=0.10.43
 echo "[INFO] login registry"
 helm registry login ${REGISTRY}
 
-echo "[INFO] install authelia"
+echo "[INFO] apply configmap (manifests)"
+kubectl apply -f ../manifests/10_configmap.yaml
+
+# (선택) ingress 파일 있으면 적용
+if [ -f ../manifests/20_ingress.yaml ]; then
+  echo "[INFO] apply ingress"
+  kubectl apply -f ../manifests/20_ingress.yaml
+fi
+
+echo "[INFO] install authelia (helm - pod only)"
 
 helm upgrade --install ${RELEASE_NAME} ${CHART} \
   --version ${VERSION} \
