@@ -1,0 +1,18 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: wildcard-sslip-cert
+  namespace: ingress-nginx
+
+spec:
+  secretName: wildcard-sslip-tls
+
+  issuerRef:
+    name: selfsigned-cluster-issuer
+    kind: ClusterIssuer
+
+  commonName: "*.192.168.2.240.sslip.io"
+
+  dnsNames:
+    - "*.192.168.2.240.sslip.io"
+    - "192.168.2.240.sslip.io"
