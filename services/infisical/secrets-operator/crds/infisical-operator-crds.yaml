@@ -5,6 +5,8 @@ metadata:
   name: clustergenerators.secrets.infisical.com
   annotations:
     controller-gen.kubebuilder.io/version: v0.18.0
+    argocd.argoproj.io/compare-options: IgnoreExtraneous
+    argocd.argoproj.io/sync-options: Prune=false
   labels:
     helm.sh/chart: secrets-operator-v0.11.0
     app.kubernetes.io/name: secrets-operator
