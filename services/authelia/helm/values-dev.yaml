@@ -7,12 +7,15 @@ rbac:
   enabled: true
   serviceAccountName: authelia
 
+replica:
+  replicaCount: 1
+
 ingress:
   enabled: true
   className: nginx
+  annotations: {}
+  labels: {}
+
   tls:
     enabled: true
     secret: wildcard-sslip-tls
-
-pod:
-  replicas: 1
