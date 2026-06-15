@@ -4,7 +4,7 @@ metadata:
   name: redis-external-access
   namespace: argocd
   annotations:
-    argocd.argoproj.io/sync-wave: "53"
+    argocd.argoproj.io/sync-wave: "142"
 spec:
   project: default
   source:
