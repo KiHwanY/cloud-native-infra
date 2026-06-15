@@ -1,0 +1,15 @@
+configMap:
+  existingConfigMap: authelia-config
+
+ingress:
+  enabled: false
+
+image:
+  registry: harbor.local
+  repository: library/authelia
+  tag: "4.39.20"
+
+
+# ✅ Deployment로 변경 (DaemonSet 문제 방지)
+pod:
+  kind: Deployment
