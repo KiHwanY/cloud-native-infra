@@ -1,22 +1,17 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: authelia
+  name: authelia-config
   namespace: auth
 data:
   configuration.yaml: |
-    authentication_backend:
-      ldap:
-        address: ldap://openldap.auth.svc.cluster.local:389
+    server:
+      host: 0.0.0.0
+      port: 9091
 
     session:
-      cookies:
-        - domain: auth.xxx
-
-    storage:
-      local:
-        path: /config/db.sqlite3
-
-    notifier:
-      filesystem:
-        filename: /config/notification.txt
+      name: authelia_session
+      secret: ELUNA_SESSION_SECRET_1234567890
+      expiration: 1h
+      inactivity: 5m
+      domain: 192.168.2.240.sslip.io

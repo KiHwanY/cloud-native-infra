@@ -1,21 +1,10 @@
+configMap:
+  existingConfigMap: authelia-config
+
+ingress:
+  enabled: false
+
 image:
   registry: harbor.local
   repository: library/authelia
   tag: "4.39.20"
-
-rbac:
-  enabled: true
-  serviceAccountName: authelia
-
-replica:
-  replicaCount: 1
-
-ingress:
-  enabled: true
-  className: nginx
-  annotations: {}
-  labels: {}
-
-  tls:
-    enabled: true
-    secret: wildcard-sslip-tls
