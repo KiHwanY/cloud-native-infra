@@ -81,3 +81,9 @@ ingress:
 pod:
   kind: Deployment
   replicas: 1
+
+
+serviceAccount:
+  create: true
+  imagePullSecrets:
+    - name: harbor-secret
