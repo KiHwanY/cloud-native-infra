@@ -4,6 +4,9 @@ controller:
 
   allowSnippetAnnotations: true
 
+  extraArgs:
+    default-ssl-certificate: ingress-nginx/wildcard-sslip-tls
+
   config:
     allow-snippet-annotations: "true"
     annotations-risk-level: Critical
