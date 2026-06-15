@@ -1,4 +1,4 @@
-[200~apiVersion: "sparkoperator.k8s.io/v1beta2"
+apiVersion: "sparkoperator.k8s.io/v1beta2"
 kind: SparkApplication
 metadata:
   name: streaming-job-test
