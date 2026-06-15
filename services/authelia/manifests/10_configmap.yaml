@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: authelia
+  namespace: auth
+data:
+  configuration.yaml: |
+    authentication_backend:
+      ldap:
+        address: ldap://openldap.auth.svc.cluster.local:389
+
+    session:
+      cookies:
+        - domain: auth.xxx
+
+    storage:
+      local:
+        path: /config/db.sqlite3
+
+    notifier:
+      filesystem:
+        filename: /config/notification.txt

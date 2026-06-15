@@ -1,0 +1,18 @@
+image:
+  registry: harbor.local
+  repository: library/authelia
+  tag: "4.39.20"
+
+rbac:
+  enabled: true
+  serviceAccountName: authelia
+
+ingress:
+  enabled: true
+  className: nginx
+  tls:
+    enabled: true
+    secret: wildcard-sslip-tls
+
+pod:
+  replicas: 1
