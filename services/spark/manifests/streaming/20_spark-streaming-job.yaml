@@ -1,4 +1,4 @@
-apiVersion: "sparkoperator.k8s.io/v1beta2"
+[200~apiVersion: "sparkoperator.k8s.io/v1beta2"
 kind: SparkApplication
 metadata:
   name: streaming-job-test
@@ -41,35 +41,18 @@ spec:
     "spark.kubernetes.driver.volumes.persistentVolumeClaim.python-script-vol.mount.path": "/opt/scripts"
     "spark.kubernetes.executor.volumes.persistentVolumeClaim.python-script-vol.options.claimName": "spark-data-pvc"
     "spark.kubernetes.executor.volumes.persistentVolumeClaim.python-script-vol.mount.path": "/opt/scripts"
+    # --- S3 자격증명 (Infisical -> spark-s3-secret) ---
+    "spark.kubernetes.driver.secretKeyRef.AWS_ACCESS_KEY_ID": "spark-s3-secret:S3_ACCESS_KEY"
+    "spark.kubernetes.driver.secretKeyRef.AWS_SECRET_ACCESS_KEY": "spark-s3-secret:S3_SECRET_KEY"
+    "spark.kubernetes.executor.secretKeyRef.AWS_ACCESS_KEY_ID": "spark-s3-secret:S3_ACCESS_KEY"
+    "spark.kubernetes.executor.secretKeyRef.AWS_SECRET_ACCESS_KEY": "spark-s3-secret:S3_SECRET_KEY"
   driver:
     cores: 1
     memory: "2g"
     memoryOverhead: "1g"
     serviceAccount: spark-sa
-    env:
-      - name: AWS_ACCESS_KEY_ID
-        valueFrom:
-          secretKeyRef:
-            name: spark-s3-secret
-            key: S3_ACCESS_KEY
-      - name: AWS_SECRET_ACCESS_KEY
-        valueFrom:
-          secretKeyRef:
-            name: spark-s3-secret
-            key: S3_SECRET_KEY
   executor:
     cores: 1
     instances: 3
     memory: "2g"
     memoryOverhead: "2g"
-    env:
-      - name: AWS_ACCESS_KEY_ID
-        valueFrom:
-          secretKeyRef:
-            name: spark-s3-secret
-            key: S3_ACCESS_KEY
-      - name: AWS_SECRET_ACCESS_KEY
-        valueFrom:
-          secretKeyRef:
-            name: spark-s3-secret
-            key: S3_SECRET_KEY
