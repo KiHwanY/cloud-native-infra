@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: kafka-producer
-          image: harbor.local/library/kafka-producer-api:1.3
+          image: harbor.local/library/kafka-producer-api:1.4
           imagePullPolicy: Always
           ports:
             - containerPort: 8000
