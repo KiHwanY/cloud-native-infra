@@ -112,6 +112,8 @@ metadata:
   name: infisicalauths.secrets.infisical.com
   annotations:
     controller-gen.kubebuilder.io/version: v0.18.0
+    argocd.argoproj.io/compare-options: IgnoreExtraneous
+    argocd.argoproj.io/sync-options: Prune=false
   labels:
     helm.sh/chart: secrets-operator-v0.11.0
     app.kubernetes.io/name: secrets-operator
@@ -486,6 +488,8 @@ metadata:
   name: infisicalconnections.secrets.infisical.com
   annotations:
     controller-gen.kubebuilder.io/version: v0.18.0
+    argocd.argoproj.io/compare-options: IgnoreExtraneous
+    argocd.argoproj.io/sync-options: Prune=false
   labels:
     helm.sh/chart: secrets-operator-v0.11.0
     app.kubernetes.io/name: secrets-operator
@@ -638,6 +642,8 @@ metadata:
   name: infisicaldynamicsecrets.secrets.infisical.com
   annotations:
     controller-gen.kubebuilder.io/version: v0.18.0
+    argocd.argoproj.io/compare-options: IgnoreExtraneous
+    argocd.argoproj.io/sync-options: Prune=false
   labels:
     helm.sh/chart: secrets-operator-v0.11.0
     app.kubernetes.io/name: secrets-operator
@@ -995,6 +1001,8 @@ metadata:
   name: infisicalpushsecrets.secrets.infisical.com
   annotations:
     controller-gen.kubebuilder.io/version: v0.18.0
+    argocd.argoproj.io/compare-options: IgnoreExtraneous
+    argocd.argoproj.io/sync-options: Prune=false
   labels:
     helm.sh/chart: secrets-operator-v0.11.0
     app.kubernetes.io/name: secrets-operator
@@ -1347,6 +1355,8 @@ metadata:
   name: infisicalsecrets.secrets.infisical.com
   annotations:
     controller-gen.kubebuilder.io/version: v0.18.0
+    argocd.argoproj.io/compare-options: IgnoreExtraneous
+    argocd.argoproj.io/sync-options: Prune=false
   labels:
     helm.sh/chart: secrets-operator-v0.11.0
     app.kubernetes.io/name: secrets-operator
@@ -1975,6 +1985,8 @@ metadata:
   name: infisicalstaticsecrets.secrets.infisical.com
   annotations:
     controller-gen.kubebuilder.io/version: v0.18.0
+    argocd.argoproj.io/compare-options: IgnoreExtraneous
+    argocd.argoproj.io/sync-options: Prune=false
   labels:
     helm.sh/chart: secrets-operator-v0.11.0
     app.kubernetes.io/name: secrets-operator
