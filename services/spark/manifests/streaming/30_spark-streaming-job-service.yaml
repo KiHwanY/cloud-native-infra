@@ -3,12 +3,15 @@ kind: Service
 metadata:
   name: streaming-job-test-ui-nodeport
   namespace: spark
+  labels:
+    spark-metrics: "true"
 spec:
   type: NodePort
   selector:
     spark-role: driver
     spark-app-name: streaming-job-test
   ports:
-    - port: 4040
+    - name: spark-ui
+      port: 4040
       targetPort: 4040
       nodePort: 30111
