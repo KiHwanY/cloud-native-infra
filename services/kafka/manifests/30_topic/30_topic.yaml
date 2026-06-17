@@ -13,7 +13,7 @@ spec:
     retention.ms: 86400000
     retention.bytes: 16106127360
     segment.ms: 3600000
-    max.message.bytes: 10485760
+    max.message.bytes: 104857600
 
 ---
 
@@ -32,4 +32,4 @@ spec:
     retention.ms: 86400000
     retention.bytes: 16106127360
     segment.ms: 3600000
-    max.message.bytes: 10485760
+    max.message.bytes: 104857600
