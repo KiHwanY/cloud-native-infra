@@ -48,6 +48,7 @@ spec:
     "spark.kubernetes.executor.secretKeyRef.AWS_SECRET_ACCESS_KEY": "spark-s3-secret:S3_SECRET_KEY"
     # --- Prometheus 메트릭 설정 ---
     "spark.ui.prometheus.enabled": "true"
+    "spark.metrics.namespace": "mesh-streaming-driver"
     "spark.metrics.conf.*.sink.prometheusServlet.class": "org.apache.spark.metrics.sink.PrometheusServlet"
     "spark.metrics.conf.*.sink.prometheusServlet.path": "/metrics/prometheus"
     "spark.metrics.conf.driver.sink.prometheusServlet.class": "org.apache.spark.metrics.sink.PrometheusServlet"
