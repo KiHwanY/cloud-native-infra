@@ -1,0 +1,21 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: mesh-streaming-driver-scaledobject
+  namespace: spark
+spec:
+  scaleTargetRef:
+    apiVersion: sparkoperator.k8s.io/v1beta2
+    kind: SparkApplication
+    name: mesh-streaming-driver
+  pollingInterval: 30       # Prometheus 스크랩 주기와 맞춤 (초)
+  cooldownPeriod: 60        # 스케일 다운 전 대기 시간 (초)
+  minReplicaCount: 1        # 최소 executor 수
+  maxReplicaCount: 10       # 최대 executor 수
+  triggers:
+    - type: prometheus
+      metadata:
+        serverAddress: http://prometheus-operated.monitoring.svc:9090
+        metricName: spark_inputRate_total
+        query: sum({__name__=~"metrics_mesh_streaming_driver_driver_spark_streaming_.+_inputRate_total_Value"})
+        threshold: "100"    # executor 1개당 처리할 inputRate 기준값 (튜닝 필요)
