@@ -72,3 +72,24 @@ createUserJob:
   useHelmHooks: false
   jobAnnotations:
     "argocd.argoproj.io/hook": Sync
+
+# --- Celery Worker 리소스 제한 설정 ---
+workers:
+  resources:
+    requests:
+      cpu: "500m"
+      memory: "2Gi"   # 최소 보장 자원 (장부정상화 및 타 노드 분산 유도)
+    limits:
+      cpu: "2"
+      memory: "4Gi"   # 임계치 폭주 차단 (노드 보호용 안전장치)
+
+# --- Scheduler 리소스 제한 설정 ---
+# 스케줄러도 현재 0(0%) 상태이므로, 워커보다 한 단계 낮게라도 장부를 잡아주는 것을 권장함
+scheduler:
+  resources:
+    requests:
+      cpu: "500m"
+      memory: "1Gi"
+    limits:
+      cpu: "1"
+      memory: "2Gi"
