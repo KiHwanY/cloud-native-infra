@@ -61,7 +61,6 @@ spec:
     memory: "2g"
     memoryOverhead: "1g"
     serviceAccount: spark-sa
-    imagePullPolicy: Always
     env:
     - name: PYSPARK_PYTHON
       value: "/usr/bin/python3"
@@ -72,7 +71,6 @@ spec:
     instances: 3
     memory: "2g"
     memoryOverhead: "2g"
-    imagePullPolicy: Always
     env:
     - name: PYSPARK_PYTHON
       value: "/usr/bin/python3"
