@@ -10,8 +10,6 @@ data:
     http-server.http.port=8080
     discovery.uri=http://trino-service:8080
 
-    http-server.authentication.type=NONE
-    http-server.authentication.allow-insecure-over-http=true
     internal-communication.shared-secret=trino-internal-shared-secret-123456789
 
   # ✅ 신규 (코디네이터용)
@@ -21,8 +19,6 @@ data:
     http-server.http.port=8080
     discovery.uri=http://trino-service:8080
 
-    http-server.authentication.type=NONE
-    http-server.authentication.allow-insecure-over-http=true
     internal-communication.shared-secret=trino-internal-shared-secret-123456789
 
     # ✅ 이거 추가 (Ingress 필수)
@@ -52,10 +48,7 @@ data:
     -XX:+ExplicitGCInvokesConcurrent
     -XX:+HeapDumpOnOutOfMemoryError
     -XX:+ExitOnOutOfMemoryError
-
-  password-authenticator.properties: |
-    password-authenticator.name=file
-    file.password-file=/etc/trino/auth/password.db
+  
 
   node.properties: |
     node.environment=production
