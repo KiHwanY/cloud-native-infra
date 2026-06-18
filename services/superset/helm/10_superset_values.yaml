@@ -25,13 +25,13 @@ resources:
     memory: 1Gi
 
 supersetNode:
-  replicaCount: 1
+  replicaCount: 0
 
 supersetWorker:
-  replicaCount: 1
+  replicaCount: 0
 
 supersetCeleryBeat:
-  enabled: true
+  enabled: false # replicaCount 올릴 시 true 처리 
 
 secretEnv:
   create: true
