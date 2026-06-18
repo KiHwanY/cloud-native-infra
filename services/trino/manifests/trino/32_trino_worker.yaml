@@ -50,9 +50,26 @@ spec:
             memory: "3Gi"
 
         volumeMounts:
-        - name: config-vol
-          mountPath: /etc/trino/config.properties
-          subPath: worker-config.properties
+          - name: config-vol
+            mountPath: /etc/trino/config.properties
+            subPath: worker-config.properties
+
+          - name: config-vol
+            mountPath: /etc/trino/jvm.config
+            subPath: jvm.config
+
+          - name: config-vol
+            mountPath: /etc/trino/node.properties
+            subPath: node.properties
+
+          # ✅ 반드시 추가
+          - name: config-vol
+            mountPath: /etc/trino/catalog/hive.properties
+            subPath: hive.properties
+
+          - name: config-vol
+            mountPath: /etc/trino/catalog/delta.properties
+            subPath: delta.properties
 
       volumes:
       - name: config-vol
