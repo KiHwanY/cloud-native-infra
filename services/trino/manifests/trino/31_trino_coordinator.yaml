@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: trino-coordinator
+  namespace: trino
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: trino-coordinator
+  template:
+    metadata:
+      labels:
+        app: trino-coordinator
+    spec:
+      containers:
+      - name: trino
+        image: harbor.local/library/trino:468
+
+        resources:
+          requests:
+            cpu: "2"
+            memory: "3Gi"
+          limits:
+            cpu: "3"
+            memory: "5Gi"
+
+        volumeMounts:
+        - name: config-vol
+          mountPath: /etc/trino/config.properties
+          subPath: coordinator-config.properties
+
+      volumes:
+      - name: config-vol
+        configMap:
+          name: trino-config
