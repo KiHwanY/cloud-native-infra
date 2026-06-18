@@ -14,6 +14,8 @@ spec:
     type: Never
   timeToLiveSeconds: 600
   sparkConf:
+    "spark.pyspark.python": "/usr/bin/python3"
+    "spark.pyspark.driver.python": "/usr/bin/python3"
     # --- Delta Lake 설정 ---
     "spark.sql.extensions": "io.delta.sql.DeltaSparkSessionExtension"
     "spark.sql.catalog.spark_catalog": "org.apache.spark.sql.delta.catalog.DeltaCatalog"
@@ -59,8 +61,18 @@ spec:
     memory: "2g"
     memoryOverhead: "1g"
     serviceAccount: spark-sa
+    imagePullPolicy: Always
+    env:
+    - name: PYSPARK_PYTHON
+      value: "/usr/bin/python3"
+    - name: PYSPARK_DRIVER_PYTHON
+      value: "/usr/bin/python3"
   executor:
     cores: 1
     instances: 3
     memory: "2g"
     memoryOverhead: "2g"
+    imagePullPolicy: Always
+    env:
+    - name: PYSPARK_PYTHON
+      value: "/usr/bin/python3"
