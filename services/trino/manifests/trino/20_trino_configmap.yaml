@@ -20,7 +20,6 @@ data:
     node-scheduler.include-coordinator=false
     http-server.http.port=8080
     discovery.uri=http://trino-service:8080
-    discovery-server.enabled=true
 
     http-server.authentication.type=NONE
     http-server.authentication.allow-insecure-over-http=true
