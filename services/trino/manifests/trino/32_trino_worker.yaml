@@ -1,0 +1,60 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: trino-worker
+  namespace: trino
+
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: trino-worker
+
+  template:
+    metadata:
+      labels:
+        app: trino-worker
+
+    spec:
+      # ✅ 여기가 pod 레벨
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            preference:
+              matchExpressions:
+              - key: eluna.role
+                operator: In
+                values:
+                - trino
+
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            podAffinityTerm:
+              labelSelector:
+                matchLabels:
+                  app: trino-worker
+              topologyKey: kubernetes.io/hostname
+
+      containers:
+      - name: trino
+        image: harbor.local/library/trino:468
+
+        resources:
+          requests:
+            cpu: "1"          # ✅ 1로 낮춰라 (2 → 과함)
+            memory: "2Gi"
+          limits:
+            cpu: "2"
+            memory: "3Gi"
+
+        volumeMounts:
+        - name: config-vol
+          mountPath: /etc/trino/config.properties
+          subPath: worker-config.properties
+
+      volumes:
+      - name: config-vol
+        configMap:
+          name: trino-config

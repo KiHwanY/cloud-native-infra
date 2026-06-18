@@ -8,11 +8,39 @@ data:
     coordinator=true
     node-scheduler.include-coordinator=true
     http-server.http.port=8080
-    discovery.uri=http://localhost:8080
+    discovery.uri=http://trino-coordinator:8080
 
     http-server.authentication.type=PASSWORD
     http-server.authentication.allow-insecure-over-http=true
     internal-communication.shared-secret=trino-internal-shared-secret-123456789
+
+  # ✅ 신규 (코디네이터용)
+  coordinator-config.properties: |
+    coordinator=true
+    node-scheduler.include-coordinator=false
+    http-server.http.port=8080
+    discovery.uri=http://trino-coordinator:8080
+
+    http-server.authentication.type=PASSWORD
+    http-server.authentication.allow-insecure-over-http=true
+    internal-communication.shared-secret=trino-internal-shared-secret-123456789
+
+    # ✅ Delta 안정화
+    query.max-memory=2GB
+    query.max-memory-per-node=512MB
+    query.max-total-memory-per-node=1GB
+    query.max-concurrent-queries=20
+    query.max-queued-queries=50
+
+  # ✅ 신규 (워커용)
+  worker-config.properties: |
+    coordinator=false
+    http-server.http.port=8080
+    discovery.uri=http://trino-coordinator:8080
+
+    internal-communication.shared-secret=trino-internal-shared-secret-123456789
+
+    query.max-memory-per-node=512MB
 
   jvm.config: |
     -server

@@ -1,0 +1,36 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: trino-ingress
+  namespace: trino
+  annotations:
+    # ✅ Trino는 HTTP (Ceph는 HTTPS)
+    nginx.ingress.kubernetes.io/backend-protocol: "HTTP"
+
+    # ✅ 장시간 쿼리 대응 (매우 중요)
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "600"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "600"
+
+    # ✅ Superset/API 대비
+    nginx.ingress.kubernetes.io/proxy-body-size: "100m"
+
+    # ✅ CORS (API 접근 시 필요)
+    nginx.ingress.kubernetes.io/enable-cors: "true"
+    nginx.ingress.kubernetes.io/cors-allow-origin: "*"
+    nginx.ingress.kubernetes.io/cors-allow-methods: "GET, POST, PUT, DELETE, OPTIONS"
+    nginx.ingress.kubernetes.io/cors-allow-headers: "Authorization, Content-Type"
+
+spec:
+  ingressClassName: nginx
+
+  rules:
+  - host: trino.192.168.2.240.sslip.io   # ✅ Ceph 패턴 그대로 사용
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: trino-service   # ✅ 기존 서비스 그대로 사용
+            port:
+              number: 8080
