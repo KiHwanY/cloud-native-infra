@@ -27,10 +27,8 @@ data:
 
     # ✅ Delta 안정화
     query.max-memory=2GB
-    query.max-memory-per-node=512MB
-    query.max-total-memory-per-node=1GB
-    query.max-concurrent-queries=20
-    query.max-queued-queries=50
+    query.max-memory-per-node=512MB    
+    
 
   # ✅ 신규 (워커용)
   worker-config.properties: |

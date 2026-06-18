@@ -29,8 +29,21 @@ spec:
         - name: config-vol
           mountPath: /etc/trino/config.properties
           subPath: coordinator-config.properties
+        
+        - name: config-vol
+          mountPath: /etc/trino/password-authenticator.properties
+          subPath: password-authenticator.properties
+
+        - name: trino-password-secret
+          mountPath: /etc/trino/auth/password.db
+          subPath: password.db
+          readOnly: true
 
       volumes:
       - name: config-vol
         configMap:
           name: trino-config
+
+      - name: trino-password-secret
+        secret:
+          secretName: trino-password-file
