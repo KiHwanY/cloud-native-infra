@@ -24,20 +24,43 @@ spec:
           limits:
             cpu: "3"
             memory: "5Gi"
-
+                    
         volumeMounts:
-        - name: config-vol
-          mountPath: /etc/trino/config.properties
-          subPath: coordinator-config.properties
-        
-        - name: config-vol
-          mountPath: /etc/trino/password-authenticator.properties
-          subPath: password-authenticator.properties
+          - name: config-vol
+            mountPath: /etc/trino/config.properties
+            subPath: coordinator-config.properties
 
-        - name: trino-password-secret
-          mountPath: /etc/trino/auth/password.db
-          subPath: password.db
-          readOnly: true
+          - name: config-vol
+            mountPath: /etc/trino/jvm.config
+            subPath: jvm.config
+
+          - name: config-vol
+            mountPath: /etc/trino/node.properties
+            subPath: node.properties
+
+          # ✅ 여기가 핵심 추가
+          - name: config-vol
+            mountPath: /etc/trino/catalog/hive.properties
+            subPath: hive.properties
+
+          - name: config-vol
+            mountPath: /etc/trino/catalog/delta.properties
+            subPath: delta.properties
+
+          - name: config-vol
+            mountPath: /etc/trino/catalog/tpch.properties
+            subPath: tpch.properties
+
+          - name: config-vol
+            mountPath: /etc/trino/password-authenticator.properties
+            subPath: password-authenticator.properties
+
+          - name: trino-password-secret
+            mountPath: /etc/trino/auth/password.db
+            subPath: password.db
+
+
+          
 
       volumes:
       - name: config-vol
