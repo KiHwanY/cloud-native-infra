@@ -8,7 +8,7 @@ spec:
   sparkVersion: "3.5.1"
   pythonVersion: "3"
   mode: cluster
-  image: "harbor.local/library/spark-streaming-custom:3.5.1-v6"
+  image: "harbor.local/library/spark-streaming-custom:3.5.1-v7"
   mainApplicationFile: "local:///opt/scripts/mesh_consumer.py"
   restartPolicy:
     type: Never
