@@ -20,6 +20,9 @@ metadata:
     nginx.ingress.kubernetes.io/cors-allow-methods: "GET, POST, PUT, DELETE, OPTIONS"
     nginx.ingress.kubernetes.io/cors-allow-headers: "Authorization, Content-Type"
 
+    nginx.ingress.kubernetes.io/configuration-snippet: |
+      proxy_set_header X-Trino-User admin;
+
 spec:
   ingressClassName: nginx
 
