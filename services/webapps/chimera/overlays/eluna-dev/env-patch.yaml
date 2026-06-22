@@ -14,19 +14,19 @@ spec:
         # GitLab CI deploy stage 에서 branch/tag/commit 정보로 치환됨
           env:
             - name: APP_VERSION
-              value: "eluna-dev-c6bbb87d"
+              value: "eluna-dev-e0f2debf"
 
             - name: GIT_BRANCH
               value: "eluna-dev"
 
             - name: GIT_COMMIT
-              value: "c6bbb87d"
+              value: "e0f2debf"
 
             - name: BUILD_TIME
-              value: "2026-06-22T02:03:52"
+              value: "2026-06-22T05:20:29"
 
             - name: RECENT_COMMITS_B64
-              value: "YzZiYmI4N3xNZXJnZSBicmFuY2ggJ2RhdGFzZXQnIGludG8gJ2VsdW5hL2Rldid87Jyk7IScIOy1nHwyMDI2LTA2LTIyOzgzOGI3NGJ8ZmVhdDog642w7J207YSw7IWLIO2YhO2ZqSDsg4Htg5wsIOynhO2WieuloCDstpTqsIB8Y3lzfDIwMjYtMDYtMjI7YjkxOTUzY3xNZXJnZSBicmFuY2ggJ2RhdGFzZXQnIGludG8gJ2VsdW5hL2Rldid87Jyk7IScIOy1nHwyMDI2LTA2LTIyO2VhYzNiZmZ8Zml4OiDsgqzsnbTrk5zsl5DshJwg7Lus65+87KCV67O07JiB7JetIOyCreygnHxjeXN8MjAyNi0wNi0yMjs0M2NhOTQzfHBlcmY6IOuqqOuLiO2EsOungSDtmZTrqbQg7J6Q64+ZIOqwseyLoCDrsI8g66CM642U66eBIOy1nOygge2ZlHxZb29KOXwyMDI2LTA2LTE5Cg=="
+              value: "ZTBmMmRlYnxNZXJnZSBicmFuY2ggJ2RhdGFzZXQnIGludG8gJ2VsdW5hL2Rldid87Jyk7IScIOy1nHwyMDI2LTA2LTIyOzU0MWExNzN8ZmVhdCA6IOy7rOufvOuzhCDrjbDsnbTthLAg67aE7Y+sIOywqO2KuCDstpTqsIAgKO2UhOumrOu3sCDquLDspIApfGN5c3wyMDI2LTA2LTIyO2M2YmJiODd8TWVyZ2UgYnJhbmNoICdkYXRhc2V0JyBpbnRvICdlbHVuYS9kZXYnfOycpOyEnCDstZx8MjAyNi0wNi0yMjs4MzhiNzRifGZlYXQ6IOuNsOydtO2EsOyFiyDtmITtmakg7IOB7YOcLCDsp4TtlonrpaAg7LaU6rCAfGN5c3wyMDI2LTA2LTIyO2I5MTk1M2N8TWVyZ2UgYnJhbmNoICdkYXRhc2V0JyBpbnRvICdlbHVuYS9kZXYnfOycpOyEnCDstZx8MjAyNi0wNi0yMgo="
               
             # Spring Profile
             - name: SPRING_PROFILES_ACTIVE
