@@ -27,15 +27,15 @@ resources:
 supersetNode:
   replicas:
     enabled: true
-    replicaCount: 0    # 1 → 0
+    replicaCount: 1    # 1 → 0
 
 supersetWorker:
   replicas:
     enabled: true
-    replicaCount: 0    # 1 → 0
+    replicaCount: 1    # 1 → 0
 
 supersetCeleryBeat:
-  enabled: false # replicaCount 올릴 시 true 처리 
+  enabled: true  # replicaCount 올릴 시 true 처리 
 
 secretEnv:
   create: true
