@@ -1,0 +1,30 @@
+loki:
+  auth_enabled: false
+  storage:
+    type: s3
+    bucketNames:
+      chunks: "loki-data"
+      ruler: "loki-data"
+      admin: "loki-data"
+    s3:
+      endpoint: "rook-ceph-rgw-ceph-store.rook-ceph.svc:80"
+      s3ForcePathStyle: true
+      insecure: true
+
+extraEnvFrom:
+  - secretRef:
+      name: loki-bucket-claim
+
+deploymentMode: SingleBinary
+
+singleBinary:
+  replicas: 1
+  persistence:
+    enabled: true
+    size: 10Gi
+
+minio:
+  enabled: false
+
+gateway:
+  enabled: false
