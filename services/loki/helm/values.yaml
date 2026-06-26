@@ -61,6 +61,10 @@ gateway:
 memcached:
   enabled: true
   image:
-    registry: harbor.local
-    repository: library/monitoring/memcached
+    repository: harbor.local/library/monitoring/memcached
     tag: 1.6.29-alpine
+  metrics:
+    enabled: true
+    image:
+      repository: harbor.local/library/monitoring/memcached-exporter
+      tag: v0.14.4
