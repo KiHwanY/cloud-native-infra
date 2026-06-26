@@ -3,7 +3,7 @@ ingress:
   enabled: false
 
 infisical:
-  replicaCount: 0
+  replicaCount: 1
   image:
     repository: harbor.local/library/infisical
     tag: "v0.158.0"
