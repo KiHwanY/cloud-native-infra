@@ -2,7 +2,7 @@ loki:
   image:
     registry: harbor.local
     repository: library/monitoring/loki
-    tag: latest
+    tag: 3.0.0
     pullPolicy: IfNotPresent
   auth_enabled: false
   storage:
