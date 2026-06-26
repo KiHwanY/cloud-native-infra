@@ -38,6 +38,8 @@ configuration:
         s3Url: http://rook-ceph-rgw-ceph-store.rook-ceph.svc.cluster.local:80
         s3ForcePathStyle: "true"
         insecureSkipTLSVerify: "true"
+        checksumAlgorithm: ""  # Ceph S3 호환을 위해 체크섬 비활성화
+        signatureVersion: "4"  # Ceph S3 서명 버전 명시 (SignatureDoesNotMatch 에러 방지)
 
   # Volume Snapshot Location (CSI 방식)
   volumeSnapshotLocation:
@@ -123,4 +125,4 @@ kubectl:
   image:
     repository: harbor.local/library/velero-kubectl
     tag: "1.30.14"
-    pullPolicy: IfNotPresent
+    pullPolicy: Always
