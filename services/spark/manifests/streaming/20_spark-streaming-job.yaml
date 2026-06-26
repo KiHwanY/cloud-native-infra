@@ -4,7 +4,7 @@ metadata:
   name: streaming-job-test
   namespace: spark
 spec:
-  suspend: true # 애플리케이션 상태와 설정은 다 유지하되, 리소스(파드)만 잠시 전부 회수처리 , 사용 시 false 처리 해야함
+  suspend: false # 애플리케이션 상태와 설정은 다 유지하되, 리소스(파드)만 잠시 전부 회수처리 , 사용 시 false 처리 해야함
   type: Python
   sparkVersion: "3.5.1"
   pythonVersion: "3"
