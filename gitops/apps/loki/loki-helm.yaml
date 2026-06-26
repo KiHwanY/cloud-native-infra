@@ -4,7 +4,7 @@ metadata:
   name: loki-helm
   namespace: argocd
   annotations:
-    argocd.argoproj.io/sync-wave: "52"
+    argocd.argoproj.io/sync-wave: "181"
 spec:
   project: default
   sources:
