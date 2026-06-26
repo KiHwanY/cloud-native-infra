@@ -11,6 +11,8 @@ spec:
     repoURL: http://192.168.2.8:37000/eluna/data-platform.git
     targetRevision: main
     path: services/loki/manifests
+    directory:
+      include: "10_loki_obc.yaml"
   destination:
     server: https://kubernetes.default.svc
     namespace: monitoring

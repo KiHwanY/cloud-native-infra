@@ -1,4 +1,9 @@
 loki:
+  image:
+    registry: harbor.local
+    repository: library/monitoring/loki
+    tag: latest
+    pullPolicy: IfNotPresent
   auth_enabled: false
   storage:
     type: s3
