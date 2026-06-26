@@ -117,3 +117,10 @@ schedules:
       snapshotVolumes: true
       volumeSnapshotLocations:
         - default
+
+# CRD 업그레이드 Job kubectl 이미지
+kubectl:
+  image:
+    repository: harbor.local/library/kubectl
+    tag: "v1.30.14"
+    pullPolicy: IfNotPresent
