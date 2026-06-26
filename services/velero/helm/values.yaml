@@ -1,0 +1,119 @@
+# Velero Helm Values
+# Kubernetes: v1.30.14
+# Velero: v1.15.2
+# Plugin: velero-plugin-for-aws v1.11.0
+# Backend: Rook-Ceph RGW (ceph-store zone)
+
+image:
+  repository: harbor.local/library/velero
+  tag: v1.15.2
+  pullPolicy: IfNotPresent
+
+initContainers:
+  - name: velero-plugin-for-aws
+    image: harbor.local/library/velero-plugin-for-aws:v1.11.0
+    imagePullPolicy: IfNotPresent
+    volumeMounts:
+      - mountPath: /target
+        name: plugins
+
+# Ceph S3 credentials
+credentials:
+  useSecret: true
+  secretContents:
+    cloud: |
+      [default]
+      aws_access_key_id=S7XJB64WUBG7XPRIOAOD
+      aws_secret_access_key=j5LqVmYl1fHMUnCbbn4U9DHrVzXvBgIIK0NgQH1h
+
+configuration:
+  # Backup Storage Location (Rook-Ceph RGW)
+  backupStorageLocation:
+    - name: default
+      provider: aws
+      bucket: velero-backup
+      default: true
+      config:
+        region: ceph-store
+        s3Url: http://rook-ceph-rgw-ceph-store.rook-ceph.svc.cluster.local:80
+        s3ForcePathStyle: "true"
+        insecureSkipTLSVerify: "true"
+
+  # Volume Snapshot Location (CSI 방식)
+  volumeSnapshotLocation:
+    - name: default
+      provider: aws
+      config:
+        region: ceph-store
+
+  # CSI 스냅샷 활성화 (v1.15부터 내장)
+  features: EnableCSI
+
+# node-agent: PV 백업 시 파일시스템 레벨 백업 담당 (kopia 방식)
+nodeAgent:
+  podVolumePath: /var/lib/kubelet/pods
+  containerSecurityContext:
+    privileged: false
+  tolerations: []
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+# Velero 서버 리소스
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+# worker1 메모리 81% 주의 → worker1 스케줄링 회피
+affinity:
+  nodeAffinity:
+    preferredDuringSchedulingIgnoredDuringExecution:
+      - weight: 100
+        preference:
+          matchExpressions:
+            - key: kubernetes.io/hostname
+              operator: NotIn
+              values:
+                - k8s-worker1
+
+# Prometheus 모니터링 연동
+metrics:
+  enabled: true
+  serviceMonitor:
+    enabled: true
+    namespace: monitoring
+    additionalLabels:
+      release: prometheus
+
+# 백업 스케줄 (매일 새벽 2시, 30일 보관)
+schedules:
+  daily-backup:
+    disabled: false
+    schedule: "0 2 * * *"
+    useOwnerReferencesInBackup: false
+    template:
+      ttl: 720h
+      storageLocation: default
+      includedNamespaces:
+        - kafka
+        - airflow
+        - trino
+        - redis
+        - infisical
+        - monitoring
+      excludedNamespaces:
+        - kube-system
+        - kube-flannel
+        - velero
+        - spark
+      snapshotVolumes: true
+      volumeSnapshotLocations:
+        - default
