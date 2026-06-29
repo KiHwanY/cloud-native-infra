@@ -4,5 +4,5 @@ metadata:
   name: loki-bucket-claim
   namespace: monitoring
 spec:
-  generateBucketName: loki-data
+  bucketName: loki-data
   storageClassName: rook-ceph-bucket
