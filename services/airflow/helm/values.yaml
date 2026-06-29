@@ -9,6 +9,16 @@ images:
     repository: harbor.local/library/redis
     tag: '7.2'
 
+env:
+  - name: AIRFLOW__TRACES__OTEL_ON
+    value: "True"
+  - name: AIRFLOW__TRACES__OTEL_HOST
+    value: "alloy-helm.monitoring.svc.cluster.local"
+  - name: AIRFLOW__TRACES__OTEL_PORT
+    value: "4318"
+  - name: _PIP_ADDITIONAL_REQUIREMENTS
+    value: "opentelemetry-exporter-otlp"
+
 config:
   core:
     load_examples: 'True'
