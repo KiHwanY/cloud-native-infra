@@ -89,6 +89,7 @@ grafana:
     dashboards:
       enabled: true
       label: grafana_dashboard
+      labelValue: "" # 🔥 추가: 이 값을 공백("")으로 두면 라벨의 Value가 "1"이든 어떤 값이든 Key만 맞으면 인식합니다.
       folder: /var/lib/grafana/dashboards
       searchNamespace: ALL
     datasources:
