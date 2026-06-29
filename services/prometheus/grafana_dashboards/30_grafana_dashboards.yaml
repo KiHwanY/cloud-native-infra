@@ -5,6 +5,8 @@ metadata:
   namespace: monitoring
   labels:
     grafana_dashboard: "1"
+    # 💡 핵심 추가: 사이드카가 이 ConfigMap을 내 자산으로 확신하도록 라벨 추가
+    app.kubernetes.io/instance: prometheus
 data:
   clusterOverview.json: |
     {
