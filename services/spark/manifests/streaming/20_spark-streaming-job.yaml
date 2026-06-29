@@ -55,11 +55,32 @@ spec:
     "spark.ui.prometheus.enabled": "true"
     "spark.metrics.namespace": "streaming-job-test"
     "spark.sql.streaming.metricsEnabled": "true"
+    # --- JMX 설정 ---
+    "spark.driver.extraJavaOptions": "-Dcom.sun.management.jmxremote -Dcom.sun.management.jmxremote.port=9999 -Dcom.sun.management.jmxremote.authenticate=false -Dcom.sun.management.jmxremote.ssl=false -Dcom.sun.management.jmxremote.local.only=false"
   driver:
     cores: 1
     memory: "2g"
     memoryOverhead: "1g"
     serviceAccount: spark-sa
+    template:
+      spec:
+        volumes:
+          - name: jmx-config-vol
+            configMap:
+              name: spark-jmx-config
+        containers:
+          - name: jmx-exporter
+            image: harbor.local/library/jmx-exporter:1.0.1
+            args:
+              - "9404"
+              - "/etc/jmx/config.yaml"
+            ports:
+              - containerPort: 9404
+                name: jmx-metrics
+            volumeMounts:
+              - name: jmx-config-vol
+                mountPath: /etc/jmx/config.yaml
+                subPath: config.yaml
   executor:
     cores: 1
     instances: 3
