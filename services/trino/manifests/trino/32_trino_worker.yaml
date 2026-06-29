@@ -29,13 +29,11 @@ spec:
                 - trino
 
         podAntiAffinity:
-          preferredDuringSchedulingIgnoredDuringExecution:
-          - weight: 100
-            podAffinityTerm:
-              labelSelector:
-                matchLabels:
-                  app: trino-worker
-              topologyKey: kubernetes.io/hostname
+          requiredDuringSchedulingIgnoredDuringExecution: # 🔥 무조건 노드당 1개씩만 찢어져서 안착하도록 변경
+          - labelSelector:
+              matchLabels:
+                app: trino-worker
+            topologyKey: kubernetes.io/hostname
 
       containers:
       - name: trino
@@ -43,11 +41,11 @@ spec:
 
         resources:
           requests:
-            cpu: "1"          # ✅ 1로 낮춰라 (2 → 과함)
+            cpu: "500m"          # ✅ 1로 낮춰라 (2 → 과함)
             memory: "2Gi"
           limits:
-            cpu: "2"
-            memory: "3Gi"
+            cpu: "1.5"
+            memory: "2.5Gi"
 
         volumeMounts:
           - name: config-vol
