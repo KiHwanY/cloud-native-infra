@@ -13,6 +13,7 @@ loki:
       admin: "loki-data"
     s3:
       endpoint: "rook-ceph-rgw-ceph-store.rook-ceph.svc:80"
+      region: us-east-1
       s3ForcePathStyle: true
       insecure: true
 
