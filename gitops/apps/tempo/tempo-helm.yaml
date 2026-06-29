@@ -1,0 +1,29 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: tempo-helm
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "190"
+spec:
+  project: default
+  sources:
+    - repoURL: 'harbor.local/helm-chart'
+      chart: tempo
+      targetRevision: 1.10.1
+    - repoURL: 'http://192.168.2.8:37000/eluna/data-platform.git'
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: monitoring
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+  source:
+    helm:
+      valueFiles:
+        - $values/services/tempo/helm/values.yaml
