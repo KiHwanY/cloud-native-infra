@@ -64,6 +64,10 @@ alertmanager:
 
 # Grafana
 grafana:
+  persistence:
+    enabled: true
+    type: pvc
+    size: 5Gi
   resources:
     requests:
       memory: 256Mi
@@ -80,6 +84,15 @@ grafana:
     repository: library/monitoring/grafana
     tag: 12.4.0
     pullPolicy: IfNotPresent
+  # 대시보드 주입
+  sidecar:
+    dashboards:
+      enabled: true
+      label: grafana_dashboard
+      folder: /var/lib/grafana/dashboards
+      searchNamespace: ALL
+    datasources:
+      enabled: true
 
 
 # RBAC
