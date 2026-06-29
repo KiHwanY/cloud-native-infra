@@ -9,7 +9,7 @@ spec:
   sparkVersion: "3.5.1"
   pythonVersion: "3"
   mode: cluster
-  image: "harbor.local/library/spark-streaming-custom:3.5.1-metrics-v1"
+  image: "harbor.local/library/spark-streaming-custom:3.5.1-metrics-v2"
   mainApplicationFile: "local:///opt/scripts/syslog_consumer.py"
   restartPolicy:
     type: OnFailure
