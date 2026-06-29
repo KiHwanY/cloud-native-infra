@@ -41,7 +41,8 @@ alloy:
       }
 
 image:
-  repository: harbor.local/library/monitoring/alloy
+  registry: harbor.local
+  repository: library/monitoring/alloy
   tag: v1.3.1
   pullPolicy: IfNotPresent
 
