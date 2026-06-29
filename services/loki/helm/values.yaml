@@ -66,6 +66,31 @@ gateway:
 
 memcached:
   enabled: true
+  chunksCache:
+    enabled: true
+
+    allocatedMemory: 512
+
+    resources:
+      requests:
+        cpu: 50m
+        memory: 600Mi
+      limits:
+        cpu: 500m
+        memory: 600Mi
+
+  resultsCache:
+    enabled: true
+
+    allocatedMemory: 256
+
+    resources:
+      requests:
+        cpu: 50m
+        memory: 300Mi
+      limits:
+        cpu: 500m
+        memory: 300Mi
   image:
     repository: harbor.local/library/monitoring/memcached
     tag: 1.6.29-alpine
