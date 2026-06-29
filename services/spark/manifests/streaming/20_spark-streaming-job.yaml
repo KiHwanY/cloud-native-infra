@@ -56,7 +56,7 @@ spec:
     "spark.metrics.namespace": "streaming-job-test"
     "spark.sql.streaming.metricsEnabled": "true"
     # --- metrics.properties 경로 지정 ---
-    "spark.metrics.conf": "/opt/spark/conf/metrics.properties"
+    "spark.metrics.conf": "/etc/spark-metrics/metrics.properties"
   driver:
     cores: 1
     memory: "2g"
