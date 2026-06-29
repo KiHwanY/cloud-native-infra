@@ -1,7 +1,6 @@
 tempo:
-  repository: library/monitoring/tempo
+  repository: harbor.local/library/monitoring/tempo
   tag: 2.4.1
-  registry: harbor.local
 
   storage:
     trace:
