@@ -30,6 +30,18 @@ spec:
       labels:
         app: ceph-explorer
     spec:
+      # 💡 추가: Airflow 핵심 컴포넌트가 몰려 있는 노드를 피해 한가한 노드로 이사 유도
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                labelSelector:
+                  matchExpressions:
+                    - key: release
+                      operator: In
+                      values: ["airflow"]
+                topologyKey: kubernetes.io/hostname
       securityContext:
         runAsUser: 0
       containers:
