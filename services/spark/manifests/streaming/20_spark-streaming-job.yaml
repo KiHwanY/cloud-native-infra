@@ -69,6 +69,10 @@ spec:
             configMap:
               name: spark-jmx-config
         containers:
+          - name: spark-kubernetes-driver
+            env:
+              - name: SPARK_DRIVER_EXTRA_JAVA_OPTIONS
+                value: ""
           - name: jmx-exporter
             image: harbor.local/library/jmx-exporter:1.0.1
             args:
