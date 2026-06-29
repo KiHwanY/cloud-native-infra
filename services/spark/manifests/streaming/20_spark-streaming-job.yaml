@@ -5,11 +5,12 @@ metadata:
   namespace: spark
 spec:
   suspend: false
+  sparkConfigMap: spark-metrics-config
   type: Python
   sparkVersion: "3.5.1"
   pythonVersion: "3"
   mode: cluster
-  image: "harbor.local/library/spark-streaming-custom:3.5.1-metrics-v3"
+  image: "harbor.local/library/spark-streaming-custom:3.5.1-v7"
   mainApplicationFile: "local:///opt/scripts/syslog_consumer.py"
   restartPolicy:
     type: OnFailure
@@ -55,8 +56,6 @@ spec:
     "spark.ui.prometheus.enabled": "true"
     "spark.metrics.namespace": "streaming-job-test"
     "spark.sql.streaming.metricsEnabled": "true"
-    # --- metrics.properties 경로 지정 ---
-    "spark.metrics.conf": "/etc/spark-metrics/metrics.properties"
   driver:
     cores: 1
     memory: "2g"
