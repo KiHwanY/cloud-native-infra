@@ -55,15 +55,8 @@ spec:
     "spark.ui.prometheus.enabled": "true"
     "spark.metrics.namespace": "streaming-job-test"
     "spark.sql.streaming.metricsEnabled": "true"
-    # --- metrics.properties ConfigMap 볼륨 마운트 (subPath 방식) ---
-    "spark.kubernetes.driver.volumes.configMap.spark-metrics-config.options.configMapName": "spark-metrics-config"
-    "spark.kubernetes.driver.volumes.configMap.spark-metrics-config.mount.path": "/etc/spark-metrics/metrics.properties"
-    "spark.kubernetes.driver.volumes.configMap.spark-metrics-config.mount.subPath": "metrics.properties"
-    "spark.kubernetes.executor.volumes.configMap.spark-metrics-config.options.configMapName": "spark-metrics-config"
-    "spark.kubernetes.executor.volumes.configMap.spark-metrics-config.mount.path": "/etc/spark-metrics/metrics.properties"
-    "spark.kubernetes.executor.volumes.configMap.spark-metrics-config.mount.subPath": "metrics.properties"
     # --- metrics.properties 경로 지정 ---
-    "spark.metrics.conf": "/etc/spark-metrics/metrics.properties"
+    "spark.metrics.conf": "/opt/spark/conf/metrics.properties"
   driver:
     cores: 1
     memory: "2g"
