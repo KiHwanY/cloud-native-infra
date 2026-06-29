@@ -26,7 +26,44 @@ config:
     auth_backends: "airflow.api.auth.backend.basic_auth,airflow.api.auth.backend.session"
 
 executor: "CeleryExecutor"
+# 1️⃣ Workers 분산 제어 (가장 무거우므로 강제 격리)
+workers:
+  resources:
+    requests:
+      cpu: "500m"
+      memory: "2Gi"
+    limits:
+      cpu: "2"
+      memory: "4Gi"
+  # 💡 추가: 워커들끼리 절대 한 노드에 뭉치지 않도록 차단
+  affinity:
+    podAntiAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        - labelSelector:
+            matchLabels:
+              component: worker
+          topologyKey: kubernetes.io/hostname
 
+# 2️⃣ Scheduler 분산 제어
+scheduler:
+  resources:
+    requests:
+      cpu: "500m"
+      memory: "1Gi"
+    limits:
+      cpu: "1"
+      memory: "2Gi"
+  # 💡 추가: 스케줄러는 워커가 이미 선점한 노드를 가급적 피해서 안착하도록 유도
+  affinity:
+    podAntiAffinity:
+      preferredDuringSchedulingIgnoredDuringExecution:
+        - weight: 100
+          podAffinityTerm:
+            labelSelector:
+              matchLabels:
+                component: worker
+            topologyKey: kubernetes.io/hostname
+# 3️⃣ Webserver 분산 제어
 webserver:
   defaultUser:
     username: admin
@@ -38,6 +75,18 @@ webserver:
       - name: airflow-ui
         port: 8080
         nodePort: 30120
+  # 💡 추가: 웹서버도 워커나 스케줄러가 있는 무거운 노드를 피해서 흩어지도록 설정
+  affinity:
+    podAntiAffinity:
+      preferredDuringSchedulingIgnoredDuringExecution:
+        - weight: 100
+          podAffinityTerm:
+            labelSelector:
+              matchExpressions:
+                - key: component
+                  operator: In
+                  values: ["worker", "scheduler"]
+            topologyKey: kubernetes.io/hostname
 
 postgresql:
   enabled: true
