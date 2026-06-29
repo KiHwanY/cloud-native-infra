@@ -55,38 +55,13 @@ spec:
     "spark.ui.prometheus.enabled": "true"
     "spark.metrics.namespace": "streaming-job-test"
     "spark.sql.streaming.metricsEnabled": "true"
-    "spark.metrics.conf": "/etc/spark-metrics/metrics.properties"
   driver:
     cores: 1
     memory: "2g"
     memoryOverhead: "1g"
     serviceAccount: spark-sa
-    template:
-      spec:
-        volumes:
-          - name: spark-metrics-vol
-            configMap:
-              name: spark-metrics-config
-        containers:
-          - name: spark-kubernetes-driver
-            volumeMounts:
-              - name: spark-metrics-vol
-                mountPath: /etc/spark-metrics/metrics.properties
-                subPath: metrics.properties
   executor:
     cores: 1
     instances: 3
     memory: "2g"
     memoryOverhead: "2g"
-    template:
-      spec:
-        volumes:
-          - name: spark-metrics-vol
-            configMap:
-              name: spark-metrics-config
-        containers:
-          - name: spark-kubernetes-executor
-            volumeMounts:
-              - name: spark-metrics-vol
-                mountPath: /etc/spark-metrics/metrics.properties
-                subPath: metrics.properties
