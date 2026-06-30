@@ -18,6 +18,6 @@ spec:
       component: statsd
       release: airflow-helm
   endpoints:
-    - port: statsd-ingest   # 9102/TCP 포트 이름 — 다를 경우 수정
+    - port: statsd-scrape   # 9102/TCP — Prometheus metrics 포트 (statsd-ingest는 9125/UDP)
       interval: 15s
       path: /metrics
