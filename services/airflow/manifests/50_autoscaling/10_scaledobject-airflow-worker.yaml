@@ -1,0 +1,68 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: airflow-redis-secret
+  namespace: airflow
+type: Opaque
+stringData:
+  # airflow values.yaml redis.password 값과 동일
+  redis-password: "secure123!"
+---
+apiVersion: keda.sh/v1alpha1
+kind: TriggerAuthentication
+metadata:
+  name: airflow-redis-auth
+  namespace: airflow
+spec:
+  secretTargetRef:
+    - parameter: password
+      name: airflow-redis-secret
+      key: redis-password
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: airflow-worker-scaler
+  namespace: airflow
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: StatefulSet
+    name: airflow-helm-worker
+
+  minReplicaCount: 1    # 항상 최소 1개 유지
+  maxReplicaCount: 5    # aggregate_dataset_column max_active_runs=10 기준
+                        # Worker 1개당 태스크 2개 처리 → 5개면 동시 10개 커버
+  cooldownPeriod: 60
+
+  advanced:
+    restoreToOriginalReplicaCount: true
+    horizontalPodAutoscalerConfig:
+      behavior:
+        scaleUp:
+          stabilizationWindowSeconds: 30
+          policies:
+            - type: Pods
+              value: 2              # 큐 증가 시 2개씩 빠르게 확장
+              periodSeconds: 30
+        scaleDown:
+          # terminationGracePeriodSeconds: 600 (10분) 확인됨
+          # → Celery Worker가 현재 태스크 완료까지 최대 10분 소요
+          # → 축소 판단을 600초 이상 유지해야 실행 중 태스크 강제 종료 방지
+          stabilizationWindowSeconds: 600
+          policies:
+            - type: Pods
+              value: 1              # 1개씩 천천히 축소
+              periodSeconds: 120
+
+  triggers:
+    - type: redis
+      authenticationRef:
+        name: airflow-redis-auth
+      metadata:
+        # kubectl get svc -n airflow | grep redis → airflow-helm-redis 확인됨
+        address: airflow-helm-redis.airflow.svc.cluster.local:6379
+        listName: celery            # CeleryExecutor 기본 큐 이름
+        listLength: "2"             # Worker 1개당 처리할 태스크 수
+        databaseIndex: "0"
+        enableTLS: "false"
