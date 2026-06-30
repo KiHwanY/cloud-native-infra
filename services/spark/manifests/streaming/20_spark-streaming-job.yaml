@@ -88,5 +88,14 @@ spec:
   executor:
     cores: 1
     instances: 3
-    memory: "2g"
-    memoryOverhead: "2g"
+    memory: "1g"
+    memoryOverhead: "1g"
+    affinity:
+      podAntiAffinity:
+        # 익제큐터 3개가 절대 같은 노드에 뭉치지 않도록 강제 (1노드 1익제큐터)
+        requiredDuringSchedulingIgnoredDuringExecution:
+        - labelSelector:
+            matchLabels:
+              spark-role: executor
+              spark-app-selector: streaming-job-test
+          topologyKey: kubernetes.io/hostname
