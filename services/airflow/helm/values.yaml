@@ -152,3 +152,11 @@ scheduler:
     limits:
       cpu: "1"
       memory: "2Gi"
+
+statsd:
+  extraMappings:
+    - match: airflow.dag.*.*.queued_duration
+      name: "airflow_task_queued_duration"
+      labels:
+        dag_id: "$1"
+        task_id: "$2"
