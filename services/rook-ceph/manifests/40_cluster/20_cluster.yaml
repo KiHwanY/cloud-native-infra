@@ -29,7 +29,7 @@ spec:
   cephConfig:
     global:
       mon_max_pg_per_osd: "300"
-
+      osd_memory_target: "3221225472"  # 추가: 3GB로 내부 캐시 제한
   # The path on the host where configuration files will be persisted. Must be specified. If there are multiple clusters, the directory must be unique for each cluster.
   # Important: if you reinstall the cluster, make sure you delete this directory from each host or else the mons will fail to start on the new cluster.
   # In Minikube, the '/data' directory is configured to persist across reboots. Use "/data/rook" in Minikube environment.
@@ -249,6 +249,11 @@ spec:
   #   monitoring:
   #   crashcollector:
   resources:
+    osd:
+      requests:
+        memory: "3Gi"
+      limits:
+        memory: "3.5Gi"
   #The requests and limits set here, allow the mgr pod to use half of one CPU core and 1 gigabyte of memory
   #   mgr:
   #     limits:
