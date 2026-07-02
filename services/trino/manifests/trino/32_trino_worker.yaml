@@ -42,10 +42,10 @@ spec:
         resources:
           requests:
             cpu: "500m"          # ✅ 1로 낮춰라 (2 → 과함)
-            memory: "2Gi"
+            memory: "2.5Gi"
           limits:
             cpu: "1.5"
-            memory: "2.5Gi"
+            memory: "3Gi"
 
         volumeMounts:
           - name: config-vol
