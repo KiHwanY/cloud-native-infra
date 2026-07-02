@@ -26,7 +26,8 @@ config:
     auth_backends: "airflow.api.auth.backend.basic_auth,airflow.api.auth.backend.session"
 
 executor: "CeleryExecutor"
-# 1️⃣ Workers 분산 제어 (가장 무거우므로 강제 격리)
+
+# 1️⃣ Workers 분산 제어 및 리소스 제한
 workers:
   resources:
     requests:
@@ -35,7 +36,6 @@ workers:
     limits:
       cpu: "2"
       memory: "4Gi"
-  # 💡 추가: 워커들끼리 절대 한 노드에 뭉치지 않도록 차단
   affinity:
     podAntiAffinity:
       requiredDuringSchedulingIgnoredDuringExecution:
@@ -44,7 +44,7 @@ workers:
               component: worker
           topologyKey: kubernetes.io/hostname
 
-# 2️⃣ Scheduler 분산 제어
+# 2️⃣ Scheduler 분산 제어 및 리소스 제한
 scheduler:
   resources:
     requests:
@@ -53,7 +53,6 @@ scheduler:
     limits:
       cpu: "1"
       memory: "2Gi"
-  # 💡 추가: 스케줄러는 워커가 이미 선점한 노드를 가급적 피해서 안착하도록 유도
   affinity:
     podAntiAffinity:
       preferredDuringSchedulingIgnoredDuringExecution:
@@ -63,6 +62,7 @@ scheduler:
               matchLabels:
                 component: worker
             topologyKey: kubernetes.io/hostname
+
 # 3️⃣ Webserver 분산 제어
 webserver:
   defaultUser:
@@ -75,7 +75,6 @@ webserver:
       - name: airflow-ui
         port: 8080
         nodePort: 30120
-  # 💡 추가: 웹서버도 워커나 스케줄러가 있는 무거운 노드를 피해서 흩어지도록 설정
   affinity:
     podAntiAffinity:
       preferredDuringSchedulingIgnoredDuringExecution:
@@ -87,6 +86,16 @@ webserver:
                   operator: In
                   values: ["worker", "scheduler"]
             topologyKey: kubernetes.io/hostname
+
+# 🚨 4️⃣ Triggerer 메모리 폭주 방지 (핵심 추가)
+triggerer:
+  resources:
+    requests:
+      cpu: "200m"
+      memory: "256Mi"
+    limits:
+      cpu: "1"
+      memory: "1Gi"  # 2.7GB까지 못 먹도록 1GB로 하드 캡핑
 
 postgresql:
   enabled: true
@@ -131,27 +140,6 @@ createUserJob:
   useHelmHooks: false
   jobAnnotations:
     "argocd.argoproj.io/hook": Sync
-
-# --- Celery Worker 리소스 제한 설정 ---
-workers:
-  resources:
-    requests:
-      cpu: "500m"
-      memory: "2Gi"   # 최소 보장 자원 (장부정상화 및 타 노드 분산 유도)
-    limits:
-      cpu: "2"
-      memory: "4Gi"   # 임계치 폭주 차단 (노드 보호용 안전장치)
-
-# --- Scheduler 리소스 제한 설정 ---
-# 스케줄러도 현재 0(0%) 상태이므로, 워커보다 한 단계 낮게라도 장부를 잡아주는 것을 권장함
-scheduler:
-  resources:
-    requests:
-      cpu: "500m"
-      memory: "1Gi"
-    limits:
-      cpu: "1"
-      memory: "2Gi"
 
 statsd:
   extraMappings:
