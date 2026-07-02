@@ -14,19 +14,19 @@ spec:
         # GitLab CI deploy stage 에서 branch/tag/commit 정보로 치환됨
           env:
             - name: APP_VERSION
-              value: "eluna-dev-584d7bc3"
+              value: "eluna-dev-b109608b"
 
             - name: GIT_BRANCH
               value: "eluna-dev"
 
             - name: GIT_COMMIT
-              value: "584d7bc3"
+              value: "b109608b"
 
             - name: BUILD_TIME
-              value: "2026-07-02T08:00:51"
+              value: "2026-07-02T08:16:03"
 
             - name: RECENT_COMMITS_B64
-              value: "NTg0ZDdiY3xmaXggOiAxLiDsgqzsmqnsnpDqtIDrpqwgY3J5cHRvIOyVlO2YuO2ZlCDshKTsoJUg7LaU6rCAfENoYW58MjAyNi0wNy0wMjtlMTIwNWMyfE1lcmdlIGJyYW5jaCAnZWx1bmEtY2hhbi12MScgaW50byBlbHVuYS9kZXZ8Q2hhbnwyMDI2LTA3LTAyO2Q5NmZiOGF8cmVmYWN0b3IgOiAxLiDsgqzsmqnsnpAg6rSA66asIC0g7IKs7Jqp7J6QIOuTseuhnSDsi5wg7KCV6rec7ZmUIOuvuOyggeyaqSDrjbDsnbTthLAg7IiY7KCVIDIuIOy6kOyLnCDrj5nquLDtmZQg6rSA66asIC0g7Yq57KCVIOuNsOydtO2EsCDtlokg7IOB7IS4IOuqqOuLrCDstpTqsIAgMy4g7ZSE66Gc7KCd7Yq4IERCIOyKpO2CpOuniCBjbXJfYXV0aF9ycOuhnCDrs4Dqsr18Q2hhbnwyMDI2LTA3LTAyOzU5ZDdhMjJ8ZmVhdCA6IOqwkOyCrOuhnOq3uCwg7Iqk7LyA7KSE65+sLCDsupDsi5wg64+Z6riw7ZmUIOq0gOumrCDqsoDsg4kv7YOtIFVJIOqwnO2OuCDrsI8g6rCQ7IKs66Gc6re4IENTUyDrs7XqtawgMS4g7LqQ7IucIOuPmeq4sO2ZlCDqtIDrpqwg67CPIOyKpOy8gOykhOufrCDtjpjsnbTsp4Dsl5Ag7Lm07YWM6rOg66asIO2DrSBVSSjrj5nquLDtmZQg67KU7JyELCDsgqzsmqkg7Jes67aAKSDsoIHsmqksIOqygOyDiSDtlYTthLAg66CI7J207JWE7JuDIO2GteydvCAyLiDqsIEg7ZmU66m07J2YIERhdGFUYWJsZXMg67mIIOyDgeuLqCDtlokg7Jes67CxKC5kdC1sYXlvdXQtcm93OmZpcnN0LWNoaWxkKeydhCDsoJzqsbDtlZjsl6wg7Lus65+8IO2XpOuNlOqwgCDsg4Hri6jsnLzroZwg67CA7LCp65CY64+E66GdIO2VmOyXrCAxMOuyiOynuCDroZzsmrDqsIAg7J6Y66as7KeAIOyViuuPhOuhnSDsobDsoJUgMy4g7LqQ7IucIOuPmeq4sO2ZlCwg6rCQ7IKs66Gc6re4IOyhsO2ajCDsi5wg7KCE7LK0IOqygOyDiSDquLDriqXsnbQg7KCB7Jqp65CY64+E66GdIEpQQSBSZXBvc2l0b3J5IOuwjyBTZXJ2aWNlIOuhnOyngSDsl7Drj5l8Q2hhbnwyMDI2LTA3LTAyOzExNzE4MTd8Zml4OiDshJzruYTsiqQg7Iq57J24IOq0gOumrCwg7IKs7Jqp7J6QIOq0gOumrCBVSSDsiJjsoJV8WW9vSjl8MjAyNi0wNy0wMgo="
+              value: "YjEwOTYwOHxyZWZhY3RvciA6IDEuIOy6kOyLnOuPmeq4sO2ZlCDsg4HshLjsoJXrs7Qg66qo64usIDog7ZW064u5IOyEnOu5hOyKpC/thYzrhIztirggLCDsupDsi5wg7Jyg7ZiVIOq1rOu2hCDqs6Drj4TtmZR8Q2hhbnwyMDI2LTA3LTAyOzU4NGQ3YmN8Zml4IDogMS4g7IKs7Jqp7J6Q6rSA66asIGNyeXB0byDslZTtmLjtmZQg7ISk7KCVIOy2lOqwgHxDaGFufDIwMjYtMDctMDI7ZTEyMDVjMnxNZXJnZSBicmFuY2ggJ2VsdW5hLWNoYW4tdjEnIGludG8gZWx1bmEvZGV2fENoYW58MjAyNi0wNy0wMjtkOTZmYjhhfHJlZmFjdG9yIDogMS4g7IKs7Jqp7J6QIOq0gOumrCAtIOyCrOyaqeyekCDrk7HroZ0g7IucIOygleq3nO2ZlCDrr7jsoIHsmqkg642w7J207YSwIOyImOyglSAyLiDsupDsi5wg64+Z6riw7ZmUIOq0gOumrCAtIO2KueyglSDrjbDsnbTthLAg7ZaJIOyDgeyEuCDrqqjri6wg7LaU6rCAIDMuIO2UhOuhnOygne2KuCBEQiDsiqTtgqTrp4ggY21yX2F1dGhfcnDroZwg67OA6rK9fENoYW58MjAyNi0wNy0wMjs1OWQ3YTIyfGZlYXQgOiDqsJDsgqzroZzqt7gsIOyKpOy8gOykhOufrCwg7LqQ7IucIOuPmeq4sO2ZlCDqtIDrpqwg6rKA7IOJL+2DrSBVSSDqsJztjrgg67CPIOqwkOyCrOuhnOq3uCBDU1Mg67O16rWsIDEuIOy6kOyLnCDrj5nquLDtmZQg6rSA66asIOuwjyDsiqTsvIDspITrn6wg7Y6Y7J207KeA7JeQIOy5tO2FjOqzoOumrCDtg60gVUko64+Z6riw7ZmUIOuylOychCwg7IKs7JqpIOyXrOu2gCkg7KCB7JqpLCDqsoDsg4kg7ZWE7YSwIOugiOydtOyVhOybgyDthrXsnbwgMi4g6rCBIO2ZlOuptOydmCBEYXRhVGFibGVzIOu5iCDsg4Hri6gg7ZaJIOyXrOuwsSguZHQtbGF5b3V0LXJvdzpmaXJzdC1jaGlsZCnsnYQg7KCc6rGw7ZWY7JesIOy7rOufvCDtl6TrjZTqsIAg7IOB64uo7Jy866GcIOuwgOywqeuQmOuPhOuhnSDtlZjsl6wgMTDrsojsp7gg66Gc7Jqw6rCAIOyemOumrOyngCDslYrrj4TroZ0g7KGw7KCVIDMuIOy6kOyLnCDrj5nquLDtmZQsIOqwkOyCrOuhnOq3uCDsobDtmowg7IucIOyghOyytCDqsoDsg4kg6riw64ql7J20IOyggeyaqeuQmOuPhOuhnSBKUEEgUmVwb3NpdG9yeSDrsI8gU2VydmljZSDroZzsp4Eg7Jew64+ZfENoYW58MjAyNi0wNy0wMgo="
               
             # Spring Profile
             - name: SPRING_PROFILES_ACTIVE
