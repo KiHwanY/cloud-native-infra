@@ -60,6 +60,9 @@ backend:
 gateway:
   enabled: true
   replicas: 1
+  service:
+    type: NodePort
+    nodePort: 31080
   image:
     registry: harbor.local
     repository: library/monitoring/nginx
