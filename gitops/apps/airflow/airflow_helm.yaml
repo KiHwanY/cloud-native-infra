@@ -34,3 +34,9 @@ spec:
       name: airflow-helm-webserver-secret-key
       jsonPointers:
       - /data/webserver-secret-key
+      
+    - group: apps
+      kind: StatefulSet
+      name: airflow-helm-worker
+      jsonPointers:
+        - /spec/replicas
