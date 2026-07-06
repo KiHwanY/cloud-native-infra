@@ -14,19 +14,19 @@ spec:
         # GitLab CI deploy stage 에서 branch/tag/commit 정보로 치환됨
           env:
             - name: APP_VERSION
-              value: "eluna-dev-7d4cfb3a"
+              value: "eluna-dev-37c20426"
 
             - name: GIT_BRANCH
               value: "eluna-dev"
 
             - name: GIT_COMMIT
-              value: "7d4cfb3a"
+              value: "37c20426"
 
             - name: BUILD_TIME
-              value: "2026-07-06T00:15:19"
+              value: "2026-07-06T00:18:41"
 
             - name: RECENT_COMMITS_B64
-              value: "N2Q0Y2ZiM3xyZWZhY3RvciA6IDEuIGRlZmF1bHQuaHRtbCAtIOyelOyhtCBzYW1wbGUg7Z2U7KCBIOygnOqxsHxDaGFufDIwMjYtMDctMDY7NzdlNmU2OHxNZXJnZSBicmFuY2ggJ2VsdW5hLWNoYW4tdjEnIGludG8gZWx1bmEvZGV2fENoYW58MjAyNi0wNy0wNjs1YThkZmI5fGZlYXQgOiDrp4jsnbTtjpjsnbTsp4Ag7J247KadICDrsI8g7ZiE7ZmpIOywqO2KuCDstpTqsIAgMS4g7KCE7LK07KCB7J24IO2PsO2KuCBDU1Mg67CPIO2DrSB1aSDrs4Dqsr0gMi4g66eI7J207Y6Y7J207KeAIOyekeyXheydtOugpSwg7J247Kad7Zmc64+ZIOuTsSDssKjtirgg67CPIOydtOugpSDstpTqsIB8Q2hhbnwyMDI2LTA3LTA2O2JhYTg3ZTF8TWVyZ2UgYnJhbmNoICdtZXNoLTI2MDcwMicgaW50byBlbHVuYS9kZXZ8Qk9PSy05RUVRMEw0RVI3XHJva2t1fDIwMjYtMDctMDY7NzAzZDgwOXxGaXggbWVzaCBQUFQgcmVncmVzc2lvbiBpc3N1ZXN8Qk9PSy05RUVRMEw0RVI3XHJva2t1fDIwMjYtMDctMDMK"
+              value: "MzdjMjA0MnxNZXJnZSBicmFuY2ggJ21lc2gtbW9kdWxlJyBpbnRvIGVsdW5hL2RldnxCT09LLTlFRVEwTDRFUjdccm9ra3V8MjAyNi0wNy0wNjs0OTJkZmQzfEFQSSBDb25uZWN0aW9ucyDslYjsl7TrpqzripQg67KE6re47IiY7KCVfEJPT0stOUVFUTBMNEVSN1xyb2trdXwyMDI2LTA3LTA2OzdkNGNmYjN8cmVmYWN0b3IgOiAxLiBkZWZhdWx0Lmh0bWwgLSDsnpTsobQgc2FtcGxlIO2dlOyggSDsoJzqsbB8Q2hhbnwyMDI2LTA3LTA2Ozc3ZTZlNjh8TWVyZ2UgYnJhbmNoICdlbHVuYS1jaGFuLXYxJyBpbnRvIGVsdW5hL2RldnxDaGFufDIwMjYtMDctMDY7NWE4ZGZiOXxmZWF0IDog66eI7J207Y6Y7J207KeAIOyduOymnSAg67CPIO2YhO2ZqSDssKjtirgg7LaU6rCAIDEuIOyghOyytOyggeyduCDtj7DtirggQ1NTIOuwjyDtg60gdWkg67OA6rK9IDIuIOuniOydtO2OmOydtOyngCDsnpHsl4XsnbTroKUsIOyduOymne2ZnOuPmSDrk7Eg7LCo7Yq4IOuwjyDsnbTroKUg7LaU6rCAfENoYW58MjAyNi0wNy0wNgo="
               
             # Spring Profile
             - name: SPRING_PROFILES_ACTIVE
