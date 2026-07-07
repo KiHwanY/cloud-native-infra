@@ -22,3 +22,9 @@ memcached:
     registry: harbor.local
     repository: library/monitoring/memcached
     tag: 1.6.29-alpine
+
+serviceMonitor:
+  enabled: true
+  additionalLabels:
+    release: prometheus
+  

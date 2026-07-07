@@ -78,3 +78,13 @@ memcached:
     image:
       repository: harbor.local/library/monitoring/memcached-exporter
       tag: v0.14.4
+
+monitoring:
+  selfMonitoring:
+    enabled: false
+    grafanaAgent:
+      installOperator: false
+  serviceMonitor:
+    enabled: true
+    additionalLabels:
+      release: prometheus
