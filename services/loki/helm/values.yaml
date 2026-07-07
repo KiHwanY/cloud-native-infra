@@ -87,7 +87,7 @@ monitoring:
   serviceMonitor:
     enabled: true
     labels:
-      release: prometheus
+      release: prometheus-helm
 
 chunksCache:
   enabled: true
