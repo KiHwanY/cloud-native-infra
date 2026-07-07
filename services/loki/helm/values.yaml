@@ -86,7 +86,7 @@ monitoring:
       installOperator: false
   serviceMonitor:
     enabled: true
-    additionalLabels:
+    labels:
       release: prometheus
 
 chunksCache:
