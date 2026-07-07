@@ -10,7 +10,7 @@ spec:
     name: trino-worker
 
   minReplicas: 3
-  maxReplicas: 6
+  maxReplicas: 5
 
   metrics:
   - type: Resource

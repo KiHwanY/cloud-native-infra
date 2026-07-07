@@ -1,0 +1,99 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: airflow-redis-secret
+  namespace: airflow
+type: Opaque
+stringData:
+  redis-password: "secure123!"
+---
+apiVersion: keda.sh/v1alpha1
+kind: TriggerAuthentication
+metadata:
+  name: airflow-redis-auth
+  namespace: airflow
+spec:
+  secretTargetRef:
+    - parameter: password
+      name: airflow-redis-secret
+      key: redis-password
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: airflow-worker-scaler
+  namespace: airflow
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: StatefulSet
+    name: airflow-helm-worker
+
+  # ─────────────────────────────────────────────────────────
+  # 운영 규모 재산정 (실측값 기준)
+  #   worker_concurrency = 16 (실측 확인 완료)
+  #     kubectl exec -n airflow airflow-helm-worker-0 -c worker --
+  #       airflow config get-value celery worker_concurrency
+  #   목표 동시 처리량 300 task / 16 = 18.75 → 19개 Worker 필요
+  # ─────────────────────────────────────────────────────────
+  minReplicaCount: 2                # 기본 가용성 확보 (단일 장애점 방지)
+  maxReplicaCount: 19                # worker_concurrency=16 기준 실측 재계산
+  cooldownPeriod: 60
+
+  advanced:
+    restoreToOriginalReplicaCount: false   # 운영에서는 원래 값(1)로 강제 복귀 X, HPA 자율 판단
+    horizontalPodAutoscalerConfig:
+      behavior:
+        scaleUp:
+          stabilizationWindowSeconds: 15   # 폭주 대응 위해 더 빠르게 반응
+          policies:
+            - type: Pods
+              value: 4                     # 한 번에 4개씩 빠르게 확장
+              periodSeconds: 30
+            - type: Percent
+              value: 100                   # 또는 현재 replica의 100%까지 (둘 중 큰 값 적용)
+              periodSeconds: 30
+          selectPolicy: Max
+        scaleDown:
+          # terminationGracePeriodSeconds: 600(10분) 반영
+          stabilizationWindowSeconds: 600
+          policies:
+            - type: Pods
+              value: 2
+              periodSeconds: 120
+
+  triggers:
+    # ─────────────────────────────────────────────────────
+    # Trigger 1: Redis Celery 큐 길이 — 즉각적인 폭주 감지
+    # ─────────────────────────────────────────────────────
+    - type: redis
+      authenticationRef:
+        name: airflow-redis-auth
+      metadata:
+        address: airflow-helm-redis.airflow.svc.cluster.local:6379
+        listName: celery
+        listLength: "16"            # worker_concurrency(16)와 동일하게 맞춤 (실측값)
+        databaseIndex: "0"
+        enableTLS: "false"
+
+    # ─────────────────────────────────────────────────────
+    # Trigger 2: Prometheus 큐 대기시간 — 후행 추세 감지
+    # 순간적으로 큐가 비어도 누적 지연이 길었다면 스케일 유지
+    #
+    # statsd extraMappings 적용 완료 (values.yaml statsd.extraMappings)
+    # → airflow_task_queued_duration{dag_id, task_id} 로 메트릭 통일됨
+    #
+    # ⚠️ task_id 매칭은 정규식(=~)으로 패턴 매칭 — 하드코딩 아님
+    # → 운영 규칙: Spark 잡을 제출하는 모든 태스크는 "submit_spark_*"로 명명
+    # → 신규 DAG가 이 규칙을 따르면 자동으로 쿼리에 포함됨
+    # → 규칙을 안 따르는 태스크가 추가되면 여전히 수동 점검 필요 (완전 자동화 아님)
+    # ─────────────────────────────────────────────────────
+    - type: prometheus
+      metadata:
+        serverAddress: http://prometheus-helm-kube-prome-prometheus.monitoring:80
+        query: |
+          sum(rate(airflow_task_queued_duration_sum{task_id=~"submit_spark.*"}[5m]))
+          /
+          sum(rate(airflow_task_queued_duration_count{task_id=~"submit_spark.*"}[5m]))
+        threshold: "3"               # 평균 큐 대기시간 3초 이상이면 스케일업 신호
+        activationThreshold: "1"     # 1초 이상부터 트리거 활성화 고려

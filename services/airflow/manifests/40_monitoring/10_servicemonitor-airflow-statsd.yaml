@@ -1,0 +1,23 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: airflow-statsd
+  namespace: monitoring
+  labels:
+    # kubectl get prometheus -n monitoring -o yaml | grep -A5 serviceMonitorSelector
+    # → matchLabels.release: prometheus-helm 확인됨
+    release: prometheus-helm
+spec:
+  namespaceSelector:
+    matchNames:
+      - airflow
+  selector:
+    matchLabels:
+      # kubectl get svc airflow-helm-statsd -n airflow -o yaml 로 확인 필요
+      # airflow Helm chart 기본값 기준 작성 — 다를 경우 아래 레이블 수정
+      component: statsd
+      release: airflow-helm
+  endpoints:
+    - port: statsd-scrape   # 9102/TCP — Prometheus metrics 포트 (statsd-ingest는 9125/UDP)
+      interval: 15s
+      path: /metrics

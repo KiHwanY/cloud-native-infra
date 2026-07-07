@@ -69,7 +69,7 @@ gateway:
     tag: alpine
 
 memcached:
-  enabled: true
+  enabled: true  
   image:
     repository: harbor.local/library/monitoring/memcached
     tag: 1.6.29-alpine
@@ -88,3 +88,15 @@ monitoring:
     enabled: true
     additionalLabels:
       release: prometheus
+
+chunksCache:
+  enabled: true
+  allocatedMemory: 2048
+  memcached:
+    enabled: true
+
+resultsCache:
+  enabled: true
+  allocatedMemory: 512
+  memcached:
+    enabled: true

@@ -15,3 +15,7 @@ spec:
       port: 4040
       targetPort: 4040
       nodePort: 30111
+    - name: jmx-metrics
+      port: 9404
+      targetPort: 9404
+      nodePort: 30114

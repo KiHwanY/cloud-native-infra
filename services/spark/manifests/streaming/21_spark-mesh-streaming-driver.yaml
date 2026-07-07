@@ -11,7 +11,11 @@ spec:
   image: "harbor.local/library/spark-streaming-custom:3.5.1-v7"
   mainApplicationFile: "local:///opt/scripts/mesh_consumer.py"
   restartPolicy:
-    type: Never
+    type: OnFailure
+    onFailureRetries: 3
+    onFailureRetryInterval: 10
+    onSubmissionFailureRetries: 3
+    onSubmissionFailureRetryInterval: 20
   timeToLiveSeconds: 600
   sparkConf:
     "spark.pyspark.python": "/usr/bin/python3"
@@ -43,7 +47,7 @@ spec:
     "spark.kubernetes.driver.volumes.persistentVolumeClaim.python-script-vol.mount.path": "/opt/scripts"
     "spark.kubernetes.executor.volumes.persistentVolumeClaim.python-script-vol.options.claimName": "spark-data-pvc"
     "spark.kubernetes.executor.volumes.persistentVolumeClaim.python-script-vol.mount.path": "/opt/scripts"
-    # --- S3 자격증명 (Infisical -> spark-s3-secret) ---
+    # --- S3 자격증명 ---
     "spark.kubernetes.driver.secretKeyRef.AWS_ACCESS_KEY_ID": "spark-s3-secret:S3_ACCESS_KEY"
     "spark.kubernetes.driver.secretKeyRef.AWS_SECRET_ACCESS_KEY": "spark-s3-secret:S3_SECRET_KEY"
     "spark.kubernetes.executor.secretKeyRef.AWS_ACCESS_KEY_ID": "spark-s3-secret:S3_ACCESS_KEY"
@@ -52,10 +56,8 @@ spec:
     "spark.ui.prometheus.enabled": "true"
     "spark.metrics.namespace": "mesh-streaming-driver"
     "spark.sql.streaming.metricsEnabled": "true"
-    "spark.metrics.conf.*.sink.prometheusServlet.class": "org.apache.spark.metrics.sink.PrometheusServlet"
-    "spark.metrics.conf.*.sink.prometheusServlet.path": "/metrics/prometheus"
-    "spark.metrics.conf.driver.sink.prometheusServlet.class": "org.apache.spark.metrics.sink.PrometheusServlet"
-    "spark.metrics.conf.driver.sink.prometheusServlet.path": "/metrics/prometheus"
+    # --- JMX 설정 ---
+    "spark.driver.extraJavaOptions": "-Dcom.sun.management.jmxremote -Dcom.sun.management.jmxremote.port=9999 -Dcom.sun.management.jmxremote.authenticate=false -Dcom.sun.management.jmxremote.ssl=false -Dcom.sun.management.jmxremote.local.only=false"
   driver:
     cores: 1
     memory: "2g"
@@ -66,6 +68,29 @@ spec:
       value: "/usr/bin/python3"
     - name: PYSPARK_DRIVER_PYTHON
       value: "/usr/bin/python3"
+    template:
+      spec:
+        volumes:
+          - name: jmx-config-vol
+            configMap:
+              name: spark-jmx-config
+        containers:
+          - name: spark-kubernetes-driver
+            env:
+              - name: SPARK_DRIVER_EXTRA_JAVA_OPTIONS
+                value: ""
+          - name: jmx-exporter
+            image: harbor.local/library/jmx-exporter:1.0.1
+            args:
+              - "9404"
+              - "/etc/jmx/config.yaml"
+            ports:
+              - containerPort: 9404
+                name: jmx-metrics
+            volumeMounts:
+              - name: jmx-config-vol
+                mountPath: /etc/jmx/config.yaml
+                subPath: config.yaml
   executor:
     cores: 1
     instances: 3

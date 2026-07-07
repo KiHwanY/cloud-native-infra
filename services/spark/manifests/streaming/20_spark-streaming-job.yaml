@@ -4,15 +4,19 @@ metadata:
   name: streaming-job-test
   namespace: spark
 spec:
-  suspend: false # 애플리케이션 상태와 설정은 다 유지하되, 리소스(파드)만 잠시 전부 회수처리 , 사용 시 false 처리 해야함
+  suspend: false
   type: Python
   sparkVersion: "3.5.1"
   pythonVersion: "3"
   mode: cluster
-  image: "harbor.local/library/spark-streaming-custom:3.5.1-v5"
+  image: "harbor.local/library/spark-streaming-custom:3.5.1-v7"
   mainApplicationFile: "local:///opt/scripts/syslog_consumer.py"
   restartPolicy:
-    type: Never
+    type: OnFailure
+    onFailureRetries: 3
+    onFailureRetryInterval: 10
+    onSubmissionFailureRetries: 3
+    onSubmissionFailureRetryInterval: 20
   timeToLiveSeconds: 600
   sparkConf:
     # --- Delta Lake 설정 ---
@@ -42,7 +46,7 @@ spec:
     "spark.kubernetes.driver.volumes.persistentVolumeClaim.python-script-vol.mount.path": "/opt/scripts"
     "spark.kubernetes.executor.volumes.persistentVolumeClaim.python-script-vol.options.claimName": "spark-data-pvc"
     "spark.kubernetes.executor.volumes.persistentVolumeClaim.python-script-vol.mount.path": "/opt/scripts"
-    # --- S3 자격증명 (Infisical -> spark-s3-secret) ---
+    # --- S3 자격증명 ---
     "spark.kubernetes.driver.secretKeyRef.AWS_ACCESS_KEY_ID": "spark-s3-secret:S3_ACCESS_KEY"
     "spark.kubernetes.driver.secretKeyRef.AWS_SECRET_ACCESS_KEY": "spark-s3-secret:S3_SECRET_KEY"
     "spark.kubernetes.executor.secretKeyRef.AWS_ACCESS_KEY_ID": "spark-s3-secret:S3_ACCESS_KEY"
@@ -51,17 +55,47 @@ spec:
     "spark.ui.prometheus.enabled": "true"
     "spark.metrics.namespace": "streaming-job-test"
     "spark.sql.streaming.metricsEnabled": "true"
-    "spark.metrics.conf.*.sink.prometheusServlet.class": "org.apache.spark.metrics.sink.PrometheusServlet"
-    "spark.metrics.conf.*.sink.prometheusServlet.path": "/metrics/prometheus"
-    "spark.metrics.conf.driver.sink.prometheusServlet.class": "org.apache.spark.metrics.sink.PrometheusServlet"
-    "spark.metrics.conf.driver.sink.prometheusServlet.path": "/metrics/prometheus"
+    # --- JMX 설정 ---
+    "spark.driver.extraJavaOptions": "-Dcom.sun.management.jmxremote -Dcom.sun.management.jmxremote.port=9999 -Dcom.sun.management.jmxremote.authenticate=false -Dcom.sun.management.jmxremote.ssl=false -Dcom.sun.management.jmxremote.local.only=false"
   driver:
     cores: 1
     memory: "2g"
     memoryOverhead: "1g"
     serviceAccount: spark-sa
+    template:
+      spec:
+        volumes:
+          - name: jmx-config-vol
+            configMap:
+              name: spark-jmx-config
+        containers:
+          - name: spark-kubernetes-driver
+            env:
+              - name: SPARK_DRIVER_EXTRA_JAVA_OPTIONS
+                value: ""
+          - name: jmx-exporter
+            image: harbor.local/library/jmx-exporter:1.0.1
+            args:
+              - "9404"
+              - "/etc/jmx/config.yaml"
+            ports:
+              - containerPort: 9404
+                name: jmx-metrics
+            volumeMounts:
+              - name: jmx-config-vol
+                mountPath: /etc/jmx/config.yaml
+                subPath: config.yaml
   executor:
     cores: 1
     instances: 3
-    memory: "2g"
-    memoryOverhead: "2g"
+    memory: "1g"
+    memoryOverhead: "1g"
+    affinity:
+      podAntiAffinity:
+        # 익제큐터 3개가 절대 같은 노드에 뭉치지 않도록 강제 (1노드 1익제큐터)
+        requiredDuringSchedulingIgnoredDuringExecution:
+        - labelSelector:
+            matchLabels:
+              spark-role: executor
+              spark-app-selector: streaming-job-test
+          topologyKey: kubernetes.io/hostname

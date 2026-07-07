@@ -27,6 +27,43 @@ config:
 
 executor: "CeleryExecutor"
 
+# 1️⃣ Workers 분산 제어 및 리소스 제한
+workers:
+  resources:
+    requests:
+      cpu: "500m"
+      memory: "2Gi"
+    limits:
+      cpu: "2"
+      memory: "4Gi"
+  affinity:
+    podAntiAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        - labelSelector:
+            matchLabels:
+              component: worker
+          topologyKey: kubernetes.io/hostname
+
+# 2️⃣ Scheduler 분산 제어 및 리소스 제한
+scheduler:
+  resources:
+    requests:
+      cpu: "500m"
+      memory: "1Gi"
+    limits:
+      cpu: "1"
+      memory: "2Gi"
+  affinity:
+    podAntiAffinity:
+      preferredDuringSchedulingIgnoredDuringExecution:
+        - weight: 100
+          podAffinityTerm:
+            labelSelector:
+              matchLabels:
+                component: worker
+            topologyKey: kubernetes.io/hostname
+
+# 3️⃣ Webserver 분산 제어
 webserver:
   defaultUser:
     username: admin
@@ -38,6 +75,27 @@ webserver:
       - name: airflow-ui
         port: 8080
         nodePort: 30120
+  affinity:
+    podAntiAffinity:
+      preferredDuringSchedulingIgnoredDuringExecution:
+        - weight: 100
+          podAffinityTerm:
+            labelSelector:
+              matchExpressions:
+                - key: component
+                  operator: In
+                  values: ["worker", "scheduler"]
+            topologyKey: kubernetes.io/hostname
+
+# 🚨 4️⃣ Triggerer 메모리 폭주 방지 (핵심 추가)
+triggerer:
+  resources:
+    requests:
+      cpu: "200m"
+      memory: "256Mi"
+    limits:
+      cpu: "1"
+      memory: "1Gi"  # 2.7GB까지 못 먹도록 1GB로 하드 캡핑
 
 postgresql:
   enabled: true
@@ -83,23 +141,10 @@ createUserJob:
   jobAnnotations:
     "argocd.argoproj.io/hook": Sync
 
-# --- Celery Worker 리소스 제한 설정 ---
-workers:
-  resources:
-    requests:
-      cpu: "500m"
-      memory: "2Gi"   # 최소 보장 자원 (장부정상화 및 타 노드 분산 유도)
-    limits:
-      cpu: "2"
-      memory: "4Gi"   # 임계치 폭주 차단 (노드 보호용 안전장치)
-
-# --- Scheduler 리소스 제한 설정 ---
-# 스케줄러도 현재 0(0%) 상태이므로, 워커보다 한 단계 낮게라도 장부를 잡아주는 것을 권장함
-scheduler:
-  resources:
-    requests:
-      cpu: "500m"
-      memory: "1Gi"
-    limits:
-      cpu: "1"
-      memory: "2Gi"
+statsd:
+  extraMappings:
+    - match: airflow.dag.*.*.queued_duration
+      name: "airflow_task_queued_duration"
+      labels:
+        dag_id: "$1"
+        task_id: "$2"
