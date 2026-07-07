@@ -17,3 +17,8 @@ spec:
       port: 4318
       targetPort: 4318
       nodePort: 31418
+    - name: http-metrics
+      port: 12345
+      targetPort: 12345
+      nodePort: 31123
+
