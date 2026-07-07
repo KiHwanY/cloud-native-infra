@@ -26,5 +26,5 @@ memcached:
 serviceMonitor:
   enabled: true
   additionalLabels:
-    release: prometheus
+    release: prometheus-helm
   
