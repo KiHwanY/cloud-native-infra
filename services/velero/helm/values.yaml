@@ -51,6 +51,9 @@ configuration:
   # CSI 스냅샷 활성화 (v1.15부터 내장)
   features: EnableCSI
 
+# node-agent 배포 활성화 (data movement에 필수)
+deployNodeAgent: true
+
 # node-agent: PV 백업 시 파일시스템 레벨 백업 담당 (kopia 방식)
 nodeAgent:
   podVolumePath: /var/lib/kubelet/pods
@@ -95,15 +98,17 @@ metrics:
     additionalLabels:
       release: prometheus
 
-# 백업 스케줄 (매일 새벽 2시, 30일 보관)
+# 백업 스케줄 (매일 새벽 2시, 7일 보관 + 스냅샷 데이터 S3 이동)
 schedules:
   daily-backup:
     disabled: false
     schedule: "0 2 * * *"
     useOwnerReferencesInBackup: false
     template:
-      ttl: 720h
+      ttl: 168h
       storageLocation: default
+      snapshotVolumes: true
+      snapshotMoveData: true
       includedNamespaces:
         - kafka
         - airflow
@@ -116,7 +121,6 @@ schedules:
         - kube-flannel
         - velero
         - spark
-      snapshotVolumes: true
       volumeSnapshotLocations:
         - default
 
