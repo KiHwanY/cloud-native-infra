@@ -1,3 +1,14 @@
+# =============================================================
+# Kafka Topics - 전체 완성본
+# Cluster: kafka-cluster-a (KRaft, 브로커 4대: pool-a-0/1, pool-b-2/3)
+#
+# [기존] syslog-topic, traffic-topic           → 변경 없음
+# [신규] weather-bronze / silver / gold         → 메달리온 3티어
+#        · replicas 3 + min.insync.replicas 2 (브로커 1대 장애까지 정상 쓰기)
+#        · retention 통일: 14일 / 2GB
+#        · 데이터: 지상관측 로그(줄당 ~150B), 3분 폴링 → 하루 약 1~2MB
+# =============================================================
+
 # 1. syslog 토픽
 apiVersion: kafka.strimzi.io/v1beta2
 kind: KafkaTopic
@@ -14,9 +25,7 @@ spec:
     retention.bytes: 16106127360
     segment.ms: 3600000
     max.message.bytes: 104857600
-
 ---
-
 # 2. 트래픽 로그 토픽
 apiVersion: kafka.strimzi.io/v1beta2
 kind: KafkaTopic
@@ -33,3 +42,57 @@ spec:
     retention.bytes: 16106127360
     segment.ms: 3600000
     max.message.bytes: 104857600
+---
+# 3. 브론즈: 원본 관측 로그를 그대로 수집 (raw)
+apiVersion: kafka.strimzi.io/v1beta2
+kind: KafkaTopic
+metadata:
+  name: weather-bronze
+  namespace: kafka
+  labels:
+    strimzi.io/cluster: kafka-cluster-a
+spec:
+  partitions: 3
+  replicas: 3
+  config:
+    retention.ms: 1209600000       # 14일
+    retention.bytes: 2147483648    # 2GB/파티션 (안전장치)
+    segment.ms: 3600000            # 1시간마다 세그먼트 롤링
+    min.insync.replicas: 2         # replicas 3과 짝: 1대 장애까지 안전
+    max.message.bytes: 1048576     # 1MB (줄/스냅샷/파일 단위 모두 수용)
+---
+# 4. 실버: 정제·검증(Valid)을 거친 관측 데이터
+apiVersion: kafka.strimzi.io/v1beta2
+kind: KafkaTopic
+metadata:
+  name: weather-silver
+  namespace: kafka
+  labels:
+    strimzi.io/cluster: kafka-cluster-a
+spec:
+  partitions: 3
+  replicas: 3
+  config:
+    retention.ms: 1209600000       # 14일
+    retention.bytes: 2147483648    # 2GB/파티션
+    segment.ms: 3600000
+    min.insync.replicas: 2
+    max.message.bytes: 1048576
+---
+# 5. 골드: 최종 산출물(비즈니스 값 병합 완료)
+apiVersion: kafka.strimzi.io/v1beta2
+kind: KafkaTopic
+metadata:
+  name: weather-gold
+  namespace: kafka
+  labels:
+    strimzi.io/cluster: kafka-cluster-a
+spec:
+  partitions: 3
+  replicas: 3
+  config:
+    retention.ms: 1209600000       # 14일
+    retention.bytes: 2147483648    # 2GB/파티션
+    segment.ms: 3600000
+    min.insync.replicas: 2
+    max.message.bytes: 1048576
