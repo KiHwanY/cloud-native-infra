@@ -6,7 +6,7 @@ resources:
 images:
   # 아래 주소 명세가 키메라 CI 스크립트 실행 시 kustomize edit set image의 기준선이 됩니다.
   - name: harbor.local/apps/chimera
-    newTag: mesh-dev-init-latest
+    newTag: mesh-dev-7adb3576
 patches:
   - path: ingress-patch.yaml
   - path: env-patch.yaml
