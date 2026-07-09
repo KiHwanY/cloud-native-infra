@@ -11,7 +11,7 @@ spec:
     path: services/webapps/chimera/overlays/mesh-dev # Mesh 전용 Kustomize 경로 타깃팅
   destination:
     server: https://kubernetes.default.svc
-    namespace: webapps-dev        # 동일 네임스페이스 혹은 필요시 webapps-mesh-dev 등으로 분리 가능
+    namespace: webapps-mesh-dev       # 동일 네임스페이스 혹은 필요시 webapps-mesh-dev 등으로 분리 가능
   syncPolicy:
     automated:
       prune: true
