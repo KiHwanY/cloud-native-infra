@@ -1,0 +1,12 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: webapps-dev # 기존 네임스페이스 환경(webapps-dev) 유지 공유
+resources:
+  - ../../base
+images:
+  # 아래 주소 명세가 키메라 CI 스크립트 실행 시 kustomize edit set image의 기준선이 됩니다.
+  - name: harbor.local/apps/chimera
+    newTag: mesh-dev-init-latest
+patches:
+  - path: ingress-patch.yaml
+  - path: env-patch.yaml

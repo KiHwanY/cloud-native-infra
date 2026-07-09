@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: webapps-chimera-mesh-dev          # ArgoCD 대시보드에 표시될 앱 이름 분리
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: http://192.168.2.8:37000/eluna/data-platform.git
+    targetRevision: main
+    path: services/webapps/chimera/overlays/mesh-dev # Mesh 전용 Kustomize 경로 타깃팅
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: webapps-dev        # 동일 네임스페이스 혹은 필요시 webapps-mesh-dev 등으로 분리 가능
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

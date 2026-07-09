@@ -1,0 +1,16 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: chimera
+spec:
+  rules:
+    - host: mesh.dev.192.168.2.240.sslip.io
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: chimera
+                port:
+                  number: 80
