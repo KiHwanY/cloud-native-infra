@@ -95,18 +95,11 @@ spec:
     instances: 3
     memory: "1g"
     memoryOverhead: "384m"
-
-    template:
-    spec:
-      affinity:
-        podAntiAffinity:
-          preferredDuringSchedulingIgnoredDuringExecution:
-          - weight: 100
-            podAffinityTerm:
-              topologyKey: kubernetes.io/hostname
-              labelSelector:
-                matchExpressions:
-                - key: spark-role
-                  operator: In
-                  values:
-                  - executor
+    affinity:
+      podAntiAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+        - labelSelector:
+            matchLabels:
+              spark-role: executor
+              spark-app-name: streaming-job-test
+          topologyKey: kubernetes.io/hostname
