@@ -20,6 +20,8 @@ spec:
   sparkConf:    
     "spark.pyspark.python": "/usr/bin/python3"
     "spark.pyspark.driver.python": "/usr/bin/python3"
+    # cpu request 설정
+    "spark.kubernetes.executor.request.cores": "500m"
     # --- node selector 설정 ---
     "spark.kubernetes.executor.node.selector.role": "ceph"
     # --- Delta Lake 설정 ---

@@ -19,6 +19,8 @@ spec:
     onSubmissionFailureRetryInterval: 20
   timeToLiveSeconds: 600
   sparkConf:
+    # cpu request 설정
+    "spark.kubernetes.executor.request.cores": "500m"
     # --- node selector 설정 ---
     "spark.kubernetes.executor.node.selector.role": "ceph"
     # --- Delta Lake 설정 ---
