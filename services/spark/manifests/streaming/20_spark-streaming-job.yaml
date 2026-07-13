@@ -60,7 +60,7 @@ spec:
     "spark.metrics.namespace": "streaming-job-test"
     "spark.sql.streaming.metricsEnabled": "true"
     # --- JMX 설정 ---
-    "spark.driver.extraJavaOptions": "-Dcom.sun.management.jmxremote -Dcom.sun.management.jmxremote.port=9999 -Dcom.sun.management.jmxremote.authenticate=false -Dcom.sun.management.jmxremote.ssl=false -Dcom.sun.management.jmxremote.local.only=false"
+    "spark.driver.extraJavaOptions": "-Dcom.sun.management.jmxremote -Dcom.sun.management.jmxremote.port=9999 -Dcom.sun.management.jmxremote.rmi.port=9999 -Dcom.sun.management.jmxremote.authenticate=false -Dcom.sun.management.jmxremote.ssl=false -Dcom.sun.management.jmxremote.local.only=false -Djava.rmi.server.hostname=127.0.0.1 -Djava.net.preferIPv4Stack=true"
   driver:
     cores: 1
     memory: "2g"
@@ -76,7 +76,6 @@ spec:
           - name: spark-kubernetes-driver
             env:
               - name: SPARK_DRIVER_EXTRA_JAVA_OPTIONS
-                value: ""
           - name: jmx-exporter
             image: harbor.local/library/jmx-exporter:1.0.1
             args:
