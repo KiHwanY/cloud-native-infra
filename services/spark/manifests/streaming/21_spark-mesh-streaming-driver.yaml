@@ -117,15 +117,6 @@ spec:
                   operator: In
                   values:
                   - ceph
-
-        topologySpreadConstraints:
-        - maxSkew: 1
-          topologyKey: kubernetes.io/hostname
-          whenUnsatisfiable: ScheduleAnyway
-          labelSelector:
-            matchLabels:
-              spark-role: executor
-              sparkoperator.k8s.io/app-name: mesh-streaming-driver
     env:
     - name: PYSPARK_PYTHON
       value: "/usr/bin/python3"
