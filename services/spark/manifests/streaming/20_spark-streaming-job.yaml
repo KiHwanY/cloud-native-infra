@@ -19,6 +19,8 @@ spec:
     onSubmissionFailureRetryInterval: 20
   timeToLiveSeconds: 600
   sparkConf:
+    # --- node selector 설정 ---
+    "spark.kubernetes.executor.node.selector.role": "ceph"
     # --- Delta Lake 설정 ---
     "spark.sql.extensions": "io.delta.sql.DeltaSparkSessionExtension"
     "spark.sql.catalog.spark_catalog": "org.apache.spark.sql.delta.catalog.DeltaCatalog"

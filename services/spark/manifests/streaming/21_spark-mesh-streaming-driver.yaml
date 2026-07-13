@@ -17,9 +17,11 @@ spec:
     onSubmissionFailureRetries: 3
     onSubmissionFailureRetryInterval: 20
   timeToLiveSeconds: 600
-  sparkConf:
+  sparkConf:    
     "spark.pyspark.python": "/usr/bin/python3"
     "spark.pyspark.driver.python": "/usr/bin/python3"
+    # --- node selector 설정 ---
+    "spark.kubernetes.executor.node.selector.role": "ceph"
     # --- Delta Lake 설정 ---
     "spark.sql.extensions": "io.delta.sql.DeltaSparkSessionExtension"
     "spark.sql.catalog.spark_catalog": "org.apache.spark.sql.delta.catalog.DeltaCatalog"
