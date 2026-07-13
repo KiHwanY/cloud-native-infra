@@ -64,15 +64,6 @@ spec:
     serviceAccount: spark-sa
     template:
       spec:
-        affinity:
-          nodeAffinity:
-            requiredDuringSchedulingIgnoredDuringExecution:
-              nodeSelectorTerms:
-              - matchExpressions:
-                - key: role
-                  operator: In
-                  values:
-                  - ceph
         volumes:
           - name: jmx-config-vol
             configMap:
@@ -100,16 +91,3 @@ spec:
     instances: 3
     memory: "1g"
     memoryOverhead: "384m"
-
-    template:
-      spec:
-
-        affinity:
-          nodeAffinity:
-            requiredDuringSchedulingIgnoredDuringExecution:
-              nodeSelectorTerms:
-              - matchExpressions:
-                - key: role
-                  operator: In
-                  values:
-                  - ceph
