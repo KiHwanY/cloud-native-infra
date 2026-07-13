@@ -100,6 +100,17 @@ spec:
     instances: 3
     memory: "1500m"
     memoryOverhead: "512m"
+    
+
+    affinity:
+      podAntiAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+        - labelSelector:
+            matchLabels:
+              spark-role: executor
+              spark-app-name: eluna-mesh-kafka-consumer
+          topologyKey: kubernetes.io/hostname
+
     env:
     - name: PYSPARK_PYTHON
       value: "/usr/bin/python3"
