@@ -113,12 +113,3 @@ spec:
                   operator: In
                   values:
                   - ceph
-
-        topologySpreadConstraints:
-        - maxSkew: 1
-          topologyKey: kubernetes.io/hostname
-          whenUnsatisfiable: ScheduleAnyway
-          labelSelector:
-            matchLabels:
-              spark-role: executor
-              sparkoperator.k8s.io/app-name: streaming-job-test
