@@ -70,6 +70,15 @@ spec:
       value: "/usr/bin/python3"
     template:
       spec:
+        affinity:
+          nodeAffinity:
+            requiredDuringSchedulingIgnoredDuringExecution:
+              nodeSelectorTerms:
+              - matchExpressions:
+                - key: role
+                  operator: In
+                  values:
+                  - ceph
         volumes:
           - name: jmx-config-vol
             configMap:
@@ -94,8 +103,29 @@ spec:
   executor:
     cores: 1
     instances: 3
-    memory: "2g"
-    memoryOverhead: "2g"
+    memory: "1500m"
+    memoryOverhead: "512m"
+    template:
+      spec:
+
+        affinity:
+          nodeAffinity:
+            requiredDuringSchedulingIgnoredDuringExecution:
+              nodeSelectorTerms:
+              - matchExpressions:
+                - key: role
+                  operator: In
+                  values:
+                  - ceph
+
+        topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              spark-role: executor
+              sparkoperator.k8s.io/app-name: mesh-streaming-driver
     env:
     - name: PYSPARK_PYTHON
       value: "/usr/bin/python3"

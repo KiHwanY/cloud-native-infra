@@ -64,6 +64,15 @@ spec:
     serviceAccount: spark-sa
     template:
       spec:
+        affinity:
+          nodeAffinity:
+            requiredDuringSchedulingIgnoredDuringExecution:
+              nodeSelectorTerms:
+              - matchExpressions:
+                - key: role
+                  operator: In
+                  values:
+                  - ceph
         volumes:
           - name: jmx-config-vol
             configMap:
@@ -85,17 +94,31 @@ spec:
               - name: jmx-config-vol
                 mountPath: /etc/jmx/config.yaml
                 subPath: config.yaml
+
   executor:
     cores: 1
     instances: 3
     memory: "1g"
-    memoryOverhead: "1g"
-    affinity:
-      podAntiAffinity:
-        # 익제큐터 3개가 절대 같은 노드에 뭉치지 않도록 강제 (1노드 1익제큐터)
-        requiredDuringSchedulingIgnoredDuringExecution:
-        - labelSelector:
+    memoryOverhead: "384m"
+
+    template:
+      spec:
+
+        affinity:
+          nodeAffinity:
+            requiredDuringSchedulingIgnoredDuringExecution:
+              nodeSelectorTerms:
+              - matchExpressions:
+                - key: role
+                  operator: In
+                  values:
+                  - ceph
+
+        topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
             matchLabels:
               spark-role: executor
-              spark-app-selector: streaming-job-test
-          topologyKey: kubernetes.io/hostname
+              sparkoperator.k8s.io/app-name: streaming-job-test
