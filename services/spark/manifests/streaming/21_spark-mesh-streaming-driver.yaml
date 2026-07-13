@@ -103,3 +103,18 @@ spec:
     env:
     - name: PYSPARK_PYTHON
       value: "/usr/bin/python3"
+
+    template:
+      spec:
+        affinity:
+          podAntiAffinity:
+            preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                topologyKey: kubernetes.io/hostname
+                labelSelector:
+                  matchExpressions:
+                  - key: spark-role
+                    operator: In
+                    values:
+                    - executor
