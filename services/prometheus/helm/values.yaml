@@ -20,6 +20,15 @@ prometheus:
     nodePort: 31010
   prometheusSpec:
     retention: 7d
+    affinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+          - matchExpressions:
+            - key: monitoring-role
+              operator: In
+              values:
+              - prometheus
     resources:
       requests:
         memory: 2Gi
