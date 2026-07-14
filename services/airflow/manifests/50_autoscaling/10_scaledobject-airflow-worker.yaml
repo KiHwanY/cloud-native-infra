@@ -37,7 +37,7 @@ spec:
   #   목표 동시 처리량 300 task / 16 = 18.75 → 19개 Worker 필요
   # ─────────────────────────────────────────────────────────
   minReplicaCount: 2                # 기본 가용성 확보 (단일 장애점 방지)
-  maxReplicaCount: 19                # worker_concurrency=16 기준 실측 재계산
+  maxReplicaCount: 10                # worker_concurrency=16 기준 실측 재계산
   cooldownPeriod: 60
 
   advanced:
@@ -72,7 +72,7 @@ spec:
       metadata:
         address: airflow-helm-redis.airflow.svc.cluster.local:6379
         listName: celery
-        listLength: "16"            # worker_concurrency(16)와 동일하게 맞춤 (실측값)
+        listLength: "8"            # worker_concurrency(8)와 동일하게 맞춤 (실측값)
         databaseIndex: "0"
         enableTLS: "false"
 

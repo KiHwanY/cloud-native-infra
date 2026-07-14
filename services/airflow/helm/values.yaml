@@ -24,6 +24,8 @@ config:
     load_examples: 'True'
   api:                                                  
     auth_backends: "airflow.api.auth.backend.basic_auth,airflow.api.auth.backend.session"
+  celery:
+    worker_concurrency: 8
 
 executor: "CeleryExecutor"
 

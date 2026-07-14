@@ -21,6 +21,7 @@ spec:
   sparkConf:
     # cpu request 설정
     "spark.kubernetes.executor.request.cores": "500m"
+    "spark.kubernetes.allocation.batch.size": "1"
     # --- node selector 설정 ---
     "spark.kubernetes.executor.node.selector.role": "ceph"
     # --- Delta Lake 설정 ---
