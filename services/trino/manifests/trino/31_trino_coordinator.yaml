@@ -13,6 +13,16 @@ spec:
       labels:
         app: trino-coordinator
     spec:
+      affinity:
+          nodeAffinity:
+            requiredDuringSchedulingIgnoredDuringExecution:
+              nodeSelectorTerms:
+              - matchExpressions:
+                - key: trino-role
+                  operator: In
+                  values:
+                  - coordinator
+
       containers:
       - name: trino
         image: harbor.local/library/trino:468
