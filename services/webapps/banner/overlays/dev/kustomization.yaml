@@ -5,7 +5,7 @@ namespace: webapps-dev
 
 images:
   - name: harbor.local/apps/eluna-banner
-    newTag: dev-13c71017
+    newTag: dev-bd65a305
 
 patches:
   - path: ingress-patch.yaml
