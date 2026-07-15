@@ -1,48 +1,26 @@
 # =============================================================
-# Kafka Topics - 전체 완성본
+# Kafka Topics - Weather Medallion Pipeline
 # Cluster: kafka-cluster-a (KRaft, 브로커 4대: pool-a-0/1, pool-b-2/3)
 #
-# 공통: retention.ms 7일(604800000) 통일
-# [기존] syslog-topic, traffic-topic  → retention.ms만 1일→7일 변경, bytes 15GB 유지
-# [신규] weather-bronze/silver/gold    → replicas 3 + min.insync.replicas 2, bytes 2GB
-#        데이터: 지상관측 로그(줄당 ~150B), 3분 폴링 → 하루 약 1~2MB
+# [삭제] syslog-topic, traffic-topic  (데모 종료, 자원 회수 180GB)
+# [신규] weather-bronze/silver/gold/quarantine
+#
+# 스토리지 실측 (2026-07-15):
+#   dd 순차쓰기 863 MB/s -> SSD급 (lsblk ROTA=1은 QEMU 가상디스크 오보고)
+#   PVC 50Gi x 4 = 200Gi 가용
+#
+# 용량 산정 근거 (ASOS seed 실측):
+#   메시지 크기 996 B (raw) -> 92 B (lz4 압축률 9.3%)
+#   retention.bytes 512MB/파티션 = 파티션당 약 580만 건 수용
+#   전체 상한 43 GB / 200 GB (여유 4.6배)
+#
+# 주의: partitions는 증가만 가능. 감소 불가.
 # =============================================================
 
-# 1. syslog 토픽
-apiVersion: kafka.strimzi.io/v1beta2
-kind: KafkaTopic
-metadata:
-  name: syslog-topic  # 토픽 이름
-  namespace: kafka
-  labels:
-    strimzi.io/cluster: kafka-cluster-a # Kafka CR의 metadata.name
-spec:
-  partitions: 3  # 파티션 개수
-  replicas: 2    # 복제 수
-  config:
-    retention.ms: 604800000        # 7일 (기존 1일 → 통일)
-    retention.bytes: 16106127360   # 15GB (기존 유지)
-    segment.ms: 3600000
-    max.message.bytes: 104857600
 ---
-# 2. 트래픽 로그 토픽
-apiVersion: kafka.strimzi.io/v1beta2
-kind: KafkaTopic
-metadata:
-  name: traffic-topic
-  namespace: kafka
-  labels:
-    strimzi.io/cluster: kafka-cluster-a
-spec:
-  partitions: 3 # 트래픽 로그는 양이 많으므로 파티션을 더 넉넉히!
-  replicas: 2
-  config:
-    retention.ms: 604800000        # 7일 (기존 1일 → 통일)
-    retention.bytes: 16106127360   # 15GB (기존 유지)
-    segment.ms: 3600000
-    max.message.bytes: 104857600
----
-# 3. 브론즈: 원본 관측 로그를 그대로 수집 (raw)
+# 1. 브론즈: 원본 관측 데이터 (raw, 무변환)
+#    ASOS 시간자료 38컬럼 JSON. 한글 컬럼명 유지.
+#    partitions 12: KEDA 스케일아웃 테스트 대상 (Consumer 최대 12개까지 병렬)
 apiVersion: kafka.strimzi.io/v1beta2
 kind: KafkaTopic
 metadata:
@@ -51,16 +29,19 @@ metadata:
   labels:
     strimzi.io/cluster: kafka-cluster-a
 spec:
-  partitions: 3
+  partitions: 12
   replicas: 3
   config:
     retention.ms: 604800000        # 7일
-    retention.bytes: 2147483648    # 2GB/파티션 (안전장치)
-    segment.ms: 3600000            # 1시간마다 세그먼트 롤링
-    min.insync.replicas: 2         # replicas 3과 짝: 1대 장애까지 안전
-    max.message.bytes: 1048576     # 1MB (줄/스냅샷/파일 단위 모두 수용)
+    retention.bytes: 536870912     # 512MB/파티션 (12 x 3 x 512MB = 18GB 상한)
+    segment.ms: 3600000            # 1시간 롤링
+    min.insync.replicas: 2         # replicas 3과 짝. acks=all 시 1대 장애까지 허용
+    max.message.bytes: 1048576     # 1MB (실측 996B이므로 충분)
+    compression.type: producer     # Producer가 지정한 압축(lz4) 그대로 저장
+
 ---
-# 4. 실버: 정제·검증(Valid)을 거친 관측 데이터
+# 2. 실버: 정제/검증 완료 (영문 컬럼, 타입 캐스팅, _valid 플래그)
+#    partitions 12: bronze consumer 12개가 병렬로 쓰므로 동일하게 맞춤
 apiVersion: kafka.strimzi.io/v1beta2
 kind: KafkaTopic
 metadata:
@@ -69,16 +50,20 @@ metadata:
   labels:
     strimzi.io/cluster: kafka-cluster-a
 spec:
-  partitions: 3
+  partitions: 12
   replicas: 3
   config:
     retention.ms: 604800000        # 7일
-    retention.bytes: 2147483648    # 2GB/파티션
+    retention.bytes: 536870912     # 512MB/파티션 (18GB 상한)
     segment.ms: 3600000
     min.insync.replicas: 2
     max.message.bytes: 1048576
+    compression.type: producer
+
 ---
-# 5. 골드: 최종 산출물(비즈니스 값 병합 완료)
+# 3. 골드: 일별 집계 + 지점 메타 조인 (Gold-B)
+#    볼륨 작음: 97지점 x 255일 = 약 24,700행
+#    OBS_ASOS_DD 파일과 대조 검증 가능
 apiVersion: kafka.strimzi.io/v1beta2
 kind: KafkaTopic
 metadata:
@@ -91,7 +76,30 @@ spec:
   replicas: 3
   config:
     retention.ms: 604800000        # 7일
-    retention.bytes: 2147483648    # 2GB/파티션
+    retention.bytes: 268435456     # 256MB/파티션 (3 x 3 x 256MB = 2.3GB)
     segment.ms: 3600000
     min.insync.replicas: 2
     max.message.bytes: 1048576
+    compression.type: producer
+
+---
+# 4. 격리: 캐스팅 실패 / 자연키 결측 레코드
+#    무손실 검증 공식: bronze_count = silver_count + quarantine_count
+#    이 토픽이 없으면 실패 레코드의 행방 추적 불가
+apiVersion: kafka.strimzi.io/v1beta2
+kind: KafkaTopic
+metadata:
+  name: weather-quarantine
+  namespace: kafka
+  labels:
+    strimzi.io/cluster: kafka-cluster-a
+spec:
+  partitions: 3
+  replicas: 3
+  config:
+    retention.ms: 2592000000       # 30일 (감사 목적. 다른 토픽보다 길게)
+    retention.bytes: 536870912     # 512MB/파티션 (4.6GB)
+    segment.ms: 3600000
+    min.insync.replicas: 2
+    max.message.bytes: 2097152     # 2MB (원본 레코드 + 에러 컨텍스트 + 스택트레이스)
+    compression.type: producer
