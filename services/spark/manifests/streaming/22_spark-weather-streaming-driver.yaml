@@ -1,0 +1,211 @@
+# =============================================================
+# Weather Streaming Driver (SparkApplication)
+#
+# 구조:
+#   Mesh(웹) -> Relay API -> Kafka(티어별 토픽) -> [이 드라이버] -> Ceph 버킷
+#
+#   Mesh가 티어별 가공(Merge/Filter/Valid)을 담당하므로
+#   이 컨슈머는 계층 승격 없이 적재만 한다.
+#
+# 스트림 구성 (총 6개):
+#   weather-bronze -> s3a://weather-bronze/data/  + quarantine
+#   weather-silver -> s3a://weather-silver/data/  + quarantine
+#   weather-gold   -> s3a://weather-gold/data/    + quarantine
+#
+# 노드 배치 (실측 2026-07-15):
+#   role=ceph 노드 3대 (k8s-worker3/4/5, 노드당 약 24Gi)
+#   Kafka 브로커는 worker1/2에 있어 Spark와 노드가 분리된다.
+#   -> 부하 테스트에서 Kafka 부하와 Spark 부하가 서로 간섭하지 않는다.
+#
+# mesh-streaming-driver 대비 변경점:
+#   - spark-app-name을 weather-kafka-consumer로 교체
+#     (mesh 값이 남으면 antiAffinity 셀렉터가 아무것도 못 걸러낸다)
+#   - executor memory 1500m -> 2g (Bronze 38컬럼 JSON 파싱 + Delta 쓰기)
+#   - driver memory 2g -> 3g (스트림 6개 관리 + Delta 커밋 단독 수행)
+#   - fs.s3a.create.conditional.enabled 추가 (Ceph Squid 19.2.3 지원)
+#   - autoCompact 추가 (30초 트리거 -> small file 대응)
+#   - spark.streaming.backpressure.enabled 미사용
+#     (DStream 전용이라 Structured Streaming에서 아무 효과 없음.
+#      유량 제어는 --max-offsets-per-trigger)
+# =============================================================
+apiVersion: "sparkoperator.k8s.io/v1beta2"
+kind: SparkApplication
+metadata:
+  name: weather-streaming-driver
+  namespace: spark
+spec:
+  type: Python
+  sparkVersion: "3.5.1"
+  pythonVersion: "3"
+  mode: cluster
+  image: "harbor.local/library/spark-streaming-custom:3.5.1-v7"
+  mainApplicationFile: "local:///opt/scripts/weather_consumer.py"
+
+  arguments:
+    - "--tiers"
+    - "bronze,silver,gold"
+    # earliest: 이미 쌓인 메시지부터 소진한다.
+    #           Producer를 먼저 돌려 Lag을 만든 뒤 컨슈머를 띄우는 순서이므로 필수.
+    #           운영 전환 시 latest로 바꾼다.
+    - "--starting-offsets"
+    - "earliest"
+    - "--processing-time"
+    - "30 seconds"
+    # 트리거당 최대 오프셋. Structured Streaming의 유량 제어 수단.
+    # 부하 테스트(4번)에서 이 값을 낮춰 backpressure 효과를 관측한다.
+    - "--max-offsets-per-trigger"
+    - "100000"
+    # Kafka 파티션 수(12)와 맞춘다.
+    - "--shuffle-partitions"
+    - "12"
+
+  restartPolicy:
+    type: OnFailure
+    onFailureRetries: 3
+    onFailureRetryInterval: 10
+    onSubmissionFailureRetries: 3
+    onSubmissionFailureRetryInterval: 20
+
+  timeToLiveSeconds: 600
+
+  sparkConf:
+    "spark.pyspark.python": "/usr/bin/python3"
+    "spark.pyspark.driver.python": "/usr/bin/python3"
+
+    # --- cpu request ---
+    "spark.kubernetes.executor.request.cores": "500m"
+    "spark.kubernetes.allocation.batch.size": "1"
+
+    # --- node selector ---
+    "spark.kubernetes.executor.node.selector.role": "ceph"
+
+    # --- Delta Lake ---
+    "spark.sql.extensions": "io.delta.sql.DeltaSparkSessionExtension"
+    "spark.sql.catalog.spark_catalog": "org.apache.spark.sql.delta.catalog.DeltaCatalog"
+
+    # --- Ceph/S3 접속 ---
+    "spark.hadoop.fs.s3a.impl": "org.apache.hadoop.fs.s3a.S3AFileSystem"
+    "spark.hadoop.fs.s3a.endpoint": "http://rook-ceph-rgw-ceph-store.rook-ceph.svc:80"
+    "spark.hadoop.fs.s3a.path.style.access": "true"
+    "spark.hadoop.fs.s3a.connection.ssl.enabled": "false"
+    "spark.hadoop.fs.s3a.aws.credentials.provider": "com.amazonaws.auth.EnvironmentVariableCredentialsProvider"
+
+    # --- S3Guard 비활성화 ---
+    "spark.hadoop.fs.s3a.metadatastore.impl": "org.apache.hadoop.fs.s3a.s3guard.NullMetadataStore"
+
+    # --- 조건부 PUT (Delta 커밋 원자성) ---
+    # Ceph Squid(19.2.3)는 If-None-Match를 지원한다.
+    # 이게 있어야 Delta 트랜잭션 로그 커밋이 S3 레벨에서 원자적으로 보장된다.
+    # 미지원이면 무시되고 maxCommitAttempts 재시도에 의존한다.
+    "spark.hadoop.fs.s3a.create.conditional.enabled": "true"
+
+    # --- Delta 최적화 ---
+    # 30초 트리거면 하루 2,880 배치 -> 파티션당 파일이 수천 개가 된다.
+    # optimizeWrite가 배치 내 작은 파일을 합치고, autoCompact가 사후 병합한다.
+    "spark.databricks.delta.properties.defaults.autoOptimize.optimizeWrite": "true"
+    "spark.databricks.delta.properties.defaults.autoOptimize.autoCompact": "true"
+    # 티어별 데이터 스트림은 서로 다른 버킷에 쓰므로 커밋 경합이 없다.
+    # 다만 quarantine은 3개 스트림이 같은 테이블에 쓰므로 재시도 여유가 필요하다.
+    "spark.databricks.delta.maxCommitAttempts": "30"
+
+    # --- 이벤트 로그 ---
+    "spark.eventLog.enabled": "true"
+    "spark.eventLog.dir": "s3a://spark-event-logs/"
+    "spark.eventLog.compress": "false"
+
+    # --- S3A 업로드 ---
+    "spark.hadoop.fs.s3a.multipart.size": "104857600"
+    "spark.hadoop.fs.s3a.fast.upload": "true"
+    "spark.hadoop.fs.s3a.fast.upload.buffer": "bytebuffer"
+
+    # --- 트래픽 대비 ---
+    # 부하 테스트 2번(Ceph IO 병목)에서 이 값을 조정하며 임계점을 찾는다.
+    # threads.max가 낮으면 Ceph이 아니라 클라이언트가 병목이 된다.
+    "spark.hadoop.fs.s3a.threads.max": "50"
+    "spark.hadoop.fs.s3a.connection.maximum": "100"
+
+    # --- PVC 볼륨 (스크립트 마운트) ---
+    "spark.kubernetes.driver.volumes.persistentVolumeClaim.python-script-vol.options.claimName": "spark-data-pvc"
+    "spark.kubernetes.driver.volumes.persistentVolumeClaim.python-script-vol.mount.path": "/opt/scripts"
+    "spark.kubernetes.executor.volumes.persistentVolumeClaim.python-script-vol.options.claimName": "spark-data-pvc"
+    "spark.kubernetes.executor.volumes.persistentVolumeClaim.python-script-vol.mount.path": "/opt/scripts"
+
+    # --- S3 자격증명 ---
+    "spark.kubernetes.driver.secretKeyRef.AWS_ACCESS_KEY_ID": "spark-s3-secret:S3_ACCESS_KEY"
+    "spark.kubernetes.driver.secretKeyRef.AWS_SECRET_ACCESS_KEY": "spark-s3-secret:S3_SECRET_KEY"
+    "spark.kubernetes.executor.secretKeyRef.AWS_ACCESS_KEY_ID": "spark-s3-secret:S3_ACCESS_KEY"
+    "spark.kubernetes.executor.secretKeyRef.AWS_SECRET_ACCESS_KEY": "spark-s3-secret:S3_SECRET_KEY"
+
+    # --- Prometheus 메트릭 ---
+    "spark.ui.prometheus.enabled": "true"
+    "spark.metrics.namespace": "weather-streaming-driver"
+    "spark.sql.streaming.metricsEnabled": "true"
+
+    # --- JMX ---
+    "spark.driver.extraJavaOptions": "-Dcom.sun.management.jmxremote -Dcom.sun.management.jmxremote.port=9999 -Dcom.sun.management.jmxremote.rmi.port=9999 -Dcom.sun.management.jmxremote.authenticate=false -Dcom.sun.management.jmxremote.ssl=false -Dcom.sun.management.jmxremote.local.only=false -Djava.rmi.server.hostname=127.0.0.1 -Djava.net.preferIPv4Stack=true"
+
+  driver:
+    cores: 1
+    # 스트림 6개를 관리하고 Delta 커밋을 driver가 단독 수행하므로
+    # mesh(2g)보다 여유를 둔다.
+    memory: "3g"
+    memoryOverhead: "1g"
+    serviceAccount: spark-sa
+    env:
+      - name: PYSPARK_PYTHON
+        value: "/usr/bin/python3"
+      - name: PYSPARK_DRIVER_PYTHON
+        value: "/usr/bin/python3"
+    template:
+      spec:
+        volumes:
+          - name: jmx-config-vol
+            configMap:
+              name: spark-jmx-config
+        containers:
+          - name: spark-kubernetes-driver
+            env:
+              - name: SPARK_DRIVER_EXTRA_JAVA_OPTIONS
+          - name: jmx-exporter
+            image: harbor.local/library/jmx-exporter:1.0.1
+            args:
+              - "9404"
+              - "/etc/jmx/config.yaml"
+            ports:
+              - containerPort: 9404
+                name: jmx-metrics
+            volumeMounts:
+              - name: jmx-config-vol
+                mountPath: /etc/jmx/config.yaml
+                subPath: config.yaml
+
+  executor:
+    cores: 1
+    # role=ceph 노드 3대에 1개씩 배치.
+    # mesh-driver 퇴역으로 자원을 온전히 사용한다.
+    # 부하 테스트 시 1/2/3으로 바꿔가며 executor 수 대비 처리량을 측정한다.
+    instances: 3
+    # Bronze는 38컬럼 JSON을 파싱하고 Delta로 쓴다.
+    # mesh(1500m)보다 여유를 둔다. OOMKilled 나면 이 값을 먼저 확인.
+    memory: "2g"
+    memoryOverhead: "1g"
+
+    affinity:
+      podAntiAffinity:
+        # 노드 3대 = executor 3개이므로 required가 성립한다.
+        # executor가 Ceph OSD와 같은 노드에 떠서 S3 쓰기에서 로컬리티를 얻는다.
+        #
+        # 주의: spark-app-name은 weather_consumer.py의
+        #       appName("weather-kafka-consumer")와 정확히 일치해야 한다.
+        #       mesh 값(eluna-mesh-kafka-consumer)이 남으면
+        #       셀렉터가 아무것도 못 걸러내 antiAffinity가 무력화된다.
+        requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels:
+                spark-role: executor
+                spark-app-name: weather-kafka-consumer
+            topologyKey: kubernetes.io/hostname
+
+    env:
+      - name: PYSPARK_PYTHON
+        value: "/usr/bin/python3"
