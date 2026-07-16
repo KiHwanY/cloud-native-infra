@@ -3,10 +3,7 @@ kind: Ingress
 metadata:
   name: chimera
 spec:
-  tls:
-  - hosts:
-      - mesh.securepoint.co.kr
-    secretName: chimera-tls
+
 
   rules:
     - host: mesh.dev.192.168.2.240.sslip.io
