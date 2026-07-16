@@ -6,8 +6,8 @@ metadata:
 
 spec:
   rules:
-    - host: chimera.dev.192.168.2.240.sslip.io
-
+    - host: chimera.dev.192.168.2.240.sslip.io    
+    - host: eluna.securepoint.co.kr
       http:
         paths:
           - path: /
