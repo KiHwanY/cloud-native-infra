@@ -1,5 +1,9 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+
+metadata:
+  name: chimera-tls
+
 spec:
-  tls:
-  - hosts:
-      - eluna.securepoint.co.kr
-    secretName: eluna-tls
+  dnsNames:
+    - eluna.securepoint.co.kr
