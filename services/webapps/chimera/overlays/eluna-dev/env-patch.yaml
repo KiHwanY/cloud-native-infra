@@ -14,19 +14,19 @@ spec:
         # GitLab CI deploy stage 에서 branch/tag/commit 정보로 치환됨
           env:
             - name: APP_VERSION
-              value: "eluna-dev-f3bc9390"
+              value: "eluna-dev-78c92ca1"
 
             - name: GIT_BRANCH
               value: "eluna-dev"
 
             - name: GIT_COMMIT
-              value: "f3bc9390"
+              value: "78c92ca1"
 
             - name: BUILD_TIME
-              value: "2026-07-09T01:19:41"
+              value: "2026-07-16T07:55:28"
 
             - name: RECENT_COMMITS_B64
-              value: "ZjNiYzkzOXxmZWF0IDog66Gc6re4IOuqqOuLiO2EsOungSDtjpjsnbTsp4Ag7LaU6rCAfEJPT0stVFBPNDFDVDhMU1xjb3VyYXwyMDI2LTA3LTA5OzM3YzIwNDJ8TWVyZ2UgYnJhbmNoICdtZXNoLW1vZHVsZScgaW50byBlbHVuYS9kZXZ8Qk9PSy05RUVRMEw0RVI3XHJva2t1fDIwMjYtMDctMDY7NDkyZGZkM3xBUEkgQ29ubmVjdGlvbnMg7JWI7Je066as64qUIOuyhOq3uOyImOyglXxCT09LLTlFRVEwTDRFUjdccm9ra3V8MjAyNi0wNy0wNjs3ZDRjZmIzfHJlZmFjdG9yIDogMS4gZGVmYXVsdC5odG1sIC0g7J6U7KG0IHNhbXBsZSDtnZTsoIEg7KCc6rGwfENoYW58MjAyNi0wNy0wNjs3N2U2ZTY4fE1lcmdlIGJyYW5jaCAnZWx1bmEtY2hhbi12MScgaW50byBlbHVuYS9kZXZ8Q2hhbnwyMDI2LTA3LTA2Cg=="
+              value: "NzhjOTJjYXxNZXJnZSBicmFuY2ggJ2VsdW5hLWNoYW4tdjEnIGludG8gZWx1bmEvZGV2fENoYW58MjAyNi0wNy0xNjtkMzQ0MjAyfHJlZmFjdG9yIDog7JWI7JOw7J2064qUIGNzcyDtgbTrnpjsiqQg7KCV66asfENoYW58MjAyNi0wNy0xNjs1YTk1MGRifGZpeCA6IOuhnOq3uOyduCBVScK3UHJldGVuZGFyZCDtj7Dtirgg66as7IaM7IqkIOygleumrCAxLiBsb2dpbi5odG1swrdjaGltZXJhLWxvZ2luLmNzcyDroIjsnbTslYTsm4Mv7Iqk7YOA7J28IOuztOyZhCAyLiBQcmV0ZW5kYXJkIEdPViBzdWJzZXQg7Y+w7Yq4IOy2lOqwgHxDaGFufDIwMjYtMDctMTY7YmFiNTkyZnxyZWZhY3RvciA6IOumrOyGjOyKpMK36raM7ZWcIGxpc3TrpbwgZGV0YWls66GcIOumrOuLpOydtOugie2KuCAxLiBSZXNvdXJjZS9Sb2xlIFRoeW1lbGVhZkNvbnRyb2xsZXIgbGlzdCDihpIgZGV0YWlsIOumrOuLpOydtOugie2KuCAyLiBsaXN0L2Zvcm0g7ZmU66m0IOygleumrHxDaGFufDIwMjYtMDctMTY7YjAyMjZjMnxyZWZhY3RvciA6IOy6kOyLnOuPmeq4sO2ZlMK37Iqk7LyA7KSE65+sIO2ZlOuptCBVSSDsoJXrpqwgMS4gY2FjaGVTeW5jLmh0bWwg7ZmU66m0IOygleumrCAyLiBzY2hlZHVsZXIuaHRtbCDtmZTrqbQg7KCV66asfENoYW58MjAyNi0wNy0xNgo="
               
             # Spring Profile
             - name: SPRING_PROFILES_ACTIVE
