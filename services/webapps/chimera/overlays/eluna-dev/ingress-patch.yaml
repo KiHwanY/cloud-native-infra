@@ -8,7 +8,7 @@ spec:
   tls:
   - hosts:
       - eluna.securepoint.co.kr
-    secretName: eluna-tls
+    secretName: chimera-tls
 
   rules:
     - host: chimera.dev.192.168.2.240.sslip.io    
