@@ -5,6 +5,11 @@ metadata:
   name: banner
 
 spec:
+  tls:
+  - hosts:
+      - banner.securepoint.co.kr
+    secretName: banner-tls
+
   rules:
     - host: banner.dev.192.168.2.240.sslip.io
       http:
@@ -15,4 +20,14 @@ spec:
               service:
                 name: banner
                 port:
-                  number: 80
+                  number: 80    
+    - host: banner.securepoint.co.kr    
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: banner
+                port:
+                  number: 80    
