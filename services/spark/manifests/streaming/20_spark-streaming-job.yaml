@@ -4,7 +4,7 @@ metadata:
   name: streaming-job-test
   namespace: spark
 spec:
-  suspend: false
+  suspend: true
   type: Python
   sparkVersion: "3.5.1"
   pythonVersion: "3"

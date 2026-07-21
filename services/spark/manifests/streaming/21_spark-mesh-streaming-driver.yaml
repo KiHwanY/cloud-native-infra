@@ -4,6 +4,7 @@ metadata:
   name: mesh-streaming-driver
   namespace: spark
 spec:
+  suspend: true
   type: Python
   sparkVersion: "3.5.1"
   pythonVersion: "3"
