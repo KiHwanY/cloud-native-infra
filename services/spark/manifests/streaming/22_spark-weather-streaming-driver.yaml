@@ -146,3 +146,4 @@ spec:
     env:
       - name: PYSPARK_PYTHON
         value: "/usr/bin/python3"
+
