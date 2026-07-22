@@ -86,7 +86,6 @@ spec:
     serviceAccount: spark-sa
     template:
       spec:
-        # [Driver 노드 고정]
         nodeSelector:
           kubernetes.io/hostname: "k8s-worker2"
         volumes:
@@ -94,6 +93,11 @@ spec:
             configMap:
               name: spark-jmx-config
         containers:
+          # 1. 메인 드라이버 컨테이너 (이름을 명시해야 엔트리포인트가 정상 작동함)
+          - name: spark-kubernetes-driver
+            env:
+              - name: SPARK_DRIVER_EXTRA_JAVA_OPTIONS
+          # 2. JMX 사이드카 컨테이너
           - name: jmx-exporter
             image: harbor.local/library/jmx-exporter:1.0.1
             args:
@@ -112,7 +116,6 @@ spec:
     instances: 3
     memory: "2g"
     memoryOverhead: "1g"
-    # [Executor anti-affinity 분산 - template 없이 executor 바로 아래 선언]
     affinity:
       podAntiAffinity:
         requiredDuringSchedulingIgnoredDuringExecution:
