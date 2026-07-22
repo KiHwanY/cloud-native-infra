@@ -28,6 +28,12 @@ data:
         return hs
       end
 
+      if state == "Created" and health == "HEALTH_WARN" then
+        hs.status = "Degraded"
+        hs.message = "Ceph cluster health warning: " .. health
+        return hs
+      end
+
       hs.status = "Progressing"
       hs.message = "State=" .. state .. " Health=" .. health
       return hs
