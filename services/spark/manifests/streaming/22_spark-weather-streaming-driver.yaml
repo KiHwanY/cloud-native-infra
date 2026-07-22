@@ -84,11 +84,9 @@ spec:
     memory: "3g"
     memoryOverhead: "1g"
     serviceAccount: spark-sa
-
-    # [수정] Driver를 메모리 여유가 많은 worker2 노드로 직접 지정
+    # Driver 노드 고정 (Spark Operator 스펙 위치)
     nodeSelector:
       kubernetes.io/hostname: "k8s-worker2"
-
     env:
       - name: PYSPARK_PYTHON
         value: "/usr/bin/python3"
@@ -122,21 +120,17 @@ spec:
     instances: 3
     memory: "2g"
     memoryOverhead: "1g"
-
-    # [수정] preferred로 가중치를 두어 Ceph 노드 3대에 1개씩 강제 분산 유도
+    # [수정] required(하드 조건)로 설정하여 노드당 Executor 1개 강제 제약
     affinity:
       podAntiAffinity:
-        preferredDuringSchedulingIgnoredDuringExecution:
-          - weight: 100
-            podAffinityTerm:
-              labelSelector:
-                matchExpressions:
-                  - key: spark-role
-                    operator: In
-                    values: ["executor"]
-              topologyKey: kubernetes.io/hostname
-
+        requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchExpressions:
+                - key: spark-role
+                  operator: In
+                  values:
+                    - executor
+            topologyKey: kubernetes.io/hostname
     env:
       - name: PYSPARK_PYTHON
         value: "/usr/bin/python3"
-
