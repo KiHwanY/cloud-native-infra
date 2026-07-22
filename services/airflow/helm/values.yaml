@@ -133,7 +133,34 @@ extraVolumes:
 
 extraVolumeMounts:
   - name: plugins-volume
-    mountPath: /home/airflow/plugins
+    mountPath: /opt/airflow/plugins
+
+scheduler:
+  extraVolumes:
+    - name: plugins-volume
+      persistentVolumeClaim:
+        claimName: airflow-helm-plugins
+  extraVolumeMounts:
+    - name: plugins-volume
+      mountPath: /opt/airflow/plugins
+
+webserver:
+  extraVolumes:
+    - name: plugins-volume
+      persistentVolumeClaim:
+        claimName: airflow-helm-plugins
+  extraVolumeMounts:
+    - name: plugins-volume
+      mountPath: /opt/airflow/plugins
+
+workers:
+  extraVolumes:
+    - name: plugins-volume
+      persistentVolumeClaim:
+        claimName: airflow-helm-plugins
+  extraVolumeMounts:
+    - name: plugins-volume
+      mountPath: /opt/airflow/plugins
 
 logs:
   persistence:
