@@ -86,7 +86,7 @@ spec:
     serviceAccount: spark-sa
     template:
       spec:
-        # [수정] template.spec 안으로 nodeSelector 이동 -> worker2 고정
+        # [Driver 노드 고정]
         nodeSelector:
           kubernetes.io/hostname: "k8s-worker2"
         volumes:
@@ -94,9 +94,6 @@ spec:
             configMap:
               name: spark-jmx-config
         containers:
-          - name: spark-kubernetes-driver
-            env:
-              - name: SPARK_DRIVER_EXTRA_JAVA_OPTIONS
           - name: jmx-exporter
             image: harbor.local/library/jmx-exporter:1.0.1
             args:
@@ -115,19 +112,17 @@ spec:
     instances: 3
     memory: "2g"
     memoryOverhead: "1g"
-    template:
-      spec:
-        # [수정] template.spec 안으로 affinity 이동 -> 노드당 1개 강제 분산
-        affinity:
-          podAntiAffinity:
-            requiredDuringSchedulingIgnoredDuringExecution:
-              - labelSelector:
-                  matchExpressions:
-                    - key: spark-role
-                      operator: In
-                      values:
-                        - executor
-                topologyKey: kubernetes.io/hostname
-        env:
-          - name: PYSPARK_PYTHON
-            value: "/usr/bin/python3"
+    # [Executor anti-affinity 분산 - template 없이 executor 바로 아래 선언]
+    affinity:
+      podAntiAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchExpressions:
+                - key: spark-role
+                  operator: In
+                  values:
+                    - executor
+            topologyKey: kubernetes.io/hostname
+    env:
+      - name: PYSPARK_PYTHON
+        value: "/usr/bin/python3"
