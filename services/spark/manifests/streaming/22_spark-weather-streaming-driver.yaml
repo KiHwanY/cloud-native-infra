@@ -84,18 +84,11 @@ spec:
     memory: "3g"
     memoryOverhead: "1g"
     serviceAccount: spark-sa
-    # [추가] Driver도 Executor와 같은 노드에 몰리지 않도록 Anti-Affinity 추가
-    affinity:
-      podAntiAffinity:
-        preferredDuringSchedulingIgnoredDuringExecution:
-          - weight: 100
-            podAffinityTerm:
-              labelSelector:
-                matchExpressions:
-                  - key: spark-role
-                    operator: In
-                    values: ["executor"]
-              topologyKey: kubernetes.io/hostname
+
+    # [수정] Driver를 메모리 여유가 많은 worker2 노드로 직접 지정
+    nodeSelector:
+      kubernetes.io/hostname: "k8s-worker2"
+
     env:
       - name: PYSPARK_PYTHON
         value: "/usr/bin/python3"
