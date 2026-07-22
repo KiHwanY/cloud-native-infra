@@ -1,0 +1,38 @@
+# ===================================================================
+# file: services/loki/manifests/20_loki_ruler_cm.yaml
+# Loki Ruler Alert Rules ConfigMap (Ceph BlueStore Slow Operation)
+# ===================================================================
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: loki-ruler-rules
+  namespace: monitoring
+  labels:
+    app.kubernetes.io/name: loki
+    app.kubernetes.io/component: ruler
+    app.kubernetes.io/instance: loki-helm
+data:
+  ceph-slowop-rule.yaml: |
+    name: ceph-bluestore-slowop
+    interval: 10s
+    rules:
+      - alert: CephBlueStoreSlowOpDetected
+        expr: |
+          sum by (namespace, pod) (
+            count_over_time(
+              {
+                namespace="rook-ceph",
+                pod=~"rook-ceph-osd-.*"
+              }
+              |= "slow operation observed for _txc_committed_kv"
+              [1m]
+            )
+          ) > 0
+        labels:
+          severity: warning
+          source: loki
+          component: ceph
+          auto_collect: "true"
+        annotations:
+          summary: "Ceph BlueStore slow operation detected"
+          description: "Slow operation detected on {{ $labels.namespace }}/{{ $labels.pod }}"

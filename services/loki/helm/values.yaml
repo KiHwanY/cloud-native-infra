@@ -27,6 +27,17 @@ loki:
           prefix: index_
           period: 24h
 
+  rulerConfig:
+    alertmanager_url: http://prometheus-helm-kube-prometheus-alertmanager.monitoring.svc.cluster.local:9093
+    enable_alertmanager_v2: true
+    evaluation_interval: 10s
+    poll_interval: 10s
+    storage:
+      type: local
+      local:
+        directory: /var/loki/rules
+    rule_path: /tmp/scratch
+
 
 deploymentMode: SimpleScalable
 
@@ -56,6 +67,14 @@ backend:
   extraEnvFrom:
     - secretRef:
         name: loki-bucket-claim
+  extraVolumes:
+    - name: loki-ruler-rules
+      configMap:
+        name: loki-ruler-rules
+  extraVolumeMounts:
+    - name: loki-ruler-rules
+      mountPath: /var/loki/rules/fake/ceph-slowop-rule.yaml
+      subPath: ceph-slowop-rule.yaml
 
 gateway:
   enabled: true
