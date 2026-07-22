@@ -50,9 +50,12 @@ spec:
         ports: [{containerPort: 80}]
         args: ["--database", "/config/database.db", "--noauth"]
         volumeMounts:
-        # airflow
+        # airflow dags
         - name: dags-data
           mountPath: /srv/airflow_dags
+        # airflow plugins
+        - name: plugins-data
+          mountPath: /srv/plugins
         # file_browser 전용 저장공간
         - name: fb-config
           mountPath: /config
@@ -60,6 +63,9 @@ spec:
       - name: dags-data
         persistentVolumeClaim:
           claimName: airflow-helm-dags  
+      - name: plugins-data
+        persistentVolumeClaim:
+          claimName: airflow-helm-plugins
       - name: fb-config
         persistentVolumeClaim:
           claimName: airflow-filebrowser-config-pvc
