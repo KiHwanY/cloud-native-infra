@@ -22,7 +22,6 @@ spec:
   accessModes:
     - ReadWriteMany
   storageClassName: rook-cephfs
-  volumeName: pvc-04e5aded-e0c9-4a7f-928c-5bb93c3eda44
   resources:
     requests:
       storage: 2Gi
