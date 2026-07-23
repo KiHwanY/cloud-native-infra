@@ -10,19 +10,19 @@ spec:
         # GitLab CI deploy stage 에서 branch/tag/commit 정보로 치환됨
           env:
             - name: APP_VERSION
-              value: "mesh-dev-81453da7"
+              value: "mesh-dev-5aed41fc"
 
             - name: GIT_BRANCH
               value: "mesh-dev"
 
             - name: GIT_COMMIT
-              value: "81453da7"
+              value: "5aed41fc"
 
             - name: BUILD_TIME
-              value: "2026-07-23T07:18:09"
+              value: "2026-07-23T07:38:04"
 
             - name: RECENT_COMMITS_B64
-              value: "ODE0NTNkYXxmaXgobWVzaCk6IHJlc3RvcmUgbG9jYWwgcG9zdGdyZXMgZGF0YXNvdXJjZXxCT09LLTlFRVEwTDRFUjdccm9ra3V8MjAyNi0wNy0yMzszMzIzNzllfGZpeChtZXNoKTogc3luYyBzZXBhcmF0ZWQgYXV0aCBkYXRhYmFzZSBzY2hlbWF8Qk9PSy05RUVRMEw0RVI3XHJva2t1fDIwMjYtMDctMjM7MGM4OGY5Y3xkb2NzKG1lc2gpOiBhZGQgRUxVTkEgbW9kdWxlIHJlY292ZXJ5IGd1aWRlfEJPT0stOUVFUTBMNEVSN1xyb2trdXwyMDI2LTA3LTIzO2YxMjk5MTF8bWVyZ2U6IHN5bmMgbWVzaC1tb2R1bGUgaW50byBtZXNoIGRldiBkZXBsb3ltZW50fEJPT0stOUVFUTBMNEVSN1xyb2trdXwyMDI2LTA3LTIzO2QwMzdiNGF8Zml4KG1lc2gpOiBzdGFiaWxpemUgcnVudGltZSBzdGF0dXMgYW5kIGVkaXRvciBsYXlvdXR8Qk9PSy05RUVRMEw0RVI3XHJva2t1fDIwMjYtMDctMjMK"
+              value: "NWFlZDQxZnzsnpAg7J207KCcIOyLnOyekeydtOyVvCDrgrTqv4jsnYAg64K06r+I7J2EIOychO2VnCDsl6ztlokg7Iah67Cx7Zi4fEJPT0stOUVFUTBMNEVSN1xyb2trdXwyMDI2LTA3LTIzOzgxNDUzZGF8Zml4KG1lc2gpOiByZXN0b3JlIGxvY2FsIHBvc3RncmVzIGRhdGFzb3VyY2V8Qk9PSy05RUVRMEw0RVI3XHJva2t1fDIwMjYtMDctMjM7MzMyMzc5ZXxmaXgobWVzaCk6IHN5bmMgc2VwYXJhdGVkIGF1dGggZGF0YWJhc2Ugc2NoZW1hfEJPT0stOUVFUTBMNEVSN1xyb2trdXwyMDI2LTA3LTIzOzBjODhmOWN8ZG9jcyhtZXNoKTogYWRkIEVMVU5BIG1vZHVsZSByZWNvdmVyeSBndWlkZXxCT09LLTlFRVEwTDRFUjdccm9ra3V8MjAyNi0wNy0yMztmMTI5OTExfG1lcmdlOiBzeW5jIG1lc2gtbW9kdWxlIGludG8gbWVzaCBkZXYgZGVwbG95bWVudHxCT09LLTlFRVEwTDRFUjdccm9ra3V8MjAyNi0wNy0yMwo="
               
             # Spring Profile
             - name: SPRING_PROFILES_ACTIVE
