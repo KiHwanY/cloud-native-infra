@@ -123,17 +123,19 @@ dags:
   persistence:
     enabled: true
     storageClassName: "rook-cephfs"
-    existingClaim: airflow-helm-dags
     accessMode: ReadWriteMany
     size: 2Gi
 
-plugins:
-  persistence:
-    enabled: true
-    storageClassName: "rook-cephfs"
-    existingClaim: airflow-helm-plugins
-    accessMode: ReadWriteMany
-    size: 2Gi
+# The Airflow chart has no plugins.persistence option. Mount the existing
+# shared plugin PVC into every Airflow component instead.
+volumes:
+  - name: plugins-volume
+    persistentVolumeClaim:
+      claimName: airflow-helm-plugins
+
+volumeMounts:
+  - name: plugins-volume
+    mountPath: /opt/airflow/plugins
 
 logs:
   persistence:
