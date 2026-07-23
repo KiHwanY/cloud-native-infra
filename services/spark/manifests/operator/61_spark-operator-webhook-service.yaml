@@ -4,10 +4,10 @@ metadata:
   name: spark-operator-webhook
   namespace: spark-operator
   labels:
-    app: spark-operator
+    app: spark-operator-webhook
 spec:
   selector:
-    app: spark-operator
+    app: spark-operator-webhook
   ports:
     - name: webhook
       port: 443
