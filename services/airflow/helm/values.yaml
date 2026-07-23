@@ -22,6 +22,9 @@ env:
 config:
   core:
     load_examples: 'True'
+    default_timezone: Asia/Seoul
+  webserver:
+    default_ui_timezone: Asia/Seoul
   api:                                                  
     auth_backends: "airflow.api.auth.backend.basic_auth,airflow.api.auth.backend.session"
   celery:
