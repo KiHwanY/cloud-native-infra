@@ -7,6 +7,13 @@ metadata:
     argocd.argoproj.io/sync-wave: "91"
 spec:
   project: default
+  ignoreDifferences:
+    - group: ""
+      kind: PersistentVolumeClaim
+      name: airflow-helm-dags
+      namespace: airflow
+      jsonPointers:
+        - /spec/volumeName
   source:
     repoURL: 'http://192.168.2.8:37000/eluna/data-platform.git'
     targetRevision: main
@@ -18,3 +25,5 @@ spec:
     automated:
       prune: true
       selfHeal: true
+    syncOptions:
+      - RespectIgnoreDifferences=true
