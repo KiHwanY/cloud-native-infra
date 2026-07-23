@@ -1,0 +1,35 @@
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingWebhookConfiguration
+metadata:
+  name: spark-operator-webhook
+webhooks:
+  - name: validate-sparkapplication.sparkoperator.k8s.io
+    clientConfig:
+      service:
+        name: spark-operator-webhook
+        namespace: spark-operator
+        path: /validate-sparkoperator-k8s-io-v1beta2-sparkapplication
+      caBundle: ""
+    rules:
+      - apiGroups: ["sparkoperator.k8s.io"]
+        apiVersions: ["v1beta2"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["sparkapplications"]
+    admissionReviewVersions: ["v1"]
+    sideEffects: None
+    failurePolicy: Ignore
+  - name: validate-scheduledsparkapplication.sparkoperator.k8s.io
+    clientConfig:
+      service:
+        name: spark-operator-webhook
+        namespace: spark-operator
+        path: /validate-sparkoperator-k8s-io-v1beta2-scheduledsparkapplication
+      caBundle: ""
+    rules:
+      - apiGroups: ["sparkoperator.k8s.io"]
+        apiVersions: ["v1beta2"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["scheduledsparkapplications"]
+    admissionReviewVersions: ["v1"]
+    sideEffects: None
+    failurePolicy: Ignore

@@ -1,0 +1,51 @@
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingWebhookConfiguration
+metadata:
+  name: spark-operator-webhook
+webhooks:
+  - name: mutate-sparkapplication.sparkoperator.k8s.io
+    clientConfig:
+      service:
+        name: spark-operator-webhook
+        namespace: spark-operator
+        path: /mutate-sparkoperator-k8s-io-v1beta2-sparkapplication
+      caBundle: ""     # 오퍼레이터가 reconcile 시 자동으로 채워줌
+    rules:
+      - apiGroups: ["sparkoperator.k8s.io"]
+        apiVersions: ["v1beta2"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["sparkapplications"]
+    admissionReviewVersions: ["v1"]
+    sideEffects: None
+    failurePolicy: Ignore
+  - name: mutate-scheduledsparkapplication.sparkoperator.k8s.io
+    clientConfig:
+      service:
+        name: spark-operator-webhook
+        namespace: spark-operator
+        path: /mutate-sparkoperator-k8s-io-v1beta2-scheduledsparkapplication
+      caBundle: ""
+    rules:
+      - apiGroups: ["sparkoperator.k8s.io"]
+        apiVersions: ["v1beta2"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["scheduledsparkapplications"]
+    admissionReviewVersions: ["v1"]
+    sideEffects: None
+    failurePolicy: Ignore
+  - name: mutate-pod.sparkoperator.k8s.io      #  affinity 주입
+    clientConfig:
+      service:
+        name: spark-operator-webhook
+        namespace: spark-operator
+        path: /mutate--v1-pod
+      caBundle: ""
+    rules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE"]
+        resources: ["pods"]
+    admissionReviewVersions: ["v1"]
+    sideEffects: None
+    failurePolicy: Ignore
+    namespaceSelector: {}
