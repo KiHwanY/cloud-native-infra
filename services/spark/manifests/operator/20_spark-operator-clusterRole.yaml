@@ -13,7 +13,6 @@ rules:
       - sparkconnects
       - sparkconnects/status
     verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
-
   # Pods / Services / ConfigMaps / Events (operator가 생성/감시)
   - apiGroups: [""]
     resources:
@@ -24,13 +23,17 @@ rules:
       - secrets
       - events
     verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
-
   # Batch jobs (ScheduledSparkApplication에서 사용 가능)
   - apiGroups: ["batch"]
     resources: ["jobs"]
     verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
-
   # Leader election leases
   - apiGroups: ["coordination.k8s.io"]
     resources: ["leases"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  # Mutating/Validating Admission Webhook 설정 (webhook 모드 실행 시 필요)
+  - apiGroups: ["admissionregistration.k8s.io"]
+    resources:
+      - mutatingwebhookconfigurations
+      - validatingwebhookconfigurations
     verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
