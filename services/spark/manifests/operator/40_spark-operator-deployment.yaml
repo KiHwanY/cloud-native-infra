@@ -39,7 +39,7 @@ spec:
           image: harbor.local/library/spark-operator-controller:2.4.0
           imagePullPolicy: IfNotPresent
           args:
-            - webhook
+            - controller
             - start
 
             # ✅ spark + airflow 네임스페이스의 SparkApplication/ScheduledSparkApplication 감시
@@ -54,12 +54,6 @@ spec:
             - --enable-metrics=true
             - --metrics-bind-address=:8080
             - --health-probe-bind-address=:8081
-            # --- webhook 관련 추가 ---
-            - --webhook-svc-name=spark-operator-webhook
-            - --webhook-svc-namespace=spark-operator
-            - --webhook-secret-name=spark-operator-webhook-certs
-            - --webhook-secret-namespace=spark-operator
-            - --webhook-port=9443
           ports:
             - name: metrics
               containerPort: 8080
@@ -67,9 +61,6 @@ spec:
             - name: health
               containerPort: 8081
               protocol: TCP
-            - name: webhook
-              containerPort : 9443
-              protocol : TCP
 
           resources:
             requests:
