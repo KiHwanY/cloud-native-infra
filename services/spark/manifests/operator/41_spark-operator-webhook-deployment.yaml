@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: spark-operator-webhook
+  namespace: spark-operator
+  labels:
+    app: spark-operator-webhook
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: spark-operator-webhook
+  template:
+    metadata:
+      labels:
+        app: spark-operator-webhook
+    spec:
+      serviceAccountName: spark-operator
+      containers:
+        - name: webhook
+          image: harbor.local/library/spark-operator-controller:2.4.0
+          imagePullPolicy: IfNotPresent
+          args:
+            - webhook
+            - start
+            - --namespaces=spark,airflow
+            - --leader-election=true
+            - --leader-election-lock-namespace=spark-operator
+            - --leader-election-lock-name=spark-operator-webhook-lock
+            - --webhook-svc-name=spark-operator-webhook
+            - --webhook-svc-namespace=spark-operator
+            - --webhook-secret-name=spark-operator-webhook-certs
+            - --webhook-secret-namespace=spark-operator
+            - --webhook-port=9443
+          ports:
+            - name: webhook
+              containerPort: 9443
