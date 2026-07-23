@@ -123,7 +123,6 @@ dags:
   persistence:
     enabled: true
     storageClassName: "rook-cephfs"
-    existingClaim: airflow-helm-dags
     accessMode: ReadWriteMany
     size: 2Gi
 
@@ -131,7 +130,6 @@ plugins:
   persistence:
     enabled: true
     storageClassName: "rook-cephfs"
-    existingClaim: airflow-helm-plugins
     accessMode: ReadWriteMany
     size: 2Gi
 

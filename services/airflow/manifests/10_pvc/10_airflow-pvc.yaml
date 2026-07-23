@@ -10,30 +10,3 @@ spec:
   resources:
     requests:
       storage: 5Gi
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: airflow-helm-plugins
-  namespace: airflow
-spec:
-  accessModes:
-    - ReadWriteMany
-  storageClassName: rook-cephfs
-  resources:
-    requests:
-      storage: 2Gi
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: airflow-helm-dags
-  namespace: airflow
-spec:
-  accessModes:
-    - ReadWriteMany
-  storageClassName: rook-cephfs
-  resources:
-    requests:
-      storage: 2Gi
-  volumeName: pvc-04e5aded-e0c9-4a7f-928c-5bb93c3eda44
