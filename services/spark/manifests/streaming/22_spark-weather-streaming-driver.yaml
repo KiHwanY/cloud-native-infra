@@ -114,8 +114,8 @@ spec:
   executor:
     cores: 1
     instances: 3
-    memory: "2g"
-    memoryOverhead: "1g"
+    memory: "3g"
+    memoryOverhead: "1500m"
     affinity:
       podAntiAffinity:
         requiredDuringSchedulingIgnoredDuringExecution:
@@ -126,6 +126,15 @@ spec:
                   values:
                     - executor
             topologyKey: kubernetes.io/hostname
+      nodeAffinity:
+        preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            preference:
+              matchExpressions:
+                - key: kubernetes.io/hostname
+                  operator: NotIn
+                  values:
+                    - k8s-worker3
     env:
       - name: PYSPARK_PYTHON
         value: "/usr/bin/python3"
