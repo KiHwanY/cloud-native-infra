@@ -16,6 +16,9 @@ spec:
     - port: spark-ui
       path: /metrics/prometheus
       interval: 30s
+    - port: spark-ui
+      path: /metrics/executors/prometheus
+      interval: 15s
     - port: jmx-metrics
       path: /metrics
       interval: 15s
