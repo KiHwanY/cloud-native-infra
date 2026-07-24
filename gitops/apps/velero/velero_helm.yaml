@@ -15,6 +15,7 @@ spec:
         releaseName: velero
         valueFiles:
           - $values/services/velero/helm/values.yaml
+          - $values/services/velero/helm/values-paused.yaml
     - repoURL: 'http://192.168.2.8:37000/eluna/data-platform.git'
       targetRevision: main
       ref: values
@@ -28,3 +29,13 @@ spec:
     syncOptions:
       - CreateNamespace=true
       - ServerSideApply=true
+      - RespectIgnoreDifferences=true
+  # Velero chart 8.1.0 hard-codes the server Deployment replica count to 1.
+  # Keep the manually paused replica count while values-paused.yaml is enabled.
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      name: velero
+      namespace: velero
+      jsonPointers:
+        - /spec/replicas

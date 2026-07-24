@@ -14,6 +14,7 @@ spec:
       helm:
         valueFiles:
           - $values/services/loki/helm/values.yaml
+          - $values/services/loki/helm/values-paused.yaml
     - repoURL: 'http://192.168.2.8:37000/eluna/data-platform.git'
       targetRevision: main
       ref: values
@@ -21,6 +22,9 @@ spec:
     server: https://kubernetes.default.svc
     namespace: monitoring
   syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
     syncOptions:
       - CreateNamespace=true
       - ServerSideApply=true

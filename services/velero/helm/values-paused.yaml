@@ -1,0 +1,18 @@
+# Temporary GitOps pause.
+# Remove this value file and the matching Deployment replica ignore rule from
+# gitops/apps/velero/velero_helm.yaml to resume Velero.
+
+# Remove the node-agent DaemonSet so no per-node Velero pods remain.
+deployNodeAgent: false
+
+# Do not create a transient CRD upgrade Job while Velero is paused.
+upgradeCRDs: false
+
+# Keep the Schedule resource, but prevent new scheduled backups.
+schedules:
+  daily-backup:
+    paused: true
+
+# Avoid a stale Prometheus target while the server Deployment is scaled to zero.
+metrics:
+  enabled: false
