@@ -25,8 +25,8 @@ data:
     http-server.process-forwarded=true
 
     # ✅ OTLP 트레이싱 (Alloy 연동)
-    tracing.enabled=true
-    tracing.exporter.endpoint=http://alloy-helm.monitoring.svc.cluster.local:4317
+    tracing.enabled=false
+    # tracing.exporter.endpoint=http://alloy-helm.monitoring.svc.cluster.local:4317
 
     # ✅ Delta 안정화
     query.max-memory=2GB
@@ -44,8 +44,8 @@ data:
     query.max-memory-per-node=512MB
 
     # ✅ OTLP 트레이싱 (Alloy 연동)
-    tracing.enabled=true
-    tracing.exporter.endpoint=http://alloy-helm.monitoring.svc.cluster.local:4317
+    tracing.enabled=false
+    # tracing.exporter.endpoint=http://alloy-helm.monitoring.svc.cluster.local:4317
 
   jvm.config: |
     -server
