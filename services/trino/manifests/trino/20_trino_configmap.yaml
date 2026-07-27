@@ -56,7 +56,8 @@ data:
     -XX:+ExplicitGCInvokesConcurrent
     -XX:+HeapDumpOnOutOfMemoryError
     -XX:+ExitOnOutOfMemoryError
-  
+    -XX:NativeMemoryTracking=summary
+    -XX:MaxDirectMemorySize=512M
 
   node.properties: |
     node.environment=production
