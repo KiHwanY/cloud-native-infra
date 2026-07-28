@@ -9,7 +9,7 @@ spec:
   pythonVersion: "3"
   mode: cluster
   image: "harbor.local/library/spark-streaming-custom:3.5.1-v7"
-  mainApplicationFile: "local:///opt/scripts/weather_consumer.py"
+  mainApplicationFile: "local:///opt/scripts/weather_tier_consumer.py"
 
   arguments:
     - "--tiers"
