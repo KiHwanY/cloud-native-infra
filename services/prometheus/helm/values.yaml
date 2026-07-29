@@ -43,7 +43,7 @@ prometheus:
           resources:
             requests:
               storage: 20Gi
-    image: 
+    image:
       registry: harbor.local
       repository: library/monitoring/prometheus
       tag: v2.50.0
@@ -82,7 +82,10 @@ grafana:
       memory: 256Mi
     limits:
       memory: 512Mi
-  adminPassword: "secure123!" # OutOfSync 방지용 고정 비밀번호  
+  admin:
+    existingSecret: grafana-admin-credentials
+    userKey: admin-user
+    passwordKey: admin-password
   service:
     type: NodePort
     port: 80
