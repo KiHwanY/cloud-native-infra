@@ -17,14 +17,10 @@ initContainers:
       - mountPath: /target
         name: plugins
 
-# Ceph S3 credentials
+# Ceph S3 credentials are synchronized from Infisical.
 credentials:
   useSecret: true
-  secretContents:
-    cloud: |
-      [default]
-      aws_access_key_id=S7XJB64WUBG7XPRIOAOD
-      aws_secret_access_key=j5LqVmYl1fHMUnCbbn4U9DHrVzXvBgIIK0NgQH1h
+  existingSecret: velero-credentials
 
 configuration:
   # Backup Storage Location (Rook-Ceph RGW)
