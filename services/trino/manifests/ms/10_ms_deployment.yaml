@@ -32,16 +32,19 @@ spec:
         - name: POSTGRES_USER
           value: hive
         - name: POSTGRES_PASSWORD
-          value: hive123
+          valueFrom:
+            secretKeyRef:
+              name: hms-db-credentials
+              key: password
         ports:
         - containerPort: 5432
-        
+
         volumeMounts:
         - name: postgres-data-vol
-          mountPath: /var/lib/postgresql/data    
+          mountPath: /var/lib/postgresql/data
           subPath: pgdata
 
-      volumes:                
+      volumes:
       - name: postgres-data-vol
         persistentVolumeClaim:
           claimName: metastore-db-pvc
