@@ -1,10 +1,13 @@
+# These top-level values are used when redis-ha is deployed as a direct chart.
 image:
   repository: harbor.local/library/redis
   tag: 7.4-alpine
 
 replicas: 3
 
-auth: false
+auth: true
+existingSecret: redis-infisical
+authKey: auth
 
 persistentVolume:
   enabled: true
@@ -12,8 +15,17 @@ persistentVolume:
   size: 20Gi
 
 haproxy:
-  enabled: true              
+  enabled: true
   service:
-    type: LoadBalancer        
+    type: LoadBalancer
     annotations:
-      metallb.universe.tf/address-pool: metallb-ip-pool 
+      metallb.universe.tf/address-pool: metallb-ip-pool
+
+# The active `redis` Argo CD application deploys redis-ha as this chart's
+# dependency, so security-sensitive values must also be nested here.
+# Keep the scope minimal to avoid unexpectedly changing the running image,
+# PVC template, or HAProxy topology.
+redis-ha:
+  auth: true
+  existingSecret: redis-infisical
+  authKey: auth
