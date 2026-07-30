@@ -1,5 +1,9 @@
-webserverSecretKey: "8c56d3811bebaa5eb0a6445d1d45b855"
-fernetKey: "4O2j_A8pU1qK-7Z5m_V9nF6bH4xW0yC3sL9tR5eD2cA="
+fernetKeySecretName: airflow-fernet-key-infisical
+webserverSecretKeySecretName: airflow-webserver-secret-key-infisical
+
+data:
+  metadataSecretName: airflow-metadata-infisical
+  brokerUrlSecretName: airflow-broker-url-infisical
 
 images:
   airflow:
@@ -25,14 +29,13 @@ config:
     default_timezone: Asia/Seoul
   webserver:
     default_ui_timezone: Asia/Seoul
-  api:                                                  
+  api:
     auth_backends: "airflow.api.auth.backend.basic_auth,airflow.api.auth.backend.session"
   celery:
     worker_concurrency: 8
 
 executor: "CeleryExecutor"
 
-# 1️⃣ Workers 분산 제어 및 리소스 제한
 workers:
   resources:
     requests:
@@ -49,7 +52,6 @@ workers:
               component: worker
           topologyKey: kubernetes.io/hostname
 
-# 2️⃣ Scheduler 분산 제어 및 리소스 제한
 scheduler:
   resources:
     requests:
@@ -68,11 +70,10 @@ scheduler:
                 component: worker
             topologyKey: kubernetes.io/hostname
 
-# 3️⃣ Webserver 분산 제어
 webserver:
   defaultUser:
     username: admin
-    password: secure123!
+    password: ""
     role: Admin
   service:
     type: NodePort
@@ -92,7 +93,6 @@ webserver:
                   values: ["worker", "scheduler"]
             topologyKey: kubernetes.io/hostname
 
-# 🚨 4️⃣ Triggerer 메모리 폭주 방지 (핵심 추가)
 triggerer:
   resources:
     requests:
@@ -100,10 +100,14 @@ triggerer:
       memory: "256Mi"
     limits:
       cpu: "1"
-      memory: "1Gi"  # 2.7GB까지 못 먹도록 1GB로 하드 캡핑
+      memory: "1Gi"
 
 postgresql:
   enabled: true
+  auth:
+    existingSecret: airflow-postgresql-infisical
+    secretKeys:
+      adminPasswordKey: postgres-password
   image:
     registry: harbor.local
     repository: library/postgresql
@@ -120,7 +124,7 @@ redis:
     enabled: true
     storageClassName: "rook-ceph-block"
     size: 2Gi
-  password: secure123!
+  passwordSecretName: airflow-redis-password-infisical
 
 dags:
   persistence:
@@ -155,6 +159,23 @@ migrateDatabaseJob:
 
 createUserJob:
   useHelmHooks: false
+  args:
+    - bash
+    - -c
+    - |
+      exec airflow users create \
+        -r Admin \
+        -u admin \
+        -e admin@example.com \
+        -f admin \
+        -l user \
+        -p "$AIRFLOW_ADMIN_PASSWORD"
+  env:
+    - name: AIRFLOW_ADMIN_PASSWORD
+      valueFrom:
+        secretKeyRef:
+          name: airflow-admin-password-infisical
+          key: password
   jobAnnotations:
     "argocd.argoproj.io/hook": Sync
 

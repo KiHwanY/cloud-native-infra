@@ -29,12 +29,6 @@ spec:
       - CreateNamespace=true
   
   ignoreDifferences:
-    - group: ""
-      kind: Secret
-      name: airflow-helm-webserver-secret-key
-      jsonPointers:
-      - /data/webserver-secret-key
-      
     - group: apps
       kind: StatefulSet
       name: airflow-helm-worker
