@@ -12,7 +12,7 @@ Superset은 데이터 시각화 및 대시보드 구성을 위한 오픈소스 B
 * PostgreSQL / Redis Harbor 이미지 사용
 * Superset Helm Chart Harbor OCI 저장소 사용
 * `bootstrapScript` 제거
-* `SQLALCHEMY_DATABASE_URI` 명시
+* Superset Secret Key와 PostgreSQL 비밀번호를 Infisical로 관리
 
 기존 Helm 배포 방식에서는 Pod 시작 시 `bootstrapScript`를 통해 `psycopg2-binary`, `trino` 패키지를 매번 설치하는 구조였으며, 운영 환경에서는 다음과 같은 문제가 있었습니다.
 
@@ -98,7 +98,10 @@ postgresql:
     tag: "16"
   auth:
     username: admin
-    password: admin123
+    existingSecret: superset-postgresql-infisical
+    secretKeys:
+      adminPasswordKey: postgres-password
+      userPasswordKey: password
     database: superset
   primary:
     persistence:
@@ -123,12 +126,16 @@ supersetCeleryBeat:
   enabled: true
 
 secretEnv:
-  create: true
+  create: false
+
+envFromSecret: superset-env-infisical
 
 configOverrides:
-  secret: |
-    SECRET_KEY = 'UEp10tAn2qzHK2wzng2f4Q6EKv26aBsDYKfrg5le9qWhihn3aPDMb+1i'
-    SQLALCHEMY_DATABASE_URI = "postgresql+psycopg2://admin:admin123@superset-postgresql:5432/superset"
+  secret_from_env: |
+    SECRET_KEY = os.environ["SUPERSET_SECRET_KEY"]
+
+init:
+  createAdmin: false
 
 ```
 
@@ -264,9 +271,11 @@ primary:
     size: 8Gi
 ```
 
-## DB 접속정보 명시
+## DB 접속정보 관리
 
-`SQLALCHEMY_DATABASE_URI`를 지정하여 Superset DB 접속 계정/비밀번호 mismatch를 방지합니다.
+Infisical Operator가 생성한 `superset-env-infisical` Secret을 환경변수로 주입하여
+Superset의 DB 접속 정보를 구성합니다. PostgreSQL도 별도의
+`superset-postgresql-infisical` Secret에서 동일한 비밀번호를 참조합니다.
 
 ## Harbor 인증서 문제
 
@@ -298,7 +307,8 @@ Pod 시작 시 `pip install`을 수행하지 않으므로 기동 시간이 단�
 
 ## 설정 명확화
 
-`SQLALCHEMY_DATABASE_URI` 명시를 통해 DB 인증 mismatch를 예방할 수 있습니다.
+Superset과 PostgreSQL이 Infisical의 동일한 DB 비밀번호를 참조하므로
+Git에 평문 비밀번호를 남기지 않으면서 인증 mismatch를 예방할 수 있습니다.
 
 ---
 

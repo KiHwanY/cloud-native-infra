@@ -38,12 +38,17 @@ supersetCeleryBeat:
   enabled: true  # replicaCount 올릴 시 true 처리 
 
 secretEnv:
-  create: true
+  create: false
+
+envFromSecret: superset-env-infisical
 
 configOverrides:
-  secret: |
-    SECRET_KEY = 'UEp10tAn2qzHK2wzng2f4Q6EKv26aBsDYKfrg5le9qWhihn3aPDMb+1i'
-    SQLALCHEMY_DATABASE_URI = "postgresql+psycopg2://admin:admin123@superset-helm-postgresql:5432/superset"
+  secret_from_env: |
+    SECRET_KEY = os.environ["SUPERSET_SECRET_KEY"]
+
+# 기존 Admin 계정은 PostgreSQL PVC에 유지되므로 업그레이드마다 재생성하지 않는다.
+init:
+  createAdmin: false
 
 postgresql:
   enabled: true
@@ -53,8 +58,10 @@ postgresql:
     tag: "16"
   auth:
     username: admin
-    password: admin123
-    postgresPassword: admin123    
+    existingSecret: superset-postgresql-infisical
+    secretKeys:
+      adminPasswordKey: postgres-password
+      userPasswordKey: password
     database: superset
   primary:
     persistence:
