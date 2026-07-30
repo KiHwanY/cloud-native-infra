@@ -1,5 +1,15 @@
 configMap:
   existingConfigMap: authelia-config
+  # existingConfigMap을 사용해도 chart가 LDAP password 파일 환경변수와
+  # Secret volume item을 생성하도록 LDAP 사용 여부를 명시한다.
+  authentication_backend:
+    ldap:
+      enabled: true
+      password:
+        disabled: false
+
+secret:
+  existingSecret: authelia-infisical
 
 ingress:
   enabled: false

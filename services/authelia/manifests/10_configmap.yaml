@@ -34,7 +34,6 @@ data:
         groups_filter: "(&(member={dn})(objectClass=groupOfNames))"
 
         user: cn=admin,dc=eluna,dc=local
-        password: adminpassword
 
         attributes:
           username: uid

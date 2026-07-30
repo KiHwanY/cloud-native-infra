@@ -1,0 +1,29 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: authelia-helm
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "64"
+spec:
+  project: default
+  sources:
+    - repoURL: 'harbor.local/helm-chart'
+      chart: authelia
+      targetRevision: 0.10.43
+      helm:
+        releaseName: authelia
+        valueFiles:
+          - $values/services/authelia/helm/values-dev.yaml
+    - repoURL: 'http://192.168.2.8:37000/eluna/data-platform.git'
+      targetRevision: main
+      ref: values
+  destination:
+    server: 'https://kubernetes.default.svc'
+    namespace: auth
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
