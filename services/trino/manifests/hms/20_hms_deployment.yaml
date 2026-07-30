@@ -57,5 +57,5 @@ spec:
           subPath: hive-site.xml
       volumes:
       - name: hive-config
-        configMap:
-          name: hive-metastore-conf
+        secret:
+          secretName: hive-metastore-config

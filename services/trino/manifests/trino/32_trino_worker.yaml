@@ -71,5 +71,9 @@ spec:
 
       volumes:
       - name: config-vol
-        configMap:
-          name: trino-config
+        projected:
+          sources:
+          - configMap:
+              name: trino-config
+          - secret:
+              name: trino-runtime-config
