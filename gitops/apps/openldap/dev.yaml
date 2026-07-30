@@ -3,27 +3,20 @@ kind: Application
 metadata:
   name: openldap-dev
   namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "61"
 spec:
   project: default
-
-  sources:
-    # 1️⃣ Helm Chart (Harbor)
-    - repoURL: 'harbor.local/helm-chart'
-      chart: openldap
-      targetRevision: 0.1.0
-      helm:
-        valueFiles:
-          - $values/services/openldap/values-dev.yaml
-
-    # 2️⃣ values 소스 (사내 Git)
-    - repoURL: 'http://192.168.2.8:37000/eluna/data-platform.git'
-      targetRevision: main
-      ref: values
-
+  source:
+    repoURL: 'http://192.168.2.8:37000/eluna/data-platform.git'
+    targetRevision: main
+    path: services/openldap
+    helm:
+      valueFiles:
+        - values-dev.yaml
   destination:
     server: 'https://kubernetes.default.svc'
     namespace: auth
-
   syncPolicy:
     automated:
       prune: true

@@ -6,7 +6,7 @@ image:
 ldap:
   domain: eluna.local
   organisation: eluna
-  adminPassword: adminpassword
+  existingSecret: openldap-infisical
 
 persistence:
   storageClass: rook-ceph-block
