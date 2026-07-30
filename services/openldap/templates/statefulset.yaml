@@ -25,7 +25,7 @@ spec:
             - name: LDAP_ADMIN_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: openldap-secret
+                  name: {{ default "openldap-secret" .Values.ldap.existingSecret }}
                   key: adminPassword
           ports:
             - containerPort: 389

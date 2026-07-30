@@ -14,8 +14,10 @@ images:
     tag: '7.2'
 
 env:
+  # Alloy가 중단된 동안 OTLP trace 전송 오류를 막기 위해 비활성화한다.
+  # 복구 방법: Alloy 파드/서비스가 정상화된 뒤 아래 값을 "True"로 변경한다.
   - name: AIRFLOW__TRACES__OTEL_ON
-    value: "True"
+    value: "False"
   - name: AIRFLOW__TRACES__OTEL_HOST
     value: "alloy-helm.monitoring.svc.cluster.local"
   - name: AIRFLOW__TRACES__OTEL_PORT
