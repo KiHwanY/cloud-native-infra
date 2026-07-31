@@ -10,19 +10,19 @@ spec:
         # GitLab CI deploy stage 에서 branch/tag/commit 정보로 치환됨
           env:
             - name: APP_VERSION
-              value: "mesh-dev-dcc85c00"
+              value: "mesh-dev-8980a9a9"
 
             - name: GIT_BRANCH
               value: "mesh-dev"
 
             - name: GIT_COMMIT
-              value: "dcc85c00"
+              value: "8980a9a9"
 
             - name: BUILD_TIME
-              value: "2026-07-29T08:36:16"
+              value: "2026-07-31T08:09:18"
 
             - name: RECENT_COMMITS_B64
-              value: "ZGNjODVjMDB8bWVyZ2U6IEVMVU5BIOy1nOyLoCDrs4Dqsr3snYQgTWVzaCDrsLDtj6wg67iM656c7LmY7JeQIO2Gte2VqXxjeXN8MjAyNi0wNy0yOTtkOGMwNTM5ZXxtZXJnZTogTWVzaCDrqqjrk4gg7LWc7IugIOuzgOqyveydhCBFTFVOQSDqsJzrsJwg67iM656c7LmY7JeQIO2Gte2VqXxjeXN8MjAyNi0wNy0yOTsyYTkxZGNjM3xmaXg6IGV4cGFuZCBmaWx0ZXIgZmllbGQgbGlzdCB0byBmaWxsIHBhbmVsfGN5c3wyMDI2LTA3LTI5OzJiNGFkODU2fG1lcmdlOiBpbnRlZ3JhdGUgZmlsdGVyIHYzIGludG8gbWVzaCBtb2R1bGV8Y3lzfDIwMjYtMDctMjk7MTgxOGY5ZGJ8ZmVhdDogY29tcGxldGUgZmlsdGVyIG5vZGUgdjMgYmVoYXZpb3IgYW5kIHV4fGN5c3wyMDI2LTA3LTI5Cg=="
+              value: "ODk4MGE5YTl8bWVyZ2U6IGVsdW5hL2RldiDstZzsi6Ag67OA6rK97J2EIG1lc2gvZGV27JeQIO2Gte2VqXxTU09OR19CT09LfDIwMjYtMDctMzE7NTAwOTdiZDZ8bWVyZ2U6IG1lc2gtbW9kdWxl7J2EIGVsdW5hL2RlduyXkCDthrXtlal8U1NPTkdfQk9PS3wyMDI2LTA3LTMxOzQ0NGQ3Y2E1fGZpeDogVmFsaWRhdGlvbiAvIERCIFRhcmdldCAvIFJvdyBQYXJzZXIg64W465OcIOuzhCDslYjsoJXtmZQg7J6R7JeFfFNTT05HX0JPT0t8MjAyNi0wNy0zMTs2ODEyYTU5Y3xNZXJnZSByZW1vdGUtdHJhY2tpbmcgYnJhbmNoICdvcmlnaW4vbWVzaC0yNjA3MzEnIGludG8gbWVzaC1zc29uZy12MS0yNjA3MzEtbWVyZ2V8U1NPTkdfQk9PS3wyMDI2LTA3LTMxO2MyMDJkYTNmfGZpeDogQVBJIENhbGwgLyBEQiBUYXJnZXQgLyBWYWx1ZSDrhbjrk5wg7JWI7KCV7ZmUICAxLiBBUEkgQ2FsbCDrhbjrk5wgOiDspJHslZkg7JiB7Jet7J2YIEJhc2UgVVJMLCBQYXRoIFZhcmlhYmxlcywgUXVlcnkgUGFybWV0ZXJzLCBIZWFkZXJzIOyYgeyXreydmCDsiqTtg4Dsnbwg67O07KCVICAyLiBEQiBUYXJnZXQg64W465OcIDog7ZWc6riAIOq5qOyguOyEnCDrgpjsmKTripQg67aA67aEIOyImOyglSAgMy4gVmFsdWUg64W465OcIDog7LC47KGw6rCS7J24IOqyveyasOyXkOunjCBzZWxmLiDsnpDrj5kg6riw7J6FIOyViO2VmOuPhOuhnSDrs4Dqsr18U1NPTkdfQk9PS3wyMDI2LTA3LTMxCg=="
               
             # Spring Profile
             - name: SPRING_PROFILES_ACTIVE
