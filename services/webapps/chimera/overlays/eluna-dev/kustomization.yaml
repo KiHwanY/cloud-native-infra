@@ -8,7 +8,7 @@ resources:
 
 images:
   - name: harbor.local/apps/chimera
-    newTag: eluna-dev-7d56506a
+    newTag: eluna-dev-fd31b52b
 
 patches:
   - path: ingress-patch.yaml
