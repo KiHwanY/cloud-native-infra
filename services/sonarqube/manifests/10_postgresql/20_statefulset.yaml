@@ -9,7 +9,7 @@ metadata:
     app.kubernetes.io/component: database
     app.kubernetes.io/part-of: sonarqube
 spec:
-  replicas: 1
+  replicas: 0
   serviceName: sonarqube-postgresql-headless
   podManagementPolicy: OrderedReady
   updateStrategy:
@@ -139,4 +139,3 @@ spec:
         resources:
           requests:
             storage: 20Gi
-
