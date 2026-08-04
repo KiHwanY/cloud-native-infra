@@ -1,0 +1,30 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: sonarqube-helm
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "243"
+spec:
+  project: default
+  sources:
+    - repoURL: harbor.local/helm-chart
+      chart: sonarqube
+      targetRevision: 2026.4.0
+      helm:
+        releaseName: sonarqube
+        valueFiles:
+          - $values/services/sonarqube/helm/values.yaml
+    - repoURL: http://192.168.2.8:37000/eluna/data-platform.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: sonarqube
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+

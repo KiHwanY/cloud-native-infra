@@ -1,0 +1,73 @@
+deploymentType: Deployment
+replicaCount: 1
+revisionHistoryLimit: 3
+
+community:
+  enabled: true
+  buildNumber: "26.7.0.124771"
+
+image:
+  repository: harbor.local/library/sonarqube/sonarqube
+  tag: 26.7.0.124771-community
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  externalPort: 9000
+  internalPort: 9000
+
+ingress:
+  enabled: false
+
+httproute:
+  enabled: false
+
+jdbcOverwrite:
+  enabled: true
+  jdbcUrl: jdbc:postgresql://sonarqube-postgresql.sonarqube.svc.cluster.local:5432/sonarqube
+  jdbcUsername: sonarqube
+  jdbcSecretName: sonarqube-jdbc
+  jdbcSecretPasswordKey: jdbc-password
+
+monitoringPasscodeSecretName: sonarqube-monitoring
+monitoringPasscodeSecretKey: monitoring-passcode
+
+persistence:
+  enabled: true
+  storageClass: rook-ceph-block
+  accessMode: ReadWriteOnce
+  size: 30Gi
+
+resources:
+  requests:
+    cpu: "1"
+    memory: 4Gi
+    ephemeral-storage: 2Gi
+  limits:
+    cpu: "2"
+    memory: 6Gi
+    ephemeral-storage: 10Gi
+
+initSysctl:
+  enabled: true
+
+initFs:
+  enabled: true
+
+prometheusMonitoring:
+  podMonitor:
+    enabled: true
+    interval: 30s
+    labels:
+      release: prometheus-helm
+
+tests:
+  enabled: false
+
+serviceAccount:
+  create: true
+  automountToken: false
+
+networkPolicy:
+  enabled: false
+
