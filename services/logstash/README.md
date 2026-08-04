@@ -8,7 +8,7 @@
 
 - Image: `harbor.local/library/logstash/logstash-oss:9.4.2`
 - Namespace: `logging`
-- Replica: `1`
+- Replica: `0` (대기 상태, 필요 시 `1`로 변경)
 - API: `9600/TCP` (ClusterIP 내부 접근 전용)
 - Persistent Queue: Ceph RBD 5Gi, 최대 사용량 1Gi
 - Pipeline input: Beats 5044, JSON Lines TCP 5000
