@@ -1,5 +1,5 @@
 deploymentType: Deployment
-replicaCount: 1
+replicaCount: 0
 revisionHistoryLimit: 3
 
 community:
@@ -73,4 +73,3 @@ networkPolicy:
 
 sonarProperties:
   sonar.core.serverBaseURL: https://sonarqube.192.168.2.240.sslip.io
-

@@ -15,6 +15,15 @@
 - Service: ClusterIP 9000
 - Ingress: `https://sonarqube.192.168.2.240.sslip.io`
 - Monitoring: Prometheus PodMonitor
+- Standby replicas: SonarQube 0 / PostgreSQL 0
+
+현재는 구축 및 연동 검증을 완료한 뒤 자원 절약을 위해 두 워크로드를 정지한 대기 상태다.
+Ingress, Secret, Service와 Ceph PVC는 유지되므로 데이터 손실 없이 다시 기동할 수 있다.
+
+재기동할 때는 아래 두 값을 `1`로 변경하고 Git에 반영한다.
+
+- `helm/values.yaml`: `replicaCount: 1`
+- `manifests/10_postgresql/20_statefulset.yaml`: `spec.replicas: 1`
 
 ## 배포 전 Infisical 설정
 
