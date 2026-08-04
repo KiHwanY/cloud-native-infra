@@ -12,7 +12,8 @@
 - Namespace: `sonarqube`
 - SonarQube data: Ceph RBD 30Gi
 - PostgreSQL data: Ceph RBD 20Gi
-- Service: ClusterIP 9000 (초기에는 외부 비공개)
+- Service: ClusterIP 9000
+- Ingress: `https://sonarqube.192.168.2.240.sslip.io`
 - Monitoring: Prometheus PodMonitor
 
 ## 배포 전 Infisical 설정
@@ -73,6 +74,7 @@ Argo CD가 아래 순서로 자동 동기화한다.
 2. `sonarqube-secrets`
 3. `sonarqube-postgresql`
 4. `sonarqube-helm`
+5. `sonarqube-ingress`
 
 ## 확인
 
@@ -80,17 +82,16 @@ Argo CD가 아래 순서로 자동 동기화한다.
 kubectl -n sonarqube get infisicalsecret,secret,pod,service,pvc
 kubectl -n sonarqube rollout status statefulset/sonarqube-postgresql --timeout=5m
 kubectl -n sonarqube rollout status deployment/sonarqube-sonarqube --timeout=15m
-kubectl -n sonarqube port-forward service/sonarqube-sonarqube 9000:9000
+kubectl -n sonarqube get ingress sonarqube
 ```
 
-다른 터미널에서 상태 API를 확인한다.
+상태 API를 확인한다.
 
 ```powershell
-Invoke-RestMethod http://127.0.0.1:9000/api/system/status
+Invoke-RestMethod https://sonarqube.192.168.2.240.sslip.io/api/system/status
 ```
 
-최초 로그인 계정은 `admin` / `admin`이며 즉시 비밀번호 변경이 요구된다. 초기 연동 테스트가
-끝나기 전까지 Ingress를 만들지 않는다.
+최초 로그인 계정은 `admin` / `admin`이며 즉시 비밀번호 변경이 요구된다.
 
 ## 주의
 

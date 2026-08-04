@@ -71,3 +71,6 @@ serviceAccount:
 networkPolicy:
   enabled: false
 
+sonarProperties:
+  sonar.core.serverBaseURL: https://sonarqube.192.168.2.240.sslip.io
+
