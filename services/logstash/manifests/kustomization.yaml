@@ -1,0 +1,19 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - 00_namespace.yaml
+  - 20_pvc.yaml
+  - 30_deployment.yaml
+  - 40_service.yaml
+configMapGenerator:
+  - name: logstash-settings
+    files:
+      - config/logstash.yml
+      - config/pipelines.yml
+  - name: logstash-pipeline
+    files:
+      - pipeline/standby.conf
+generatorOptions:
+  labels:
+    app.kubernetes.io/name: logstash
+    app.kubernetes.io/component: ingestion

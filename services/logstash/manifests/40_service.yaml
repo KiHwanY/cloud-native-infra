@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: logstash
+  namespace: logging
+  labels:
+    app.kubernetes.io/name: logstash
+    app.kubernetes.io/instance: logstash
+    app.kubernetes.io/component: ingestion
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: logstash
+    app.kubernetes.io/instance: logstash
+  ports:
+    - name: beats
+      port: 5044
+      targetPort: beats
+      protocol: TCP
+    - name: json-tcp
+      port: 5000
+      targetPort: json-tcp
+      protocol: TCP
+    - name: api
+      port: 9600
+      targetPort: api
+      protocol: TCP
