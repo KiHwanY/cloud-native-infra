@@ -174,7 +174,7 @@ spec:
   # tolerate taints with a key of 'storage-node'.
   mon:
     count: 3
-    allowMultiplePerNode: true
+    allowMultiplePerNode: false
   placement:
     all:
       nodeAffinity:
