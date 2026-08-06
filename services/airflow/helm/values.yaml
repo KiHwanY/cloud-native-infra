@@ -135,7 +135,7 @@ dags:
     existingClaim: airflow-helm-dags
     accessMode: ReadWriteMany
     size: 2Gi
-    gitSync:
+  gitSync:
       enabled: true
       repo: http://192.168.2.8:37000/eluna/data-platform-workloads.git
       branch: main
