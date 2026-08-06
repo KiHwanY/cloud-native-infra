@@ -135,6 +135,15 @@ dags:
     existingClaim: airflow-helm-dags
     accessMode: ReadWriteMany
     size: 2Gi
+    gitSync:
+      enabled: true
+      repo: http://192.168.2.8:37000/eluna/data-platform-workloads.git
+      branch: main
+      rev: HEAD
+      depth: 1
+      subPath: "airflow/dags"
+      period: 60s
+      credentialsSecret: airflow-git-sync-infisical
 
 # The Airflow chart has no plugins.persistence option. Mount the existing
 # shared plugin PVC into every Airflow component instead.
