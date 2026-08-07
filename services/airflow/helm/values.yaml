@@ -141,7 +141,7 @@ dags:
       branch: main
       rev: HEAD
       depth: 1
-      subPath: "airflow"
+      subPath: "airflow/dags"
       period: 60s
       credentialsSecret: airflow-git-sync-infisical
 
