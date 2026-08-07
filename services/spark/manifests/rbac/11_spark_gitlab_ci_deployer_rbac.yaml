@@ -1,29 +1,26 @@
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
-  name: gitlab-ci-spark-deployer
-  namespace: spark          # 네임스페이스 한정 - spark 네임스페이스에서만 동작
+  name: spark-gitlab-ci-deployer-role
+  namespace: spark
 rules:
-  # weather_tier_consumer.py를 driver pod의 PVC로 cp하기 위한 exec 권한
   - apiGroups: [""]
     resources: ["pods", "pods/exec", "pods/log"]
     verbs: ["get", "list", "create"]
-  # SparkApplication 재기동(delete → apply)을 위한 권한
   - apiGroups: ["sparkoperator.k8s.io"]
     resources: ["sparkapplications"]
     verbs: ["get", "list", "delete", "create", "update"]
-
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
-  name: gitlab-ci-spark-deployer-binding
+  name: spark-gitlab-ci-deployer-binding
   namespace: spark
 subjects:
   - kind: ServiceAccount
-    name: gitlab-ci-deployer
+    name: spark-gitlab-ci-deployer
     namespace: spark
 roleRef:
-  kind: Role            
-  name: gitlab-ci-spark-deployer
+  kind: Role
+  name: spark-gitlab-ci-deployer-role
   apiGroup: rbac.authorization.k8s.io
